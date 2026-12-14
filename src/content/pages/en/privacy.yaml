@@ -31,8 +31,8 @@ sections:
         title: "Learning stays on your PC"
         body: "To suggest words, it counts the words and short phrases you use. Never whole sentences, numbers, email addresses or anything typed in a password box. Phrases are stored encrypted for your Windows account, and you can forget them all."
       - icon: info
-        title: "Sharing is off unless you turn it on"
-        body: "Crash reports and usage statistics are off by default. If you turn them on, they never include your typing."
+        title: "No usage statistics, no crash reports"
+        body: "{product} sends no usage statistics and no automatic crash reports. A crash log stays on your PC, without any text. If you want help, you choose what to send."
 
   - type: text
     title: "Places it never reads"
@@ -43,10 +43,11 @@ sections:
   - type: connections
     id: connections
     title: "Every connection the app makes"
-    intro: "This is the full list. None of them includes anything you type."
+    intro: "This is the full list. None of them includes anything you type. All use HTTPS. The AI itself talks only to your own PC (127.0.0.1)."
     tint: true
     head: ["What", "When", "What is sent", "Where to"]
-    optionalLabel: "Off unless you turn it on"
+    optionalLabel: "Only when you choose to"
+    note: "Opened in your web browser, not by the app: omnicorrect.com (pricing and download) and Paddle's customer portal (your subscription)."
 
   - type: text
     title: "Updates"
@@ -61,7 +62,7 @@ sections:
       - title: "Let it finish the first download"
         text: "The AI model has to download once. After that, correcting needs no internet."
       - title: "Block it in Windows Firewall"
-        text: "Open **Windows Defender Firewall with Advanced Security**, choose **Outbound Rules › New Rule**, pick **Program**, and select the {product} app in `%LOCALAPPDATA%\\Programs\\{appFolder}`. Choose **Block the connection**."
+        text: "Open **Windows Defender Firewall with Advanced Security**, choose **Outbound Rules › New Rule**, pick **Program**, and select `%LOCALAPPDATA%\\{appFolder}\\current\\{product}.exe`. Choose **Block the connection**."
       - title: "Keep typing"
         text: "Corrections and Tab keep working. Only updates and the licence check stop. Pro keeps working offline for {graceDays} days."
       - title: "Or watch the traffic"

@@ -1,7 +1,6 @@
 ---
 /** After a successful Paddle checkout (successUrl). Not indexed, not in the sitemap. */
 import Base from '~/layouts/Base.astro';
-import Todo from '~/components/Todo.astro';
 import { type Locale } from '~/i18n';
 import { fill } from '~/lib/fill';
 import { inline } from '~/lib/inline';
@@ -24,7 +23,6 @@ const c = await pageCopy('thanks', locale);
           <li class="step"><h3>{fill(s.title)}</h3><p set:html={inline(s.text, locale)} /></li>
         ))}
       </ol>
-      <Todo text="Step 2 names “Settings › Licence” and an Activate button: match the app's real licence screen when it exists." />
       <p set:html={inline(c.notInstalled, locale)} />
       <p class="muted" set:html={inline(c.help, locale)} />
     </div>

@@ -19,8 +19,12 @@ window.Paddle = {
   PricePreview: async (req) => {
     window.__paddle.previews.push(req);
     const eur = { pri_test_monthly: ['€5.49', '549'], pri_test_annual: ['€39.99', '3999'] };
-    return { data: { currencyCode: 'EUR', details: { lineItems: req.items.map((i) => ({
-      price: { id: i.priceId }, formattedTotals: { total: eur[i.priceId][0] }, totals: { total: eur[i.priceId][1] } })) } } };
+    // window.__tierC: Paddle returns no address, only Tier C's USD overrides ($1.99 / $14.99).
+    const usdC = { pri_test_monthly: ['US$1.99', '199'], pri_test_annual: ['US$14.99', '1499'] };
+    const t = window.__tierC ? usdC : eur;
+    return { data: { currencyCode: window.__tierC ? 'USD' : 'EUR', address: window.__tierC ? null : { countryCode: window.__country || 'DE' },
+      details: { lineItems: req.items.map((i) => ({ price: { id: i.priceId }, formattedTotals: { total: t[i.priceId][0] },
+        totals: { total: t[i.priceId][1], subtotal: t[i.priceId][1] } })) } } };
   },
   Checkout: { open: (o) => {
     window.__paddle.opens.push(o);
@@ -86,6 +90,30 @@ async function runTests(base) {
   const open2 = await p.evaluate(() => window.__paddle.opens.at(-1));
   ok(open2.items[0].priceId === 'pri_test_monthly', 'monthly opens with monthly price ID');
 
+  ok(await p.isHidden('.annual-only-note'), 'Tier A/B country: Monthly offered, no yearly-only note');
+
+  // Tier C country (India): yearly only, as decided 13 Dec 2026.
+  const ctx3 = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx3.route('https://cdn.paddle.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: FAKE }));
+  await ctx3.addInitScript(() => { window.__country = 'IN'; });
+  const p3 = await ctx3.newPage();
+  await p3.goto(`${base}/pricing/`, { waitUntil: 'networkidle' });
+  await p3.waitForFunction(() => document.documentElement.dataset.annualOnly === 'IN', null, { timeout: 8000 });
+  ok(await p3.isHidden('.card--monthly') && await p3.isHidden('.toggle'), 'Tier C: Monthly card and switch hidden');
+  ok(await p3.isVisible('.annual-only-note'), 'Tier C: "yearly only" note shown');
+  ok(await p3.isVisible('[data-checkout="annual"]'), 'Tier C: yearly still on sale');
+  await ctx3.close();
+
+  // Tier C with no country in Paddle's answer: recognised by the $1.99 monthly override.
+  const ctx4 = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx4.route('https://cdn.paddle.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: FAKE }));
+  await ctx4.addInitScript(() => { window.__tierC = true; });
+  const p4 = await ctx4.newPage();
+  await p4.goto(`${base}/pricing/`, { waitUntil: 'networkidle' });
+  await p4.waitForFunction(() => document.documentElement.dataset.annualOnly === 'tier-c', null, { timeout: 8000 });
+  ok(await p4.isHidden('.card--monthly'), 'Tier C (by price, no country from Paddle): Monthly hidden');
+  await ctx4.close();
+
   // Paddle blocked: USD stays, button explains.
   const ctx2 = await b.newContext();
   await ctx2.route('https://cdn.paddle.com/**', (r) => r.abort());
@@ -109,8 +137,8 @@ async function main() {
   fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'), 'dir');
   const cfg = path.join(dir, 'src/config/site.ts');
   fs.writeFileSync(cfg, fs.readFileSync(cfg, 'utf8')
-    .replace(/sandbox: 'pri_[^']*monthly[^']*'/, "sandbox: 'pri_test_monthly'")
-    .replace(/sandbox: 'pri_[^']*annual[^']*'/, "sandbox: 'pri_test_annual'")
+    .replace(/(monthly: \{\s*amount: [\d.]+,\s*paddlePriceId: \{ sandbox: ')[^']*'/, "$1pri_test_monthly'")
+    .replace(/(annual: \{\s*amount: [\d.]+,\s*paddlePriceId: \{ sandbox: ')[^']*'/, "$1pri_test_annual'")
     .replace(/paddleDiscountId: \{ sandbox: '[^']*'/, "paddleDiscountId: { sandbox: 'dsc_test_founding'")
     .replace(/seatsLeft: [^,]*,/, 'seatsLeft: 37 as number | null,')
     .replace(/foundingMember: \w+/, 'foundingMember: true'));
@@ -119,10 +147,12 @@ async function main() {
   if (build.status !== 0) throw new Error('build failed');
   const server = spawn('npx', ['astro', 'preview', '--port', String(PORT), '--host', '127.0.0.1'], { cwd: dir, env, stdio: 'ignore' });
   try {
-    for (let i = 0; i < 40; i++) { try { if ((await fetch(BASE)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 250)); }
+    for (let i = 0; i < 40; i++) { try { if ((await fetch(`${BASE}/pricing/`)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 250)); }
     await runTests(BASE);
   } finally {
     server.kill();
+    // Astro 7's preview keeps running in the background after npx exits: stop it, or the next run finds the port taken.
+    spawnSync('npx', ['astro', 'preview', 'stop'], { cwd: dir, env, stdio: 'ignore' });
     fs.rmSync(dir, { recursive: true, force: true });
   }
 }

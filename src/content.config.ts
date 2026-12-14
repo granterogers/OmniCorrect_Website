@@ -21,17 +21,24 @@ const cell = z.object({
   note: z.string().optional(),
 });
 
-/** One file per competitor. Facts only, with a "checked on" date and sources. */
+/**
+ * One file per competitor. Facts only, with a "checked on" date and sources. Follows the content pack's schema
+ * (commercialisation repo research/website/compare/_schema.md). `verifyBeforePublishing` lists what still needs a
+ * check: shown as TODO notes on previews, and a production deploy refuses to run while any list has items.
+ */
 const compare = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/compare' }),
   schema: z.object({
     name: z.string(),
     order: z.number(),
-    verified: z.boolean(),
     checkedOn: z.string(),
+    competitorUrl: z.url(),
     sources: z.array(z.object({ label: z.string(), url: z.string() })),
+    prices: z.array(z.object({ plan: z.string(), billing: z.string(), price: z.string(), note: z.string().optional() })).default([]),
     pricePerYear: z.number().nullable(),
+    priceText: z.string().optional(),
     priceNote: z.string(),
+    verifyBeforePublishing: z.array(z.string()).default([]),
     teaser: z.object({
       allApps: cell,
       onDevice: cell,
@@ -114,6 +121,8 @@ const legal = defineCollection({
     description: z.string(),
     updated: z.string().optional(),
     order: z.number(),
+    // true while the text is an unreviewed draft (tracker B5/B6): the page shows a "draft" notice.
+    draft: z.boolean().default(false),
   }),
 });
 

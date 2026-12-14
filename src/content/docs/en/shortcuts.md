@@ -14,9 +14,7 @@ order: 4
 | Pause or resume {product} | **{pauseShortcut}** |
 | Undo the last correction | **{undoShortcut}** |
 | Accept the suggested word | **Tab**, only while a suggestion is showing |
-| Switch English mode on or off | **{englishShortcut}** |
 
-<!-- CHECK: the English-mode shortcut is not in the app yet. Confirm its default and that it appears in Settings › Shortcuts. -->
 
 ## Pause and resume
 
@@ -32,9 +30,9 @@ As you type, a faint suggestion can appear beside your cursor. Press **Tab** to 
 
 To turn suggestions off, open **Settings › Prediction** and turn off **Suggest the next word (press Tab to accept)**.
 
-## English mode
+## Writing in another language
 
-**{englishShortcut}** tells {product} when you are writing English. See [The English-mode shortcut](/docs/english-mode).
+{product} corrects English only. It recognises French, Spanish, German, Portuguese and Italian and leaves them exactly as you typed them. If you want no help at all for a while, for example in a long message in another language, press **{pauseShortcut}** to pause, and press it again when you go back to English.
 
 ## Change a shortcut
 

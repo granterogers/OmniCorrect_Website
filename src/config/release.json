@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "date": "2026-11-30",
-  "installerUrl": "https://downloads.example.com/GlobalAutocorrect-Setup.exe",
+  "date": "2026-12-14",
+  "installerUrl": "https://downloads.omnicorrect.com/releases/stable/OmniCorrect-Setup.exe",
   "sha256": "TODO-sha256-from-release-pipeline",
   "installerSizeMB": null,
   "modelDownloadGB": 5.5

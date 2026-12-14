@@ -5,9 +5,9 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkTokens from './src/lib/remark-tokens.ts';
 
-// SITE_URL and BASE_PATH make the same build work on Cloudflare Pages (defaults) and GitHub Pages
+// SITE_URL and BASE_PATH make the same build work on Cloudflare Workers (defaults) and GitHub Pages
 // (e.g. SITE_URL=https://user.github.io BASE_PATH=/repo). The domain itself lives in src/config/site.ts.
-const SITE_URL = process.env.SITE_URL || 'https://www.example.com';
+const SITE_URL = process.env.SITE_URL || 'https://omnicorrect.com';
 const BASE_PATH = process.env.BASE_PATH || '/';
 
 export default defineConfig({

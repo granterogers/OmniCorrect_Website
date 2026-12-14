@@ -1,9 +1,13 @@
-# Product website
+# OmniCorrect website
 
-The marketing and sales site for the Windows app (working name: Global Autocorrect). Static Astro site, deployed to
-Cloudflare Pages. The spec is `BRIEF.md`; the plan and decisions are in `PLAN.md`.
+The marketing and sales site for OmniCorrect, at https://omnicorrect.com. Static Astro site, served by Cloudflare
+Workers static assets and deployed by a GitHub workflow you start by hand (see "Deploy"). The original spec is
+`BRIEF.md` and the original plan is `PLAN.md` (both written when the app was called Global Autocorrect).
+`MIGRATION.md` says what changed when the site moved here on 14 Dec 2026.
 
-## Run it on your PC
+Nothing needs to run on your PC: the QA workflow tests every push, and the Deploy workflow builds and publishes.
+
+## Run it locally (optional, for developers)
 
 You need Node.js 22.23 or newer.
 
@@ -24,7 +28,8 @@ Everything lives in **`src/config/site.ts`**:
 | Product name (whole site) | `product.name` |
 | Tagline, domain, support email, publisher | `product`, `emails`, `publisher` |
 | Prices, trial length, refund days, number of PCs | `pricing` |
-| Founding Member offer on/off | `flags.foundingMember`; places left: `pricing.founding.seatsLeft` |
+| Founding Member offer on/off | `flags.foundingMember`; places: `pricing.founding.places`, left: `seatsLeft` |
+| Countries that only get the yearly plan (Tier C) | `pricing.annualOnlyCountries` |
 | Store badge, winget, SmartScreen notice, "Signed app" | `flags` |
 | System requirements | `requirements` |
 | Measured numbers (and their sources) | `facts` |
@@ -56,29 +61,25 @@ the favicon, `src/assets/logo.png` (header, icons, social images), and the press
 The site uses Paddle Billing with Paddle.js v2 overlay checkout. Paddle.js loads only on `/pricing`, when the page is
 idle or on the first click of a buy button.
 
-**Settings.** Environment variables (locally in `.env`, copied from `.env.example`; on Cloudflare under
-**Settings › Environment variables**):
+**Settings.** Client-side tokens are GitHub secrets, read only by the Deploy workflow:
+`PADDLE_CLIENT_TOKEN_SANDBOX` and, later, `PADDLE_CLIENT_TOKEN_LIVE`. You choose sandbox or live each time you run
+the workflow. (A client-side token is public by design, since every visitor's browser receives it, but keeping it
+in one place means it is entered once.) For local work only, the same values can go in `.env` (see `.env.example`).
 
-```
-PUBLIC_PADDLE_ENV=sandbox            # or live
-PUBLIC_PADDLE_CLIENT_TOKEN_SANDBOX=test_...
-PUBLIC_PADDLE_CLIENT_TOKEN_LIVE=live_...
-```
-
-Price IDs (`pri_...`) for both environments go in `src/config/site.ts` under `pricing.monthly.paddlePriceId` and
+Price IDs (`pri_...`) for both environments are in `src/config/site.ts` under `pricing.monthly.paddlePriceId` and
 `pricing.annual.paddlePriceId`; the Founding Member discount ID (`dsc_...`) under `pricing.founding.paddleDiscountId`.
-Switching to live is one variable, `PUBLIC_PADDLE_ENV=live`, then redeploy. While any ID is a placeholder, the buy
-buttons show a short message instead of opening checkout.
+The sandbox IDs from tracker I4 are filled in; the live ones are `TODO` until the live account exists (tracker L4),
+and the Deploy workflow refuses `paddle: live` while any of them is a placeholder. While an ID is a placeholder, the
+buy buttons show a short message instead of opening checkout.
 
-**In Paddle (sandbox first, then live):**
-1. **Catalog › Products:** one product, Pro, with two prices: $4.99 monthly and $35.99 yearly. Add local prices per
-   currency if you want set amounts; otherwise Paddle converts.
-2. **Developer tools › Authentication:** create a client-side token.
-3. **Checkout › Checkout settings:** set the default payment link to `https://<your domain>/pricing` and approve the
-   domain (live needs Paddle's website review: pricing, terms, privacy and refund pages must be up).
-4. **Founding Member:** a discount of $11.99 off the yearly price ($35.99 → $24), for the first billing period only,
-   with a usage limit equal to the number of places. Copy its ID into `site.ts`.
-5. **Customer portal:** copy its URL into `paddle.customerPortalUrl` (the "Account" link).
+**Yearly-only countries (Tier C).** Paddle's price preview tells the page the visitor's country. For the 14 countries
+in `pricing.annualOnlyCountries` (or when the monthly price comes back as US$1.99), the monthly card and the
+monthly/yearly switch are hidden and a short note explains why. Paddle still enforces this: those prices exist only
+on the yearly plan.
+
+**Still to do in Paddle sandbox:** **Checkout › Checkout settings:** set the default payment link to
+`https://staging.omnicorrect.com/pricing` (later `https://omnicorrect.com/pricing`) and approve the domain. Live
+needs Paddle's website review: pricing, terms, privacy and refund pages must be up.
 
 **What happens:** visitors see USD from `site.ts` first; Paddle price previews then swap in their local currency, and
 "Save 40%" is worked out from those local prices. A buy button opens the overlay; on success Paddle sends them to
@@ -86,8 +87,8 @@ buttons show a short message instead of opening checkout.
 
 **Test it without Paddle:** `npm run test:checkout` builds a copy of the site with test IDs and drives the pricing page
 against a fake Paddle.js: local prices, the three checkouts, the discount, the events, `/thanks`, and Paddle being
-blocked. **Test it with Paddle:** set the sandbox token and IDs, run `npm run dev`, buy with Paddle's test card
-`4242 4242 4242 4242` (any future date, any CVC), and check you land on `/thanks`.
+blocked. **Test it with Paddle:** deploy to staging with `paddle: sandbox`, open https://staging.omnicorrect.com/pricing, buy
+with Paddle's test card `4242 4242 4242 4242` (any future date, any CVC), and check you land on `/thanks`.
 
 ## Release details on /download
 
@@ -97,20 +98,49 @@ overwrite this one file and trigger a deploy.
 ## Placeholders
 
 While `PUBLIC_SHOW_TODOS` is not `false`, yellow **TODO** notes mark every placeholder: media slots, unverified
-competitor data, untested apps. Set `PUBLIC_SHOW_TODOS=false` for the live site.
+competitor data, untested apps. Staging shows them; production hides them. Legal pages are different: their
+`[FILL IN]`, `[SOLICITOR CHECK]` and `[UPDATED TO MATCH APP]` notes are always highlighted, on purpose, until the
+text is final and `draft: true` is removed from each file.
 
-## Deploy to Cloudflare Pages
+## Deploy (Cloudflare Workers static assets)
 
-1. In Cloudflare: **Workers & Pages › Create › Pages › Connect to Git**, and choose this repository.
-2. Build command `npm run build`, output directory `dist`.
-3. Environment variables: `SITE_URL` (e.g. `https://www.yourdomain.com`), the Paddle ones above,
-   `PUBLIC_PLAUSIBLE_DOMAIN`, and `PUBLIC_SHOW_TODOS=false` for production.
-4. Add your domain under **Custom domains**.
+The site is plain files in `dist/`, served by a Worker with no code of its own (`wrangler.jsonc`: assets only, so
+requests are free and unlimited). `public/_headers` sets the security and cache headers. Deploying is only ever done by
+the **Deploy website** workflow (`.github/workflows/deploy.yml`), started by hand:
 
-Every push then builds and deploys; other branches get preview URLs.
+**Actions › Deploy website › Run workflow**, then choose:
 
-**GitHub Pages instead:** the output is plain static files. Set `SITE_URL=https://<user>.github.io` and
-`BASE_PATH=/<repo>` and publish `dist/`.
+| Input | Choices |
+|---|---|
+| Where to | `staging` → https://staging.omnicorrect.com (TODO markers on, hidden from search engines) · `production` → https://omnicorrect.com and www |
+| Paddle environment | `sandbox` (test card) or `live` (real money; only once the live IDs are in `site.ts`) |
+| Confirm | for production only, type `DEPLOY PRODUCTION` |
+
+Before it builds, `scripts/check-publish.mjs` stops a production deploy while any competitor fact is still marked
+"verify before publishing", and stops a live-Paddle deploy while any live ID or token is missing. Legal drafts and the
+release placeholders only produce warnings.
+
+**GitHub secrets it reads** (repository **Settings › Secrets and variables › Actions**):
+
+| Secret | What |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare account token that can edit Workers and the DNS of omnicorrect.com (tracker I1 step G) |
+| `PADDLE_CLIENT_TOKEN_SANDBOX` | Paddle sandbox client-side token "website" (tracker I4) |
+| `PADDLE_CLIENT_TOKEN_LIVE` | later: Paddle live client-side token (tracker L4) |
+| `PLAUSIBLE_DOMAIN` | optional: the site name in Plausible (tracker I6). Without it, analytics stay off |
+
+The Cloudflare account ID is not a secret and is in `wrangler.jsonc`. The first deploy creates the Worker and connects
+the custom domain (Cloudflare adds the DNS record and certificate itself).
+
+**www.** `www.omnicorrect.com` serves the same site, and every page's canonical link points at
+`https://omnicorrect.com`. For a true redirect, add the Cloudflare redirect rule in `MIGRATION.md` ("Optional: www").
+
+## Quality checks in CI
+
+The **QA** workflow (`.github/workflows/qa.yml`) runs on every push and pull request (and by hand): type checks,
+build, axe on every page at three widths and both themes, sideways scrolling, keyboard focus, links, Lighthouse, the
+fake-Paddle checkout test, and the placeholder list. The run's summary page says in plain English what passed; the
+full reports are in the run's `qa-reports` artifact.
 
 ## Adding pages and posts
 
@@ -143,14 +173,16 @@ publish. Tags get their own pages, and `/blog/rss.xml` and Article structured da
 **Help page.** Add `src/content/docs/en/<slug>.md` with `title`, `description`, `section` (Getting started, Using it,
 Your licence, Fixing problems) and `order`. It joins the sidebar and the search index automatically.
 
-**Comparison.** Add `src/content/compare/<slug>.yaml`, copying an existing one. It becomes `/compare/<slug>`. Set
-`verified: true` and `checkedOn` once every line has been checked against the sources.
+**Comparison.** Add `src/content/compare/<slug>.yaml`, copying an existing one. It becomes `/compare/<slug>`. Each
+file has a `checkedOn` date, its `sources`, and a `verifyBeforePublishing` list: anything still in that list shows as a
+TODO and blocks a production deploy. Empty the list once every line is checked.
 
 **Marketing pages** (`/features`, `/privacy`, `/for-non-native-speakers`, `/how-we-measure`, `/about`, `/press`) are
 YAML files in `src/content/pages/en/`. Each lists `sections` with a `type`; the types are listed at the top of
 `src/views/ContentPage.astro`.
 
-**Legal pages:** `src/content/legal/en/*.md`.
+**Legal pages:** `src/content/legal/en/*.md`, filled from the B5 drafts in the commercialisation repo
+(`research/legal/`). Each has `draft: true` until a solicitor has checked it.
 
 ## Search, social images and feeds
 
@@ -161,7 +193,8 @@ YAML files in `src/content/pages/en/`. Each lists `sections` with a `type`; the 
 
 ## Quality checks
 
-See `QA.md` for the latest results and the commands (`npm run qa:pages`, `qa:links`, `qa:lighthouse`, `qa:todos`).
+See `QA.md` for the latest results and the commands (`npm run qa:pages`, `qa:links`, `qa:lighthouse`, `qa:todos`),
+and "Quality checks in CI" above.
 
 ## Check before launch
 
@@ -169,24 +202,20 @@ The full, grouped list of inputs needed is at the end of `QA.md`.
 
 Claims the site makes that depend on the app release it launches with. Each one must be true on launch day:
 
-- [ ] "Signed app" (trust strip, FAQ). Turn off `flags.signedApp` if the installer isn't signed yet.
+- [ ] "Signed app" (trust strip, FAQ) and the SmartScreen steps on `/download`, which name the signer as "Grant
+      Rogers" (`publisher.signedAs`). Turn off `flags.signedApp` if the installer isn't signed yet (tracker B2).
 - [ ] 14-day Pro trial with no card, then Basic free forever, and the Basic/Pro feature split.
-- [ ] Up to 3 PCs per licence; 30-day offline grace period.
-- [ ] English-mode shortcut (FAQ "Which languages").
-- [ ] Crash reports and usage statistics are opt-in (FAQ "What data leaves my PC").
+- [ ] Up to 3 PCs per licence; 30-day offline grace period; Account page with "Enter a licence key", "Remove" and
+      "Restore purchase".
+- [ ] No crash reports or usage statistics (FAQ "What data leaves my PC", `/privacy`, privacy policy).
 - [ ] Installer needs no admin rights.
-- [ ] Windows 10: the app targets Windows 10 and 11 but has only been tested on 11.
+- [ ] Windows 11 only on the site until the app is tested on Windows 10 (`requirements.windows`).
 - [ ] Hero subhead names Outlook, Teams and WhatsApp; the app's "Apps tested" list doesn't include them yet.
-- [ ] "If an app corrects a word itself, it stays out of the way" (FAQ): tested with Word, Outlook and Notepad, not with Grammarly.
-- [ ] Competitor figures in `src/content/compare/` checked, `verified: true`, `checkedOn` set.
+- [ ] Competitor facts: every `verifyBeforePublishing` list in `src/content/compare/` empty.
 - [ ] Measured numbers in `site.ts` still match the latest holdout run.
-- [ ] `/thanks` step 2 says "Settings › Licence" and "Activate": match the app's real licence screen.
-- [ ] `/download` SmartScreen steps: the publisher name shown by Windows matches `publisher.legalName`.
-- [ ] Licence key email: Paddle (or the licence system) really sends the key by email after purchase.
-- [ ] "No admin rights needed": the current install script may ask once to install the Microsoft Visual C++ runtime
-      (said on `/docs/installing`). Make the signed installer avoid this, or adjust the copy.
-- [ ] English-mode shortcut default (`shortcuts.englishMode` in `site.ts`, now Ctrl+Alt+E as a placeholder).
-- [ ] `/privacy` connection list: fill in every `host` in `src/content/network/en.yaml` and check each line.
-- [ ] `/about`: your story and an optional photo. `/press`: final logo files and the demo video.
-- [ ] Legal text for all six `/legal/*` pages.
-- [ ] Every `CHECK` / `VERIFY` note in the help pages and blog drafts (they show as TODO markers in a preview).
+- [ ] `release.json`: real SHA-256 and sizes from the first stable release.
+- [ ] `/privacy` connection list still matches the app's `docs/network.md`.
+- [ ] 14 screenshots and the press screenshots re-taken with the OmniCorrect name (list in `MIGRATION.md`).
+- [ ] `/about`: your story and an optional photo.
+- [ ] Legal pages: every highlighted note resolved, `draft: true` removed, solicitor check done (tracker B5).
+- [ ] Every `CHECK` / `VERIFY` note in the help pages and blog drafts (they show as TODO markers on staging).

@@ -1,6 +1,6 @@
 # Download page copy. Version, link, size and checksum come from src/config/release.json.
 meta:
-  title: "Download {product} for Windows 10 and 11"
+  title: "Download {product} for Windows {windowsVersions}"
   description: "Download {product} free for Windows: {trialDays} days of Pro, no card, no admin rights. What happens after you install, and the system requirements."
 
 headline: "Download {product}"
@@ -41,7 +41,7 @@ smartscreen:
   text: "New apps can show a blue “Windows protected your PC” message until enough people have installed them. It doesn't mean something is wrong. {product} is signed, so you can check who made it before you continue."
   steps:
     - "Click **More info**."
-    - "Check that the publisher is **{publisher}**."
+    - "Check that the publisher is **{signedAs}**."
     - "Click **Run anyway**."
   screenshot: { label: "Screenshot: the “Windows protected your PC” message with More info opened", width: 800, height: 600 }
   link: "Antivirus and SmartScreen warnings"

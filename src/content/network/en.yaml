@@ -1,29 +1,26 @@
-# Every network connection the app makes, shown on /privacy. TODO(Grant): fill in each `host` and check every line.
-# Typed text is never part of any of these.
+# Every network connection the released app makes, shown on /privacy. Source: the app repo's docs/network.md
+# (granterogers/OmniCorrect, D268 and D278, 14 Dec 2026), which a test keeps equal to the list in the app's code.
+# Not listed: api-staging.omnicorrect.com (test builds only, never a release) and Hugging Face (development builds
+# without licensing only). Typed text is never part of any of these.
 connections:
-  - purpose: "AI model download"
-    when: "Once, on first run (and again only if the model changes)."
-    sends: "A normal file download request. Nothing about you or your typing."
-    host: "TODO"
+  - purpose: "Licence: the free trial, turning on Pro, the daily check, removing a PC, the subscription link, resending a key"
+    when: "When you start the trial or enter a key, then about once a day."
+    sends: "A scrambled ID for your PC (a hash, not its name), the name you gave the PC, and your licence key. Your email address only if you ask for your key to be sent again."
+    host: "api.omnicorrect.com"
+  - purpose: "Trial and Pro downloads: the AI model and the correction rules and word lists"
+    when: "The AI model once. The rules and word lists every few hours while “Check for updates” is on."
+    sends: "Your signed licence file, to show the download is allowed. Nothing about your typing."
+    host: "api.omnicorrect.com"
   - purpose: "App updates"
-    when: "About once an hour, it checks whether a new version is out."
-    sends: "A request for the latest version number. Nothing about you or your typing."
-    host: "TODO"
-  - purpose: "Correction improvements"
-    when: "Regularly, in the background."
-    sends: "A request for the latest correction rules and word lists. Nothing about you or your typing."
-    host: "TODO"
-  - purpose: "Licence check"
-    when: "When you activate Pro, then from time to time."
-    sends: "Your licence key and an anonymous ID for this PC, so the licence can count your PCs."
-    host: "TODO"
-  - purpose: "Crash reports"
-    when: "Only if you turn them on in Settings."
-    sends: "Technical details about the crash. Never your typing."
-    host: "TODO"
-    optional: true
-  - purpose: "Usage statistics"
-    when: "Only if you turn them on in Settings."
-    sends: "Counts, such as how many fixes were made and undone. Never words or text."
-    host: "TODO"
+    when: "Every few hours while “Check for updates” is on."
+    sends: "Nothing but the request. Each update is checked against OmniCorrect's signature before it's used."
+    host: "downloads.omnicorrect.com"
+  - purpose: "The program that runs the AI (llama.cpp) and NVIDIA's graphics runtime"
+    when: "Once, with the AI download."
+    sends: "Nothing but the request. Each file is checked against a known fingerprint (SHA-256) before it's used."
+    host: "github.com, release-assets.githubusercontent.com"
+  - purpose: "Report a problem, emailed to our support team"
+    when: "Only when you press Send, after you've seen what will be sent."
+    sends: "What you wrote, an optional screenshot, the app version, the program in front, and the last 90 seconds of app events. No typed text."
+    host: "api.omnicorrect.com"
     optional: true

@@ -14,13 +14,15 @@ interface Config {
   token: string;
   prices: { monthly: string; annual: string };
   foundingDiscountId: string;
+  annualOnlyCountries: string[];
+  tierCMonthlyCents: number;
   successUrl: string;
   locale: string;
   messages: { notReady: string; error: string };
 }
 interface PaddleEvent { name?: string; data?: unknown }
-interface PreviewLineItem { price: { id: string }; formattedTotals: { total: string }; totals: { total: string } }
-interface PreviewResult { data: { currencyCode: string; details: { lineItems: PreviewLineItem[] } } }
+interface PreviewLineItem { price: { id: string }; formattedTotals: { total: string }; totals: { total: string; subtotal?: string } }
+interface PreviewResult { data: { currencyCode: string; address?: { countryCode?: string } | null; details: { lineItems: PreviewLineItem[] } } }
 interface PaddleJs {
   Environment: { set(env: string): void };
   Initialize(opts: { token: string; eventCallback?: (e: PaddleEvent) => void }): void;
@@ -77,7 +79,17 @@ function money(amountMinor: number, currency: string) {
 
 async function showLocalPrices(P: PaddleJs, c: Config) {
   const res = await P.PricePreview({ items: [c.prices.monthly, c.prices.annual].map((priceId) => ({ priceId, quantity: 1 })) });
-  const { currencyCode, details } = res.data;
+  const { currencyCode, details, address } = res.data;
+  // Tier C: Paddle keeps a monthly price there, but only yearly is sold (DECISIONS 13 Dec 2026). Known by the
+  // detected country when Paddle returns it, otherwise by Tier C's own USD monthly override.
+  const country = address?.countryCode?.toUpperCase();
+  const monthlyItem = details.lineItems.find((li) => li.price.id === c.prices.monthly);
+  const tierCByPrice = currencyCode === 'USD' && Number(monthlyItem?.totals.subtotal ?? monthlyItem?.totals.total) === c.tierCMonthlyCents;
+  if ((country && c.annualOnlyCountries.includes(country)) || tierCByPrice) {
+    document.documentElement.dataset.annualOnly = country || 'tier-c';
+    const annual = document.getElementById('bill-annual') as HTMLInputElement | null;
+    if (annual) annual.checked = true;
+  }
   const byId = new Map(details.lineItems.map((li) => [li.price.id, li]));
   const monthly = byId.get(c.prices.monthly), annual = byId.get(c.prices.annual);
   if (!monthly || !annual) return;
@@ -94,6 +106,7 @@ async function showLocalPrices(P: PaddleJs, c: Config) {
 let currentPlan: Plan = 'annual';
 async function openCheckout(plan: Plan) {
   if (!isConfigured(config) || (plan === 'founding' && !config.foundingDiscountId)) return say(config?.messages.notReady ?? '');
+  if (plan === 'monthly' && document.documentElement.dataset.annualOnly) plan = 'annual';
   say('');
   currentPlan = plan;
   try {

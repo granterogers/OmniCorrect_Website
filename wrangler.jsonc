@@ -1,0 +1,32 @@
+// omnicorrect.com on Cloudflare Workers static assets (DECISIONS 13 Dec 2026: Workers, not Pages).
+// Deployed only by the hand-started GitHub workflow "Deploy website" (.github/workflows/deploy.yml), with the
+// Cloudflare token from the GitHub secret CLOUDFLARE_API_TOKEN. Nobody runs wrangler on a PC.
+// There is no Worker script: Cloudflare serves the built files in dist/ directly (free, unlimited static requests).
+// The custom domains are created by the deploy itself, with their DNS records.
+{
+  "$schema": "https://unpkg.com/wrangler@4.173.1/config-schema.json",
+  "name": "omnicorrect-site",
+  // Not a secret: the Cloudflare account that holds omnicorrect.com (tracker I1).
+  "account_id": "f7f442d0466b36e71a39fce3fc9e9e87",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a 404 status; /pricing and /pricing/ both work.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  // Production: omnicorrect.com, plus www (Cloudflare redirect rule www -> omnicorrect.com, see README).
+  "routes": [
+    { "pattern": "omnicorrect.com", "custom_domain": true },
+    { "pattern": "www.omnicorrect.com", "custom_domain": true }
+  ],
+  "env": {
+    // Staging: a private preview at staging.omnicorrect.com, hidden from search engines, with TODO markers shown.
+    "staging": {
+      "name": "omnicorrect-site-staging",
+      "routes": [{ "pattern": "staging.omnicorrect.com", "custom_domain": true }]
+    }
+  }
+}

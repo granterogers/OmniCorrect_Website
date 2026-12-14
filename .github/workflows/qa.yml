@@ -1,0 +1,85 @@
+# Quality checks on every push and pull request, in the cloud (nothing runs on a PC): type and content check, build,
+# accessibility and layout on every page, links, Lighthouse, and the pricing checkout against a fake Paddle.
+# The results are in the run's summary, and the full reports in its "qa-reports" artifact.
+name: QA
+
+on:
+  push:
+    paths-ignore: ['**.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # The site as it would go live: no TODO markers, real domain in canonical links, Paddle sandbox IDs.
+      PUBLIC_SHOW_TODOS: 'false'
+      PUBLIC_PADDLE_ENV: sandbox
+      BASE: http://127.0.0.1:4321
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: |
+          npm ci
+          # Playwright drives the browser checks; same version as the playwright-core that axe already uses.
+          npm install --no-save "playwright@$(node -p "require('playwright-core/package.json').version")"
+          npx playwright install --with-deps chromium
+
+      - name: Type and content check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Serve the built site
+        run: |
+          nohup npx astro preview --port 4321 --host 127.0.0.1 > preview.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs "$BASE/" > /dev/null && exit 0; sleep 1; done
+          cat preview.log; exit 1
+
+      - name: Accessibility and layout (every page, 3 widths, light and dark)
+        continue-on-error: true
+        run: npm run qa:pages -- "$BASE"
+
+      - name: Links
+        continue-on-error: true
+        run: npm run qa:links -- "$BASE"
+
+      - name: Lighthouse
+        continue-on-error: true
+        run: npm run qa:lighthouse -- "$BASE"
+
+      - name: Pricing checkout (fake Paddle)
+        continue-on-error: true
+        run: |
+          mkdir -p qa-reports
+          npm run test:checkout 2>&1 | tee qa-reports/checkout-full.log | grep -E '^(PASS|FAIL) ' > qa-reports/checkout.txt || true
+
+      - name: Placeholders still to fill in
+        run: npm run --silent qa:todos > qa-reports/todos.md
+
+      - name: Summary
+        run: node scripts/qa/summary.mjs
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-reports
+          path: qa-reports/
+          retention-days: 14

@@ -33,12 +33,17 @@ const cols = [
     ))}
     <div>
       <h2>{t('footer.contact')}</h2>
-      <ul><li><a href={`mailto:${site.emails.support}`}>{site.emails.support}</a></li></ul>
+      <ul>
+        <li><a href={`mailto:${site.emails.support}`}>{site.emails.support}</a></li>
+        <li><a href={`mailto:${site.emails.privacy}`}>{site.emails.privacy}</a></li>
+        <li><a href={site.paddle.customerPortalUrl} rel="noopener">{t('link.manageSubscription')}</a></li>
+      </ul>
     </div>
   </div>
   <div class="container base">
     <p>{t('footer.madeBy')}</p>
     <p>{t('footer.rights')}</p>
+    <p>{t('footer.paddle')}</p>
   </div>
 </footer>
 <style>

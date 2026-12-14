@@ -19,6 +19,8 @@ export const tokens: Record<string, string | number> = {
   supportEmail: site.emails.support,
   maker: site.publisher.maker,
   publisher: site.publisher.legalName,
+  signedAs: site.publisher.signedAs,
+  privacyEmail: site.emails.privacy,
   monthlyPrice: usd(p.monthly.amount),
   annualPrice: usd(p.annual.amount),
   annualPerMonth: usd(Math.round((p.annual.amount / 12) * 100) / 100),
@@ -27,13 +29,17 @@ export const tokens: Record<string, string | number> = {
   foundingPrice: usd(p.founding.firstYearAmount),
   trialDays: p.trialDays,
   refundDays: p.refundDays,
+  renewalRefundDays: p.renewalRefundDays,
+  foundingPlaces: p.founding.places,
   maxPcs: p.maxPcs,
   graceDays: p.licenceGraceDays,
   modelSize: `${site.download.modelDownloadGB} GB`,
   diskGB: site.requirements.diskGB,
   gpuMemoryGB: site.requirements.gpu.memoryGB,
   aiMemoryGB: site.requirements.aiMemoryGB,
+  minMemoryGB: site.requirements.minMemoryGB,
   cleanupMs: site.facts.cleanupMs.value,
+  cleanupSeconds: `${(site.facts.cleanupMs.value / 1000).toFixed(2)} s`,
   fixedPercent: `${site.facts.fixedPercent.value}%`,
   falseChangeOneIn: site.facts.falseChangeOneIn.value.toLocaleString('en-GB'),
   heldOutMessages: site.facts.heldOutMessages.value,
@@ -51,8 +57,13 @@ export const tokens: Record<string, string | number> = {
   measuredOn: new Date(site.facts.measuredOn).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   pauseShortcut: site.shortcuts.pause,
   undoShortcut: site.shortcuts.undo,
-  englishShortcut: site.shortcuts.englishMode,
 };
+
+/** Formats a YYYY-MM-DD date for copy, e.g. 13 December 2026. */
+export function longDate(iso: string) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
 
 /** Replaces {token} with its value from `vars`, then from site tokens. Unknown tokens are left as they are. */
 export function fill(text: string, vars: Record<string, string | number> = {}) {

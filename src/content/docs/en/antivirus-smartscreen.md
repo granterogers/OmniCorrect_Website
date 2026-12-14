@@ -19,7 +19,7 @@ New apps can also show a "Windows protected your PC" message. This message stops
 ## "Windows protected your PC"
 
 1. Click **More info**.
-2. Check that the publisher is **{publisher}**.
+2. Check that the publisher is **{signedAs}**.
 3. Click **Run anyway**.
 
 If the publisher is different, don't run the file. Delete it and download {product} again from the [download page](/download).
@@ -42,7 +42,7 @@ If Windows Security keeps stopping {product}, you can exclude its folder:
 2. Under **Virus & threat protection settings**, click **Manage settings**.
 3. Under **Exclusions**, click **Add or remove exclusions**.
 4. Click **Add an exclusion › Folder**.
-5. Choose `%LOCALAPPDATA%\Programs\{appFolder}`.
+5. Choose `%LOCALAPPDATA%\{appFolder}`.
 
 Only exclude this one folder. Keep your antivirus turned on.
 

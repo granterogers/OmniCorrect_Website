@@ -43,8 +43,8 @@ sections:
         title: "English only"
         body: "It corrects English only. It leaves other languages alone."
       - icon: spark
-        title: "One key for other languages"
-        body: "Writing in your own language? Press **{englishShortcut}** to turn English mode off. Press it again to turn it on."
+        title: "Your language stays yours"
+        body: "It leaves French, Spanish, German, Portuguese and Italian as you typed them. Want a break? Press **{pauseShortcut}** to pause it. Press it again to turn it back on."
       - icon: check
         title: "Quiet when it isn't sure"
         body: "If it isn't sure, it does nothing. It would rather leave a mistake than change what you meant."

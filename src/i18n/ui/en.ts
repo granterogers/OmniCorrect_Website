@@ -22,7 +22,7 @@ export const en = {
   'cta.emailSubject': '{product} download link',
   'cta.emailBody': 'Download {product} for Windows: {url}',
 
-  'trust.windows': 'Windows 10 & 11',
+  'trust.windows': 'Windows 11',
   'trust.offline': 'Works offline',
   'trust.signed': 'Signed app',
   'trust.store': 'Also on Microsoft Store',
@@ -53,15 +53,19 @@ export const en = {
 
   'faq.title': 'Questions',
 
+  'legal.draft': 'Draft: this text has not yet had a legal review, and the highlighted items are still open.',
   'footer.product': 'Product',
   'footer.help': 'Help',
   'footer.compare': 'Compare',
   'footer.legal': 'Legal',
   'footer.contact': 'Contact',
   'footer.madeBy': 'Made by {maker}, an independent developer.',
-  'footer.rights': '© {year} {publisher}',
+  'footer.rights': '© {year} {publisher}.',
+  // Required by Paddle (content pack, home.md footer).
+  'footer.paddle': 'Orders are processed by our online reseller Paddle.com, who is the Merchant of Record.',
 
   'link.features': 'Features',
+  'link.manageSubscription': 'Manage subscription',
   'link.pricing': 'Pricing',
   'link.download': 'Download',
   'link.privacy': 'How local AI works',
@@ -135,6 +139,8 @@ export const en = {
   'compare.perYear': 'Price per year',
   'compare.sources': 'Sources',
   'compare.others': 'Other comparisons',
+  'compare.theirPrices': '{name} prices',
+  'compare.teaserNote': 'Competitor prices from their own pages or help centres, checked {date}. Each tool has strengths we don\'t; see the full comparisons.',
   'compare.verifyNote': 'These details were checked on {date}. Products change, so please check the sources.',
   'onThisPage': 'On this page',
   'examples.typed': 'You type',

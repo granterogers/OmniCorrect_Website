@@ -19,7 +19,7 @@ Check that your PC has:
 
 1. Go to the [download page](/download) and click **Download for Windows**.
 2. Open the file you downloaded.
-3. If Windows shows a blue "Windows protected your PC" message, click **More info**. Check that the publisher is **{publisher}**, then click **Run anyway**. [Read more about this message](/docs/antivirus-smartscreen).
+3. If Windows shows a blue "Windows protected your PC" message, click **More info**. Check that the publisher is **{signedAs}**, then click **Run anyway**. [Read more about this message](/docs/antivirus-smartscreen).
 4. Follow the steps on the screen. You don't need admin rights.
 <!-- CHECK: the signed installer isn't built yet. Confirm its steps, and that it needs no admin rights. -->
 5. When it's done, {product} starts and a welcome window opens. Go on to [First run and the AI model download](/docs/first-run).
@@ -38,7 +38,7 @@ It starts by itself when you sign in to Windows. To change this, open **Settings
 
 ## Where it keeps its files
 
-- The app: `%LOCALAPPDATA%\Programs\{appFolder}`
+- The app and the AI model: `%LOCALAPPDATA%\{appFolder}`
 - Your settings and your dictionary: `%APPDATA%\{appFolder}`
 
 Updates never change your settings or your dictionary.

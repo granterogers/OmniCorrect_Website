@@ -1,42 +1,52 @@
-# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+# Facts from the content pack (commercialisation repo research/website/compare/windows-text-suggestions.yaml, 13 Dec 2026).
+# verifyBeforePublishing must be empty before a production deploy (the deploy workflow refuses otherwise).
 name: Windows text suggestions
 order: 4
-verified: false
-checkedOn: "TODO"
+checkedOn: "2026-12-13"
+competitorUrl: "https://support.microsoft.com/en-US/accessibility/windows/enable-text-suggestions-in-windows"
 sources:
-  - { label: "Microsoft Support: text suggestions", url: "https://support.microsoft.com/windows" }
+  - { label: "Microsoft Support, Enable text suggestions in Windows", url: "https://support.microsoft.com/en-US/accessibility/windows/enable-text-suggestions-in-windows" }
+prices:
+  - { plan: "Built into Windows", billing: "free", price: "$0" }
 pricePerYear: 0
-priceNote: "Free, built into Windows; off by default"
+priceNote: "Built into Windows"
 teaser:
   allApps: { v: yes }
-  onDevice: { v: no, note: "No AI clean-up" }
-  autoFix: { v: no, note: "Suggestions only" }
-  tabPrediction: { v: partly, note: "Single words, picked with the arrow keys" }
+  onDevice: { v: info, note: "On your PC, but no AI clean-up" }
+  autoFix: { v: no }
+  tabPrediction: { v: partly, note: "Single words" }
   keepsVoice: { v: yes }
 strengths:
-  - "Free and already on your PC"
-  - "Works in many languages"
+  - "Free and built into Windows"
+  - "Suggestions in several languages"
 
-# ---- full comparison page (/compare/windows-text-suggestions). VERIFY BEFORE PUBLISHING. ----
-title: "{product} vs Windows 11 text suggestions"
-description: "Windows text suggestions are free and built in. Here is what they do on a physical keyboard, what they don't, and when {product} is worth adding."
-summary: "Windows has free text suggestions built in, but they are off by default for a physical keyboard and suggest single words. {product} adds automatic fixes for typing slips, a sentence clean-up by an AI on your PC, and Tab to finish words and your own phrases. If single-word suggestions are enough for you, Windows is free. If you want fewer typos, {product} does much more."
+title: "{product} vs Windows text suggestions"
+description: "Windows has free built-in word suggestions. Here's what they do, how to turn them on, and when {product}'s AI typo fixing is worth adding."
+summary: "Windows 11 can suggest words as you type on a physical keyboard. It's free, private and built in, but it's turned on in Settings, it suggests single words, and you pick one with the arrow keys and Enter. {product} goes further: it fixes slips automatically, cleans up whole sentences with on-device AI, and finishes phrases with Tab. Try the Windows feature first. If it's enough for you, you don't need us."
 table:
-  - { label: "Price", us: { v: info, note: "Basic free; Pro {annualPrice} a year" }, them: { v: yes, note: "Free, built in" } }
-  - { label: "Fixes typing slips automatically", us: { v: yes }, them: { v: no, note: "Suggestions only" } }
-  - { label: "AI sentence clean-up", us: { v: yes, note: "On your PC" }, them: { v: no } }
-  - { label: "Word suggestions", us: { v: yes, note: "Tab to take one; learns your phrases" }, them: { v: partly, note: "Single words, picked with the arrow keys" } }
-  - { label: "Turned on by default", us: { v: yes }, them: { v: no } }
-  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "Many languages" } }
+  - { label: "Works in most Windows apps", us: { v: yes }, them: { v: yes } }
+  - { label: "Where your text is checked", us: { v: yes, note: "On your PC" }, them: { v: yes, note: "On your PC" } }
+  - { label: "Cost", us: { v: info, note: "Basic free; Pro {annualPrice} a year" }, them: { v: yes, note: "Free" } }
+  - { label: "Turned on by default", us: { v: yes, note: "Yes, after install" }, them: { v: no, note: "No, you switch it on in Settings" } }
+  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: no } }
+  - { label: "AI clean-up of the whole sentence", us: { v: yes, note: "Yes (Pro)" }, them: { v: no } }
+  - { label: "Suggestions", us: { v: yes, note: "Phrases, accepted with Tab" }, them: { v: partly, note: "Single words, chosen with Up arrow and Enter" } }
+  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "Several, with multilingual suggestions" } }
+  - { label: "Per-app on/off", us: { v: yes }, them: { v: no } }
 betterUs:
-  - "You want slips fixed for you, not just suggestions."
-  - "You want whole sentences tidied: capitals, apostrophes, joined words."
-  - "You want suggestions that learn your own phrases."
+  - "You want mistakes fixed for you, not just words suggested."
+  - "You want whole sentences tidied: capitals, apostrophes, mixed-up letters."
+  - "You want to finish common phrases with a single Tab."
+  - "You want to turn help off in some apps and keep it in others."
 betterThem:
-  - "You only want occasional single-word suggestions, for free."
-  - "You type in many languages and want suggestions in each."
+  - "You only want occasional word suggestions and nothing else."
+  - "You type in several languages and want suggestions in each."
+  - "You don't want to install anything."
 faq:
   - q: "How do I turn on Windows text suggestions?"
-    a: "In Windows 11, open **Settings › Time & language › Typing** and turn on text suggestions for the physical keyboard."
-  - q: "Should I turn them off if I use {product}?"
-    a: "Two sets of suggestions at once can be busy. Many people turn the Windows ones off, but you don't have to."
+    a: "Open Settings → Time & language → Typing and turn on 'Show text suggestions when typing on the physical keyboard'. You can also turn on 'Multilingual text suggestions'."
+  - q: "Should I use both?"
+    a: "We suggest turning the Windows suggestions off while you use {product}, so you don't see two sets of suggestions at once."
+verifyBeforePublishing:
+  - "Confirm on a clean Windows 11 install that physical-keyboard text suggestions are off by default (Microsoft's page implies it but doesn't say)."
+  - "Check whether current Windows 11 builds include an autocorrect switch for physical keyboards, and add a row if so."

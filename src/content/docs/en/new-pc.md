@@ -10,10 +10,10 @@ One Pro licence works on up to {maxPcs} of your own PCs. If you get a new PC, yo
 ## On your old PC
 
 1. Double-click the {product} icon in the system tray to open **Settings**.
-2. Go to **Licence**.
-3. Click **Deactivate this PC**. This frees one place on your licence.
+2. Go to **Account**.
+3. In the list of PCs on your licence, click **Remove** next to this PC. This frees one place on your licence.
 
-<!-- CHECK: the licence system is not in the app yet. Confirm the Settings › Licence page and the name of the deactivate button. -->
+You can also do this from the new PC: when your licence already has {maxPcs} PCs, the **Account** page shows the list, and you can remove one there.
 
 If you still use fewer than {maxPcs} PCs, you can skip this step.
 
@@ -21,14 +21,12 @@ If you still use fewer than {maxPcs} PCs, you can skip this step.
 
 1. [Install {product}](/docs/installing).
 2. Let it [download the AI model](/docs/first-run).
-3. Open **Settings › Licence**.
-4. Enter your licence key and activate it. Your licence key is in the email you got when you bought Pro.
-
-<!-- CHECK: confirm the licence key entry steps and button name in Settings › Licence. -->
+3. Open **Settings › Account**.
+4. Choose **Enter a licence key** and paste your key. Your licence key is in the email you got when you bought Pro. Can't find it? Choose **Restore purchase**, and we email it to the address you bought with.
 
 ## If your old PC is lost or broken
 
-You can't deactivate a PC that you can't use. Email {supportEmail} from the email address you used to buy Pro. Tell us which PC you no longer have, and we will free its place.
+Use **Remove** in the list of PCs from any of your other PCs. Email {supportEmail} from the email address you used to buy Pro. Tell us which PC you no longer have, and we will free its place.
 
 <!-- CHECK: confirm how support frees a place for a lost PC. -->
 

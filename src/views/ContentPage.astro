@@ -133,12 +133,13 @@ for (const s of (c.sections ?? []).filter((s: any) => s.type === 'faq')) faqByTa
                 <tr>
                   <th scope="row">{fill(x.purpose)}{x.optional && <span class="optional">{fill(s.optionalLabel)}</span>}</th>
                   <td>{fill(x.when)}</td><td>{fill(x.sends)}</td>
-                  <td>{x.host === 'TODO' ? <Todo text="host" /> : <code>{x.host}</code>}</td>
+                  <td>{x.host === 'TODO' ? <Todo text="host" /> : x.host.split(', ').map((h, i) => <>{i > 0 && ', '}<code>{h}</code></>)}</td>
                 </tr>
               ))}</tbody>
             </table>
           </div>
         )}
+        {s.type === 'connections' && s.note && <p class="conn-note">{fill(s.note)}</p>}
 
         {s.type === 'shortcuts' && (
           <div class="table-wrap" role="region" aria-labelledby={`s${n}`} tabindex="0">
@@ -249,4 +250,5 @@ for (const s of (c.sections ?? []).filter((s: any) => s.type === 'faq')) faqByTa
   .links p { color: var(--muted); font-size: var(--step--1); }
   .todo-row, .after { margin-top: 1rem; }
   .after { color: var(--muted); }
+  .conn-note { margin-top: 1rem; color: var(--muted); font-size: var(--step--1); }
 </style>

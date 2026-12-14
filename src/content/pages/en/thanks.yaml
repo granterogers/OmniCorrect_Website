@@ -1,20 +1,23 @@
 # Shown after a successful checkout. Not indexed by search engines.
+# Copy from the content pack (pricing.md, "/thanks"), matched to the app as built: the key is emailed by OmniCorrect's
+# licence server (Resend, mail.omnicorrect.com), and the app's Account page has "Enter a licence key" and
+# "Restore purchase" (app D272). The pack's "/account#resend" page doesn't exist: Restore purchase does that job.
 meta:
   title: "Thank you for buying {product} Pro"
-  description: "Your licence key is on its way by email. Activate Pro in three steps."
+  description: "Your licence key is on its way by email. Turn on Pro in three steps."
 
-headline: "Thank you. Your Pro licence is on its way."
-sub: "Your licence key will arrive by email in the next few minutes, from Paddle, who handle our payments."
+headline: "Thank you! You're now a {product} Pro user."
+sub: "We've emailed your licence key to the address you used at checkout. It usually arrives within a minute. Check your spam folder if you can't see it."
 
 steps:
-  title: "Activate Pro in 3 steps"
+  title: "Turn on Pro in 3 steps"
   items:
-    - title: "Find the email"
-      text: "Look for an email from Paddle with your receipt and licence key. If it isn't there after 10 minutes, check your spam folder."
     - title: "Open {product}"
-      text: "Click the {product} icon in the system tray, then open **Settings › Licence**."
-    - title: "Paste your key"
-      text: "Paste the key and click **Activate**. Pro now works on this PC. You can use the same key on up to {maxPcs} PCs."
+      text: "Not installed yet? [Download it here](/download)."
+    - title: "Go to Account and choose “Enter a licence key”"
+      text: "Double-click the {product} icon in the system tray to open Settings, then choose **Account**. Paste the key from the email."
+    - title: "That's it"
+      text: "Pro is on. You can use the same key on up to {maxPcs} PCs."
 
-notInstalled: "Haven't installed it yet? [Download {product}](/download). Your key will be ready when you are."
-help: "Need help? Email [{supportEmail}](mailto:{supportEmail}). You can see your receipts and manage your plan on your [account page]({accountUrl})."
+notInstalled: "Paddle, who handle our payments, also sends you a receipt by email."
+help: "No email after 10 minutes? In the app, open **Account** and choose **Restore purchase**, or write to [{supportEmail}](mailto:{supportEmail}). You can see your receipts and manage your plan on your [account page]({accountUrl})."

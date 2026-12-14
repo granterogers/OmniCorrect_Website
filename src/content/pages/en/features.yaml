@@ -94,11 +94,11 @@ sections:
     link: { label: "How to turn it off in an app", href: "/docs/excluding-an-app" }
 
   - type: text
-    id: english-mode
-    title: "Other languages: the English-mode shortcut"
+    id: other-languages
+    title: "Other languages are left alone"
     body:
-      - "{product} corrects English only and works with any keyboard layout. If you also write in another language, press **{englishShortcut}** to turn English mode off while you write it, and press it again to turn it back on."
-    link: { label: "More about English mode", href: "/docs/english-mode" }
+      - "{product} corrects English only and works with any keyboard layout. It recognises French, Spanish, German, Portuguese and Italian and leaves them exactly as you typed them. Writing a long message in another language? Press **{pauseShortcut}** to pause {product}, and press it again when you go back to English."
+    link: { label: "All the shortcuts", href: "/docs/shortcuts" }
 
   - type: shortcuts
     id: shortcuts
@@ -108,8 +108,7 @@ sections:
     rows:
       - { what: "Take the suggestion", keys: "Tab", note: "Only while a suggestion is showing." }
       - { what: "Undo the last correction", keys: "{undoShortcut}", note: "From anywhere in the same text box. It also adds the word to your dictionary." }
-      - { what: "Pause or resume", keys: "{pauseShortcut}", note: "Or click the tray icon." }
-      - { what: "Turn English mode on or off", keys: "{englishShortcut}", note: "For writing in another language." }
+      - { what: "Pause or resume", keys: "{pauseShortcut}", note: "Or click the tray icon. Useful while you write in another language." }
 
   - type: text
     id: performance

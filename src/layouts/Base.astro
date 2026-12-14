@@ -46,7 +46,7 @@ const ogImage = new URL(localisedPath(`/og/${ogSlug}.png`, 'en'), Astro.site).hr
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={localeMeta[a.l].htmlLang} href={a.href} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || site.flags.noindex) && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />

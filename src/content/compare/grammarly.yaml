@@ -1,50 +1,64 @@
-# VERIFY BEFORE PUBLISHING: every figure below is seed data from the brief, not yet checked.
+# Facts from the content pack (commercialisation repo research/website/compare/grammarly.yaml, checked 13 Dec 2026).
+# verifyBeforePublishing must be empty before a production deploy (the deploy workflow refuses otherwise).
 name: Grammarly
 order: 1
-verified: false
-checkedOn: "TODO"
+checkedOn: "2026-12-13"
+competitorUrl: "https://www.grammarly.com/"
 sources:
-  - { label: "Grammarly plans", url: "https://www.grammarly.com/plans" }
+  - { label: "Grammarly plans page", url: "https://www.grammarly.com/plans" }
+  - { label: "Grammarly support, Pro subscription prices", url: "https://support.grammarly.com/hc/en-us/articles/115000090011" }
+prices:
+  - { plan: "Free", billing: "free", price: "$0", note: "100 AI prompts a month" }
+  - { plan: "Pro", billing: "monthly", price: "$30", note: "per member per month" }
+  - { plan: "Pro", billing: "quarterly", price: "$60", note: "per member every 3 months" }
+  - { plan: "Pro", billing: "yearly", price: "$144", note: "per member, about $12 a month; 2,000 AI prompts a month" }
 pricePerYear: 144
-priceNote: "Pro, $12 a month billed yearly ($30 billed monthly)"
+priceNote: "Pro, billed yearly (or $30 a month)"
 teaser:
-  allApps: { v: partly, note: "Many apps, through its desktop app" }
-  onDevice: { v: no, note: "Cloud" }
-  autoFix: { v: no, note: "You accept each suggestion" }
+  allApps: { v: partly, note: "Most apps" }
+  onDevice: { v: no, note: "No (cloud)" }
+  autoFix: { v: no, note: "No, you accept suggestions" }
   tabPrediction: { v: no }
-  keepsVoice: { v: info, note: "Offers rewrites and tone changes" }
+  keepsVoice: { v: info, note: "Offers rewrites" }
 strengths:
-  - "Rewrites for tone and clarity"
-  - "Plagiarism check"
+  - "Rewrites sentences and adjusts tone"
+  - "Plagiarism and AI-text detection"
   - "Apps for Mac, iPhone and Android"
 
-# ---- full comparison page (/compare/grammarly). VERIFY BEFORE PUBLISHING. ----
-title: "{product} vs Grammarly: a Grammarly alternative for Windows"
-description: "{product} and Grammarly compared fairly: where your text goes, which apps they work in, rewrites vs fixes, languages, platforms and price per year."
-summary: "Grammarly is a cloud writing assistant with rewrites, tone suggestions and apps on many platforms. {product} is a Windows-only autocorrect that fixes typing slips automatically, with an AI that runs on your PC. If you want help rewriting, choose Grammarly. If you want your slips fixed quietly and your text kept on your PC, choose {product}."
+title: "{product} vs Grammarly for Windows"
+description: "{product} vs Grammarly: private on-device typo fixing and Tab prediction for Windows, compared fairly with Grammarly's cloud writing assistant."
+summary: "Grammarly is a full writing assistant. It runs in the cloud and suggests rewrites, tone changes and clearer sentences across Windows, Mac and mobile. {product} does a smaller job: it fixes typing slips as you type and finishes phrases with Tab, with the AI running on your own PC. Which is better depends on whether you want help rewriting, or fewer typos without your text leaving your computer."
 table:
-  - { label: "Where your text is checked", us: { v: yes, note: "On your PC" }, them: { v: info, note: "On Grammarly's servers (cloud)" } }
-  - { label: "Fixes slips without you clicking", us: { v: yes }, them: { v: no, note: "You accept each suggestion" } }
-  - { label: "Rewrites and tone suggestions", us: { v: no, note: "On purpose: keeps your words" }, them: { v: yes } }
-  - { label: "Tab to finish words", us: { v: yes }, them: { v: no } }
-  - { label: "Works in Windows apps", us: { v: yes, note: "Apps that share text with Windows" }, them: { v: partly, note: "Many apps, through its desktop app" } }
-  - { label: "Mac, iPhone and Android", us: { v: no, note: "Windows only" }, them: { v: yes } }
-  - { label: "Plagiarism check", us: { v: no }, them: { v: yes, note: "On paid plans" } }
-  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: info, note: "English, plus translation features" } }
-  - { label: "Free plan", us: { v: yes, note: "Basic, forever" }, them: { v: yes } }
+  - { label: "Works in most Windows apps", us: { v: yes, note: "Yes, at the keyboard level" }, them: { v: yes, note: "Yes, with the Grammarly for Windows app" } }
+  - { label: "Where your text is checked", us: { v: yes, note: "On your PC. Nothing is sent" }, them: { v: info, note: "On Grammarly's servers (cloud)" } }
+  - { label: "Works offline", us: { v: yes }, them: { v: no } }
+  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: no, note: "No, you accept each suggestion" } }
+  - { label: "Finish phrases with Tab", us: { v: yes }, them: { v: no } }
+  - { label: "Rewrites sentences and adjusts tone", us: { v: no, note: "No, by design" }, them: { v: yes, note: "Yes (Pro)" } }
+  - { label: "Plagiarism and AI-text detection", us: { v: no }, them: { v: yes, note: "Yes (Pro)" } }
+  - { label: "Languages corrected", us: { v: info, note: "English (UK or US spelling)" }, them: { v: info, note: "English" } }
+  - { label: "Mac, iPhone and Android", us: { v: no, note: "No, Windows only" }, them: { v: yes } }
+  - { label: "Free plan", us: { v: yes, note: "Basic: instant fixes, free forever" }, them: { v: yes, note: "Free: basic fixes, 100 AI prompts a month" } }
 betterUs:
-  - "You write confidential text and don't want it sent to a cloud service."
-  - "You want slips fixed automatically, without clicking each suggestion."
-  - "You want your own words kept: no rewrites, no tone changes."
-  - "You want word completion with Tab, in every Windows app."
-  - "You want to pay less: {annualPrice} a year for Pro."
+  - "You don't want what you type (emails, chats, client details) sent to a cloud service."
+  - "You want typos fixed as you type, without stopping to click suggestions."
+  - "You want your own words and style kept, not rewritten."
+  - "You work offline or on restricted networks."
+  - "You want Tab to finish common phrases in every app."
+  - "You want to pay much less than Grammarly Pro."
 betterThem:
   - "You want help rewriting sentences, changing tone or making text shorter."
-  - "You need a plagiarism check."
-  - "You also write on a Mac, iPhone or Android phone."
-  - "Your company already provides Grammarly with central admin controls."
+  - "You need a plagiarism check or AI-text detection."
+  - "You write on a Mac, iPhone or Android as well as Windows."
+  - "Your team needs shared style guides and admin controls."
 faq:
+  - q: "Is {product} a Grammarly alternative?"
+    a: "For fixing typing mistakes in every Windows app, yes. It doesn't rewrite sentences or check tone. If that's what you use Grammarly for, keep Grammarly."
   - q: "Can I use both?"
-    a: "Yes. If an app corrects a word itself, {product} notices and stays out of the way. You may want to turn off one set of suggestions to keep things calm."
-  - q: "Is {product} a full Grammarly replacement?"
-    a: "Not for everyone. It fixes typing slips and finishes words. It doesn't rewrite or suggest tone. If you mostly want clean, typo-free text and privacy, it can replace Grammarly for you."
+    a: "Yes. To avoid two tools changing the same text, turn {product} off in the apps where you use Grammarly most, or turn off Grammarly's autocorrect there."
+  - q: "Why is {product} cheaper?"
+    a: "The AI runs on your own PC, so we don't pay for servers to read your text. We pass that saving on."
+verifyBeforePublishing:
+  - "Grammarly for Windows: confirm it still has no on-device or offline mode."
+  - "Confirm Grammarly has no as-you-type phrase completion on Windows desktop (it has had AI autocomplete experiments)."
+  - "Re-check the $144 / $30 prices on grammarly.com/plans in its Yearly and Monthly views."

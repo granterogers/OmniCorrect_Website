@@ -2,7 +2,7 @@
 /** Small comparison table. Our column comes from the page copy, competitors from src/content/compare. */
 import Icon from './Icon.astro';
 import Todo from './Todo.astro';
-import { fill, usd } from '~/lib/fill';
+import { fill, usd, longDate } from '~/lib/fill';
 import { useT, type Locale } from '~/i18n';
 type Cell = { v: 'yes' | 'no' | 'partly' | 'info'; note?: string };
 interface Props {
@@ -10,14 +10,15 @@ interface Props {
   label: string;
   rows: Record<string, string>;
   us: Record<string, Cell | string>;
-  competitors: { id: string; data: { name: string; verified: boolean; pricePerYear: number | null; priceNote: string; teaser: Record<string, Cell> } }[];
+  competitors: { id: string; data: { name: string; verifyBeforePublishing: string[]; checkedOn: string; pricePerYear: number | null; priceText?: string; priceNote: string; teaser: Record<string, Cell> } }[];
 }
 const { locale, label, rows, us, competitors } = Astro.props;
 const t = useT(locale);
 const keys = ['allApps', 'onDevice', 'autoFix', 'tabPrediction', 'keepsVoice'] as const;
 const icon = { yes: 'check', no: 'cross', partly: 'partly', info: 'info' } as const;
 const word = { yes: t('compare.yes'), no: t('compare.no'), partly: '', info: '' };
-const unverified = competitors.some((c) => !c.data.verified);
+const unverified = competitors.some((c) => c.data.verifyBeforePublishing.length > 0);
+const checkedOn = longDate(competitors.map((c) => c.data.checkedOn).sort()[0]);
 ---
 <div class="wrap" role="region" aria-label={label} tabindex="0">
   <table>
@@ -45,12 +46,13 @@ const unverified = competitors.some((c) => !c.data.verified);
       <tr>
         <th scope="row">{rows.price}</th>
         <td class="us">{fill(us.price as string)}</td>
-        {competitors.map((c) => <td>{c.data.pricePerYear === null ? '—' : c.data.pricePerYear === 0 ? t('compare.free') : t('compare.about', { price: usd(Math.round(c.data.pricePerYear)) })}</td>)}
+        {competitors.map((c) => <td>{c.data.priceText ?? (c.data.pricePerYear === null ? '—' : c.data.pricePerYear === 0 ? t('compare.free') : usd(c.data.pricePerYear))}</td>)}
       </tr>
     </tbody>
   </table>
 </div>
-{unverified && <p class="verify"><Todo text="Competitor figures are seed data from the brief. Verify before publishing (src/content/compare)." /></p>}
+<p class="footnote">{t('compare.teaserNote', { date: checkedOn })}</p>
+{unverified && <p class="verify"><Todo text="Some competitor facts still need checking before publishing (verifyBeforePublishing in src/content/compare)." /></p>}
 <style>
   .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
   .wrap:focus-visible { outline-offset: 2px; }
@@ -67,4 +69,5 @@ const unverified = competitors.some((c) => !c.data.verified);
   .cell--no :global(svg) { color: var(--muted); }
   .cell--partly :global(svg), .cell--info :global(svg) { color: var(--muted); }
   .verify { margin-top: 0.75rem; }
+  .footnote { margin-top: 0.75rem; font-size: var(--step--1); color: var(--muted); }
 </style>

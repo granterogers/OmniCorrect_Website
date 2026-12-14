@@ -1,22 +1,23 @@
-# Quality report (Phase 4)
+# Quality report
 
-Checked on 30 November 2026, on the build that will ship (`PUBLIC_SHOW_TODOS=false`), and checked again after the demo video and feature clip were added (all results below still hold; the home page is now about 745 KB, with the largest paint at 0.9 s on mobile). Re-run any check with the
-commands at the end.
+Checked on 14 December 2026, after the move to OmniCorrect, on the build that will ship (`PUBLIC_SHOW_TODOS=false`).
+The same checks now run in GitHub Actions on every push (workflow **QA**; its summary page reads like the table
+below, and the full reports are in the run's `qa-reports` artifact). The first results, from 30 November, are in the
+"What the pass fixed" notes further down.
 
 ## Results
 
 | Check | Result |
 |---|---|
 | Lighthouse, 16 main pages × mobile and desktop | **100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on every page, except `/thanks` SEO 69, which is on purpose: it's hidden from search engines. |
-| axe-core, WCAG 2.2 A + AA, all 35 live pages × 360 / 768 / 1440 px × light and dark | **0 violations** (210 page checks) |
-| Blog drafts (3 articles, index, tags) × 360 / 1440 px × light and dark | **0 violations** |
+| axe-core, WCAG 2.2 A + AA, all 34 live pages × 360 / 768 / 1440 px × light and dark | **0 violations** |
 | Reduced motion: axe on the pages with the typing motif | **0 violations**; no animations run |
-| Sideways scrolling at 360 / 768 / 1440 px | **None** on any page |
-| Keyboard: every tab stop on the home page, light and dark | **44 tab stops, all with a visible focus ring** |
+| Sideways scrolling at 360 / 768 / 1440 px | **None** on any page (the legal tables now wrap on phones) |
+| Keyboard: every tab stop on the home page, light and dark | **42 tab stops, all with a visible focus ring** |
 | Script errors in the browser | **None** |
-| Links | **0 broken** internal links (92); **0 broken** external links (213 on live pages, 128 in the blog drafts) |
-| Titles and descriptions | Unique on every page; one `<h1>` per page; canonical URL on every page |
-| JavaScript on the home page | About 1.6 KB (limit 100 KB). Paddle.js loads only on `/pricing`. |
+| Links | **323 checked: 0 broken** internal or external |
+| Checkout against a fake Paddle.js | **24 / 24 passed**: local prices, the three checkouts, Founding Member discount, yearly-only (Tier C) countries by country and by price, Paddle blocked, `/thanks` |
+| Type and content checks (`astro check`) | **0 errors, 0 warnings** |
 
 ## What the pass fixed
 
@@ -46,60 +47,45 @@ Reports go to `qa-reports/` (not committed).
 
 ## Everything that needs your input
 
-The same list, file by file, comes from `npm run qa:todos`. Items marked ★ block launch.
-
-### Name, domain, contact
-- ★ Product name, tagline and domain: `src/config/site.ts` → `product`.
-- ★ Support and press email: `site.ts` → `emails`.
-- ★ Publisher legal name (must match the code-signing certificate and the Paddle account): `site.ts` → `publisher`.
+The same list, file by file, comes from `npm run qa:todos` (84 items on 14 Dec; the QA workflow attaches it as
+`todos.md`). Items marked ★ block launch.
 
 ### Paddle and analytics
-- ★ Sandbox client token (`.env`) and sandbox price IDs for Pro Monthly and Pro Annual (`site.ts` → `pricing`).
-- ★ Live client token and live price IDs.
-- Founding Member discount ID (sandbox and live) and, if you want the counter, `seatsLeft`.
-- ★ Customer portal URL (the "Account" link): `site.ts` → `paddle.customerPortalUrl`.
-- ★ Plausible: register the domain and set `PUBLIC_PLAUSIBLE_DOMAIN`.
+- ★ Paddle sandbox client token as GitHub secret `PADDLE_CLIENT_TOKEN_SANDBOX` (README, "Deploy").
+- ★ Live price IDs, live discount ID, live client token (`PADDLE_CLIENT_TOKEN_LIVE`) and the live customer portal
+  URL, once the live Paddle account exists (tracker L4): `site.ts` → `pricing`, `paddle`.
+- Paddle checkout settings: default payment link and approved domain (README, "Paddle").
+- Plausible: register omnicorrect.com and add the `PLAUSIBLE_DOMAIN` secret (tracker I6).
 
 ### Download and release
-- ★ Installer URL, version, date and SHA-256: `src/config/release.json` (the release pipeline can write it).
+- ★ SHA-256 and sizes of the first stable installer: `src/config/release.json` (the release pipeline can write it).
+- `flags.signedApp` and the SmartScreen steps stay true only once the installer is signed (tracker B2).
 - Microsoft Store URL and winget ID, then switch on `flags.storeBadge` / `flags.winget`.
-- `flags.signedApp` stays on only once the installer is signed.
 
 ### Media
-- Done: hero demo video (`public/media/demo.*`, with captions, poster and transcript) and the "Instant fixes" clip
-  (`public/media/clip-instant.*`, with captions and a text alternative), both recorded from the real app on
-  30 November 2026.
-- SmartScreen screenshots (800×600, the message as it first appears and after "More info"): waiting for the signed
-  installer. The `/download` slot stays a placeholder until then.
-- Your photo for `/about` (optional, at least 600×600). Logo files are done: run `npm run brand` again after renaming.
+- ★ 14 screenshots still show "Global Autocorrect" (list in `MIGRATION.md`). The demo videos don't.
+- SmartScreen screenshots for `/download`: waiting for the signed installer.
+- Your photo for `/about` (optional).
 
-### Words only you can write
-- ★ Legal text for all six `/legal/*` pages (privacy, EULA, terms, refunds, cookies, third-party notices).
-- `/about`: who you are and why you built it (two bracketed gaps in `src/content/pages/en/about.yaml`).
-- `/privacy`: the host for each connection, and a check of every line, in `src/content/network/en.yaml`. The
-  licence-check line ("your licence key and an anonymous ID for this PC") is a guess at the future licence system.
+### Words only you can write or approve
+- ★ Legal pages: every highlighted `[FILL IN]` and `[SOLICITOR CHECK]` note (privacy 16, EULA 16, terms 10,
+  refunds 6, cookies 3, third-party notices 1), then remove `draft: true` (tracker B5, C3).
+- `/about`: who you are and why you built it (`src/content/pages/en/about.yaml`).
 
 ### Facts to check before publishing
-- ★ Competitor data in the four `src/content/compare/*.yaml` files: prices, features and sources. Then set
-  `verified: true` and `checkedOn`.
-- Blog drafts: 11 `VERIFY` notes (Windows 11 settings labels, Grammarly's company name and Block List, Outlook and
-  Gmail settings). They show as yellow notes in `npm run dev`.
+- ★ Competitor facts: the `verifyBeforePublishing` list in each of the four `src/content/compare/*.yaml` files.
+  A production deploy refuses to run until they are empty.
+- Blog drafts: 11 `VERIFY` notes.
+- Help pages: 6 `CHECK` notes about app features not built yet (trial and Basic/Pro, signed installer, how support
+  frees a place for a lost PC, instant fixes during the first download).
 
 ### Depends on the app release the site launches with
-These are described as the brief asked, but aren't in the app yet. Each has a `CHECK` note in the help pages.
 - ★ 14-day Pro trial with no card, then Basic free forever; the Basic/Pro split.
-- ★ Licence key by email, Settings › Licence, Activate / Deactivate, 3 PCs per licence, 30-day offline grace.
-- ★ English-mode shortcut: its real default (placeholder Ctrl+Alt+E in `site.ts` → `shortcuts.englishMode`), what it
-  switches off, and how the app shows it.
-- ★ Signed installer that needs no admin rights. The current install script may ask once to install the Visual C++
-  runtime, and `/docs/installing` says so.
-- An uninstaller with an "Installed apps" entry, and what it removes.
-- Crash reports and usage statistics as opt-in settings.
-- Instant fixes working while the first model download runs.
-- Hero subhead names Outlook, Teams and WhatsApp; the app's tested list doesn't include them yet. Mark apps as tested in
-  `src/content/apps/tested.yaml` as they pass.
+- ★ Account page: Enter a licence key, Remove, Restore purchase; 3 PCs per licence; 30-day offline grace.
+- ★ Signed installer that needs no admin rights.
+- Hero subhead names Outlook, Teams and WhatsApp; mark apps as tested in `src/content/apps/tested.yaml` as they pass.
 - Measured numbers in `site.ts` → `facts` still match the latest holdout run.
 
 ### When you go live
-- Set `SITE_URL` to the real domain and `PUBLIC_SHOW_TODOS=false` on Cloudflare Pages.
+- Run **Deploy website** with `production` (and `live` Paddle once L4 is done).
 - Publish blog posts by setting `draft: false` once their notes are checked.

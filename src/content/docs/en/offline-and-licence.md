@@ -28,9 +28,7 @@ Nothing you type is ever sent. See [how local AI works](/privacy).
 
 ## The grace period
 
-Pro checks your licence from time to time. If your PC is offline, Pro keeps working for {graceDays} days. When you are online again, {product} checks your licence by itself and the {graceDays} days start again.
-
-<!-- CHECK: the licence system is not in the app yet. Confirm how often it checks and that the grace period resets after each check. -->
+Pro checks your licence about once a day, in the background, when your PC is online. If your PC is offline, Pro keeps working for {graceDays} days after the last successful check. When you are online again, {product} checks your licence by itself and the {graceDays} days start again.
 
 ## After {graceDays} days offline
 
@@ -38,7 +36,6 @@ If {product} can't check your licence for more than {graceDays} days, the Pro fe
 
 To get Pro back, connect to the internet. {product} checks your licence by itself. You don't lose your settings or your dictionary.
 
-<!-- CHECK: confirm what happens when the grace period ends, and that Pro comes back by itself once online. -->
 
 ## Updates when you are offline
 
@@ -46,7 +43,6 @@ To get Pro back, connect to the internet. {product} checks your licence by itsel
 
 ## Where to see your licence
 
-Open **Settings › Licence** to see your licence and your Pro status.
-<!-- CHECK: confirm the Settings › Licence page name and what it shows. -->
+Open **Settings › Account**. It shows your plan, when it renews or ends, when your licence was last checked, and the PCs on your licence. **Check now** checks it straight away.
 
 Still stuck? Email {supportEmail}.

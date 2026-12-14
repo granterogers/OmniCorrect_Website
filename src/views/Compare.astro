@@ -8,7 +8,7 @@ import DownloadNote from '~/components/DownloadNote.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { site } from '~/config/site';
 import { useT, localisedPath, type Locale } from '~/i18n';
-import { fill, usd } from '~/lib/fill';
+import { fill, usd, longDate } from '~/lib/fill';
 import { inline } from '~/lib/inline';
 import { faqPage } from '~/lib/jsonld';
 interface Props { locale: Locale; entry: CollectionEntry<'compare'> }
@@ -20,11 +20,11 @@ const others = (await getCollection('compare')).filter((c) => c.id !== entry.id)
 const icon = { yes: 'check', no: 'cross', partly: 'partly', info: 'info' } as const;
 const word = { yes: t('compare.yes'), no: t('compare.no'), partly: '', info: '' };
 const path = `/compare/${entry.id}`;
-const price = d.pricePerYear === null ? '—' : d.pricePerYear === 0 ? t('compare.free') : t('compare.about', { price: usd(Math.round(d.pricePerYear)) });
+const price = d.priceText ?? (d.pricePerYear === null ? '—' : d.pricePerYear === 0 ? t('compare.free') : usd(d.pricePerYear));
 ---
 <Page locale={locale} title={d.title ?? `{product} vs ${d.name}`} description={d.description ?? d.priceNote} heading={`{product} vs ${d.name}`}
   lede={d.summary} crumbs={[{ label: `{product} vs ${d.name}`, href: path }]} jsonLd={d.faq?.length ? [faqPage(d.faq)] : []}>
-  {!d.verified && <p slot="head"><Todo text="Competitor facts are unverified seed data. Check every line and set verified: true and checkedOn." /></p>}
+  {d.verifyBeforePublishing.map((v) => <p slot="head"><Todo text={`Verify before publishing: ${v}`} /></p>)}
 
   <section class="section" aria-labelledby="table-title">
     <div class="container">
@@ -77,7 +77,13 @@ const price = d.pricePerYear === null ? '—' : d.pricePerYear === 0 ? t('compar
   <section class="section section--tint" aria-labelledby="src-title">
     <div class="container stack small">
       <h2 id="src-title" class="h">{t('compare.sources')}</h2>
-      <p>{t('compare.verifyNote', { date: d.checkedOn })}</p>
+      <p>{t('compare.verifyNote', { date: longDate(d.checkedOn) })}</p>
+      {d.prices.length > 0 && (
+        <>
+          <h3 class="h3">{t('compare.theirPrices', { name: d.name })}</h3>
+          <ul>{d.prices.map((p) => <li><strong>{p.plan}</strong> ({p.billing}): {p.price}{p.note && `, ${p.note}`}</li>)}</ul>
+        </>
+      )}
       <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
       <h2 class="h">{t('compare.others')}</h2>
       <ul>{others.map((o) => <li><a href={L(`/compare/${o.id}`)}>{fill(`{product} vs ${o.data.name}`)}</a></li>)}</ul>
@@ -87,6 +93,7 @@ const price = d.pricePerYear === null ? '—' : d.pricePerYear === 0 ? t('compar
 </Page>
 <style>
   .h { font-size: var(--step-2); margin-bottom: 1.25rem; }
+  .h3 { font-size: var(--step-1); margin: 1rem 0 0.5rem; }
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); max-width: 56rem; }
   table { border-collapse: collapse; width: 100%; min-width: 34rem; }
   th, td { text-align: left; vertical-align: top; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); }

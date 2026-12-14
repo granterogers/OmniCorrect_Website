@@ -14,8 +14,9 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:4321').replace(/\/$/, '');
     concurrency: 8,
     timeout: 15000,
     retry: true,
-    // example.com is the placeholder domain in canonical and social-image tags until the real domain is set.
-    linksToSkip: ['^mailto:', '^data:', 'example\.com'],
+    // Canonical and social-image tags point at the real domain, which may not be live (or may be an older version)
+    // while the local build is checked; the installer link waits for the first release.
+    linksToSkip: ['^mailto:', '^data:', '^https://(www\\.|staging\\.)?omnicorrect\\.com', '^https://downloads\\.omnicorrect\\.com'],
   });
   const internal = result.links.filter((l) => l.url.startsWith(BASE));
   const external = result.links.filter((l) => !l.url.startsWith(BASE));

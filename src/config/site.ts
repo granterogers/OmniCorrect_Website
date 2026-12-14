@@ -17,48 +17,64 @@ const paddleEnv: PaddleEnv = env.PUBLIC_PADDLE_ENV === 'live' ? 'live' : 'sandbo
 export const site = {
   // ---- Name and contact -----------------------------------------------------------------------------------------
   product: {
-    name: 'Global Autocorrect', // TODO(Grant): final name. This one line renames the whole site.
+    name: 'OmniCorrect', // This one line renames the whole site. Run `npm run brand` after changing it.
     tagline: 'Typo-free English in every Windows app. Privately.',
-    domain: 'example.com', // TODO(Grant): final domain
-    folderName: 'GlobalAutocorrect', // the app's folder under %LOCALAPPDATA%\Programs and %APPDATA%
+    domain: 'omnicorrect.com',
+    folderName: 'OmniCorrect', // the app's folder under %LOCALAPPDATA% (program and AI model) and %APPDATA% (settings)
   },
 
   // ---- Default shortcuts (all can be changed in the app's Settings › Shortcuts) -----------------------------------
   shortcuts: {
     pause: 'Ctrl+Alt+P',
     undo: 'Ctrl+Alt+Z',
-    englishMode: 'Ctrl+Alt+E', // TODO(Grant): the English-mode shortcut isn't in the app yet; set its real default
+    // No separate English-mode shortcut in 1.0 (DECISIONS 14 Dec 2026, app D274): pause does that job.
   },
   emails: {
-    support: 'support@example.com', // TODO(Grant)
-    press: 'press@example.com', // TODO(Grant)
+    support: 'support@omnicorrect.com',
+    privacy: 'privacy@omnicorrect.com',
+    press: 'support@omnicorrect.com', // no press@ alias exists (tracker N5); add one in Zoho and change this if wanted
   },
   publisher: {
-    legalName: 'Grant Rogers', // TODO(Grant): must match the code-signing certificate and Paddle account
+    // The seller, as named in the legal pages and the footer (DECISIONS 13 Dec 2026).
+    legalName: 'Grant Rogers, trading as OmniCorrect',
+    // The name Windows shows as the publisher: must match the code-signing certificate (app D274). Used where the site
+    // tells people what SmartScreen or Windows' app list will show.
+    signedAs: 'Grant Rogers',
     maker: 'Grant Rogers',
+    // Public UK service address (tracker B11, not bought yet). Shown on the legal pages when set.
+    address: '',
     country: 'United Kingdom',
   },
 
   // ---- Prices (USD; Paddle shows local prices on top) -------------------------------------------------------------
+  // Sandbox IDs from tracker I4 (Paddle sandbox, 14 Dec 2026). Live IDs come when Paddle live is approved (W6, L4).
+  // IDs are not secrets; the client token is (kept in GitHub secrets, see README).
   pricing: {
     currency: 'USD',
     monthly: {
       amount: 4.99,
-      paddlePriceId: { sandbox: 'pri_TODO_monthly_sandbox', live: 'pri_TODO_monthly_live' },
+      paddlePriceId: { sandbox: 'pri_01m9thf8e0wnjahpy0aw6v4mej', live: 'pri_TODO_monthly_live' },
     },
     annual: {
       amount: 35.99,
-      paddlePriceId: { sandbox: 'pri_TODO_annual_sandbox', live: 'pri_TODO_annual_live' },
+      paddlePriceId: { sandbox: 'pri_01m9thrm0kzhe59wtefkkds0yc', live: 'pri_TODO_annual_live' },
     },
     trialDays: 14,
-    refundDays: 30,
+    refundDays: 30, // first purchase
+    renewalRefundDays: 14, // yearly renewals (refund policy draft, DECISIONS 13 Dec 2026)
     maxPcs: 3,
     licenceGraceDays: 30,
     founding: {
-      firstYearAmount: 24,
+      firstYearAmount: 24, // Paddle discount: 33.32% off Annual, first billing period only, 500 uses, code FOUNDING
+      places: 500,
       seatsLeft: null as number | null, // shown only when set
-      paddleDiscountId: { sandbox: '', live: '' },
+      paddleDiscountId: { sandbox: 'dsc_01m9thwpndshwgdcrqyefx6vhh', live: '' },
     },
+    // Tier C countries (ISO codes): Paddle still holds a monthly price there, but only yearly is offered
+    // (DECISIONS 13 Dec 2026). The pricing page hides Monthly when Paddle's price preview says the visitor is in one.
+    // Paddle may not return the detected country, so Tier C is also recognised by its USD monthly override (1.99).
+    tierCMonthlyUsd: 1.99,
+    annualOnlyCountries: ['IN', 'ID', 'PH', 'VN', 'EG', 'NG', 'CO', 'PE', 'PK', 'BD', 'LK', 'KE', 'MA', 'UA'],
   },
 
   // ---- Paddle ------------------------------------------------------------------------------------------------------
@@ -66,7 +82,10 @@ export const site = {
     environment: paddleEnv,
     clientToken:
       paddleEnv === 'live' ? env.PUBLIC_PADDLE_CLIENT_TOKEN_LIVE ?? '' : env.PUBLIC_PADDLE_CLIENT_TOKEN_SANDBOX ?? '',
-    customerPortalUrl: 'https://customer-portal.paddle.com/TODO', // TODO(Grant): from Paddle > Checkout settings
+    // The "Account" link. Sandbox: Paddle's sandbox portal, as the staging licence Worker uses (app D280).
+    // Live: the account's own portal link, from Paddle › Checkout › Customer portal (TODO when Paddle live exists).
+    customerPortalUrl:
+      paddleEnv === 'live' ? 'https://customer-portal.paddle.com/TODO' : 'https://sandbox-customer-portal.paddle.com',
   },
 
   // ---- Switches ------------------------------------------------------------------------------------------------
@@ -78,6 +97,8 @@ export const site = {
     testimonials: true, // the section still hides itself while the testimonials file is empty
     signedApp: true, // TODO(Grant): the trust strip says "Signed app"; true only once the installer is signed
     showTodos: env.PUBLIC_SHOW_TODOS !== 'false',
+    // Staging (staging.omnicorrect.com): keep search engines out of the whole site.
+    noindex: env.PUBLIC_NOINDEX === 'true',
   },
 
   // ---- Download ------------------------------------------------------------------------------------------------
@@ -90,7 +111,8 @@ export const site = {
 
   // ---- System requirements (facts; the sentences are in i18n) ----------------------------------------------------
   requirements: {
-    windows: ['10', '11'],
+    // Windows 11 only until Windows 10 is tested (content pack, 13 Dec 2026; tracker C13/C14).
+    windows: ['11'],
     arch: '64-bit (x64)',
     gpu: {
       vendor: 'NVIDIA',
@@ -99,6 +121,7 @@ export const site = {
     },
     cpuFallback: true,
     aiMemoryGB: 4, // ordinary memory used while the model is loaded
+    minMemoryGB: 8, // under this, no AI: instant fixes only (app D277)
     diskGB: 8,
   },
 
@@ -128,6 +151,8 @@ export const site = {
   },
 
   // ---- Media (empty = placeholder slot) --------------------------------------------------------------------------
+  // TODO(Grant): the 10 app screenshots in src/assets/screens and the 4 in public/press still show the old name
+  // "Global Autocorrect" in the window title (and on the Apps and Home pages). Retake them from OmniCorrect.
   media: {
     // 1600×1000, 30 s, muted loop. Recorded from the real app and AI model (no stand-in), 30 Nov 2026.
     heroVideo: { mp4: '/media/demo.mp4', webm: '/media/demo.webm', captions: '/media/demo.vtt', poster: '/media/demo-poster.png' },
