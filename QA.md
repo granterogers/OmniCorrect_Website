@@ -47,7 +47,7 @@ Reports go to `qa-reports/` (not committed).
 
 ## Everything that needs your input
 
-The same list, file by file, comes from `npm run qa:todos` (40 items on 14 Dec, after B6; the QA workflow attaches it as
+The same list, file by file, comes from `npm run qa:todos` (39 items on 14 Dec, after B6; the QA workflow attaches it as
 `todos.md`). Items marked ★ block launch.
 
 ### Paddle and analytics
@@ -63,7 +63,7 @@ The same list, file by file, comes from `npm run qa:todos` (40 items on 14 Dec, 
 - Microsoft Store URL and winget ID, then switch on `flags.storeBadge` / `flags.winget`.
 
 ### Media
-- ★ 14 screenshots still show "Global Autocorrect" (list in `MIGRATION.md`). The demo videos don't.
+- Done: the 14 app screenshots now show OmniCorrect (W3b, 14 Dec). The demo videos never showed the old name.
 - SmartScreen screenshots for `/download`: waiting for the signed installer.
 - Your photo for `/about` (optional).
 

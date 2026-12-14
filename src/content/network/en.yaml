@@ -2,17 +2,19 @@
 # (granterogers/OmniCorrect, D268 and D278, 14 Dec 2026), which a test keeps equal to the list in the app's code.
 # Not listed: api-staging.omnicorrect.com (test builds only, never a release) and Hugging Face (development builds
 # without licensing only). Typed text is never part of any of these.
+# Timings come from the app's code, which docs/network.md still gives as "every few hours" (14 Dec 2026):
+# Brain.CheckEveryMinutes = 15 and Tunables Update.CheckMinutes = 30, both only while Check for updates is on.
 connections:
   - purpose: "Licence: the free trial, turning on Pro, the daily check, removing a PC, the subscription link, resending a key"
     when: "When you start the trial or enter a key, then about once a day."
     sends: "A scrambled ID for your PC (a hash, not its name), the name you gave the PC, and your licence key. Your email address only if you ask for your key to be sent again."
     host: "api.omnicorrect.com"
   - purpose: "Trial and Pro downloads: the AI model and the correction rules and word lists"
-    when: "The AI model once. The rules and word lists every few hours while “Check for updates” is on."
+    when: "The AI model once. The rules and word lists about every 15 minutes while “Check for updates” is on."
     sends: "Your signed licence file, to show the download is allowed. Nothing about your typing."
     host: "api.omnicorrect.com"
   - purpose: "App updates"
-    when: "Every few hours while “Check for updates” is on."
+    when: "About every 30 minutes while “Check for updates” is on."
     sends: "Nothing but the request. Each update is checked against OmniCorrect's signature before it's used."
     host: "downloads.omnicorrect.com"
   - purpose: "The program that runs the AI (llama.cpp) and NVIDIA's graphics runtime"

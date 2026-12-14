@@ -65,7 +65,7 @@ Your typing is processed only on your PC and never sent to us (see the [Privacy 
 
 ## 6. Updates and downloads
 
-- While **Check for updates** is on (on the **About** page), the Software checks every few hours and downloads and installs signed updates, the AI model and its correction data from our servers. You can turn it off at any time.
+- While **Check for updates** is on (it is on by default, on the **About** page), the Software checks about every 30 minutes and downloads and installs signed updates and its correction data from our servers without asking, when you are away from the keyboard or the PC is locked. You can turn it off at any time.
 - Updates may add, improve or change features. We won't use an update to remove a core feature you've paid for during your current billing period.
 - Some updates may be needed for the Software to keep working correctly with Windows or our licence server.
 

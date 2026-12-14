@@ -217,7 +217,6 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] Measured numbers in `site.ts` still match the latest holdout run.
 - [ ] `release.json`: real SHA-256 and sizes from the first stable release.
 - [ ] `/privacy` connection list still matches the app's `docs/network.md`.
-- [ ] 14 screenshots and the press screenshots re-taken with the OmniCorrect name (list in `MIGRATION.md`).
 - [ ] `/about`: your story and an optional photo.
 - [ ] Legal pages: address (B11) and ICO number (B8a) filled in, dates set, draft box and `draft: true` removed.
 - [ ] The renewal reminders promised in the terms of sale are really sent (B6a).

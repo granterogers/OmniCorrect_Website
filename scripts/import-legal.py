@@ -65,9 +65,8 @@ paddle_cookies = ("[Paddle's cookie policy](https://www.paddle.com/legal/cookie-
                   "[Paddle's privacy policy](https://www.paddle.com/legal/privacy), which covers its cookies")
 
 eula_fixes = [
-    # Confirmed in the app repo (14 Dec 2026): AppSettings.CheckForUpdates and InstallUpdatesWhenIdle both default to
-    # true, and UpdateMonitor installs a found update by itself when the PC is idle or locked, without asking.
-    (" [CONFIRM WITH APP: that Check for updates is on by default and that updates install without asking; reword if not.]", ""),
+    # The updates item was confirmed in the app repo and reworded in the draft (14 Dec 2026), but the draft's box still
+    # asks for it to be cleared.
     ("fill in the address, clear the one [CONFIRM WITH APP] item, set the date", "fill in the address, set the date"),
 ]
 
