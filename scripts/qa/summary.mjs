@@ -52,7 +52,7 @@ else {
 }
 
 const todos = read('qa-reports/todos.md');
-if (todos) lines.push('', `Open placeholders that need Grant: ${(todos.match(/^- /gm) ?? []).length} (full list in the qa-reports artifact, todos.md).`);
+if (todos) lines.push('', `Open placeholders that need Grant: ${(todos.match(/^- /gm) ?? []).length} (full list in the qa-reports artifact, todos.md, or run `npm run qa:todos`).`);
 
 const out = lines.join('\n') + '\n';
 console.log(out);

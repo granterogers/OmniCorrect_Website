@@ -76,10 +76,13 @@ jobs:
       - name: Summary
         run: node scripts/qa/summary.mjs
 
+      # The summary above is the result; this file is a convenience. If the account's artifact storage is full,
+      # the upload fails without failing the checks.
       - name: Keep the reports
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: qa-reports
           path: qa-reports/
-          retention-days: 14
+          retention-days: 7
