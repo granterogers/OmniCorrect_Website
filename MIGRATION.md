@@ -42,10 +42,11 @@ places where the site does not say what the pack says:
 Competitor pages carry a `verifyBeforePublishing` list copied from the pack's own open questions. They show as
 TODO notes on staging, and a production deploy refuses to run until each list is empty.
 
-## Screenshots that still show "Global Autocorrect"
+## Screenshots (done 14 Dec 2026, W3b)
 
-Every app screenshot shows the old name in the window title, and the Home and Apps screens show it in the body text
-too. Re-take them with the renamed app at the same size and replace the files (same names):
+Every app screenshot showed the old name "Global Autocorrect". All 14 are now replaced, same names and size
+(1262×912), with the OmniCorrect app's own pictures (OmniCorrect `docs/images`, drawn from the real app by its
+"README pictures" workflow and `scripts/readme-images.py`):
 
 - `src/assets/screens/apps-light.png`, `apps-dark.png`
 - `src/assets/screens/clean-up-light.png`, `clean-up-dark.png`

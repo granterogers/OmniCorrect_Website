@@ -151,8 +151,8 @@ export const site = {
   },
 
   // ---- Media (empty = placeholder slot) --------------------------------------------------------------------------
-  // TODO(Grant): the 10 app screenshots in src/assets/screens and the 4 in public/press still show the old name
-  // "Global Autocorrect" in the window title (and on the Apps and Home pages). Retake them from OmniCorrect.
+  // The 10 app screenshots in src/assets/screens and the 4 in public/press come from the OmniCorrect app's own
+  // "README pictures" (OmniCorrect docs/images, drawn by scripts/readme-images.py), 14 Dec 2026 (W3b).
   media: {
     // 1600×1000, 30 s, muted loop. Recorded from the real app and AI model (no stand-in), 30 Nov 2026.
     heroVideo: { mp4: '/media/demo.mp4', webm: '/media/demo.webm', captions: '/media/demo.vtt', poster: '/media/demo-poster.png' },
