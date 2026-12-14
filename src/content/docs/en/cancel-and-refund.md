@@ -5,7 +5,7 @@ section: "Your licence"
 order: 10
 ---
 
-You can cancel Pro at any time. If you are not happy, you can ask for a full refund within {refundDays} days of your first purchase.
+You can cancel Pro at any time, online. If you are not happy, you can ask for a full refund within {refundDays} days of your first purchase, and within {renewalRefundDays} days of a renewal.
 
 ## Cancel your subscription
 
@@ -13,7 +13,7 @@ You can cancel Pro at any time. If you are not happy, you can ask for a full ref
 2. If it asks for your email address, use the one you used to buy Pro.
 3. Find your {product} subscription and follow the steps to cancel it.
 
-You don't need to email us to cancel.
+You can also use **Account › Manage subscription** in the app, or the link in your subscription emails. You don't need to email us, and you won't be asked questions first. You'll get an email confirming the date your subscription ends.
 
 ## What happens after you cancel
 
@@ -28,11 +28,11 @@ You can buy Pro again at any time to get the AI clean-up and Tab suggestions bac
 
 ## Ask for a refund
 
-You can get a full refund within {refundDays} days of your first purchase.
+- **First payment:** a full refund within {refundDays} days, whatever the plan and however much you used Pro.
+- **Yearly renewal** (and the first full-price year after the Founding Member offer): a full refund within {renewalRefundDays} days of the renewal.
+- **Monthly renewal:** within {renewalRefundDays} days, a full refund if you haven't used Pro since that payment, or if you were charged after you tried to cancel. Otherwise Paddle looks at your request.
 
-1. Email {supportEmail}.
-2. Use the email address you used to buy Pro, or write it in your message.
-3. If you have it, add the order number from your receipt.
+To ask, either look up your order at [paddle.net](https://paddle.net) with the email you bought with, or email {supportEmail} from that address (add the order number from your receipt if you have it). The money goes back to the card or account you paid with, within 14 days of the refund being approved.
 
 See the [refund policy](/legal/refunds) for the full terms.
 

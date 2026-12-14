@@ -61,7 +61,7 @@ export const site = {
     },
     trialDays: 14,
     refundDays: 30, // first purchase
-    renewalRefundDays: 14, // yearly renewals (refund policy draft, DECISIONS 13 Dec 2026)
+    renewalRefundDays: 14, // every renewal: yearly in full; monthly if Pro unused since (refund policy, B6)
     maxPcs: 3,
     licenceGraceDays: 30,
     founding: {

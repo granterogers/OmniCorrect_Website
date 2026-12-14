@@ -219,6 +219,7 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] `/privacy` connection list still matches the app's `docs/network.md`.
 - [ ] 14 screenshots and the press screenshots re-taken with the OmniCorrect name (list in `MIGRATION.md`).
 - [ ] `/about`: your story and an optional photo.
-- [ ] Legal pages: Cowork's check done and re-imported (tracker B6), every highlighted note resolved, `draft: true`
-      removed.
+- [ ] Legal pages: address (B11) and ICO number (B8a) filled in, dates set, draft box and `draft: true` removed.
+- [ ] The renewal reminders promised in the terms of sale are really sent (B6a).
+- [ ] The "Key facts" box on `/pricing` still matches the terms of sale's box.
 - [ ] Every `CHECK` / `VERIFY` note in the help pages and blog drafts (they show as TODO markers on staging).

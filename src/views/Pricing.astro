@@ -109,6 +109,12 @@ const url = new URL(L('/pricing'), Astro.site).href;
           </article>
         </div>
 
+        <section class="key-facts" aria-labelledby="key-facts-title">
+          <h2 id="key-facts-title">{fill(c.keyFacts.title)}</h2>
+          <ul>{c.keyFacts.items.map((f: string) => <li set:html={inline(f, locale, slots)} />)}</ul>
+          <p><a class="link-arrow" href={L('/legal/terms')}>{fill(c.keyFacts.link)}</a></p>
+        </section>
+
         <p class="annual-only-note">{fill(c.annualOnly)}</p>
         <p id="checkout-status" class="status" role="status" aria-live="polite" hidden></p>
         {placeholders && <p class="center-note"><Todo text={`Paddle ${env} token and price IDs are placeholders (.env and site.ts). Buttons show a message instead of opening checkout.`} /></p>}
@@ -227,6 +233,10 @@ const url = new URL(L('/pricing'), Astro.site).href;
   .status { justify-self: center; background: var(--surface); border: 1px solid var(--slip); border-radius: var(--radius); padding: 0.75rem 1rem; max-width: 40rem; text-align: center; }
   .center-note, .fine { text-align: center; justify-self: center; max-width: 44rem; }
   .fine { color: var(--muted); font-size: var(--step--1); }
+  .key-facts { max-width: 48rem; justify-self: center; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; background: var(--surface); }
+  .key-facts h2 { font-size: var(--step-1); margin: 0 0 0.75rem; }
+  .key-facts ul { margin: 0 0 0.75rem; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+  .key-facts p { margin: 0; }
 
   /* table */
   .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); max-width: 52rem; }

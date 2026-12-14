@@ -54,8 +54,21 @@ founding:
   button: "Become a Founding Member"
   seats: "{seats} places left"
 
+# The key facts the UK subscription rules ask for, shown together before anyone subscribes. They repeat the "Key facts"
+# box at the top of the terms of sale (research/legal/terms-of-sale.md, B6): change both together.
+keyFacts:
+  title: "Key facts before you subscribe"
+  items:
+    - "**Pro renews automatically** until you cancel: every month on Pro Monthly, every year on Pro Yearly and the Founding Member offer."
+    - "**You pay** {monthlyPrice} a month or {annualPrice} a year (US prices: Paddle shows your country's price, including tax, before you pay). The Founding Member offer is {foundingPrice} for the first year, then {annualPrice} a year. The least you pay is one month (monthly) or one year (yearly)."
+    - "**Reminders:** we email you before renewals, with the date and amount ([when](/legal/terms#4-renewals-and-reminders))."
+    - "**Cancel online at any time**, in a few clicks: in the app (Account › Manage subscription), from the link in your emails, or at [paddle.net](https://paddle.net). Pro keeps working until the end of the time you've paid for."
+    - "**Refunds:** {refundDays} days on your first payment, and {renewalRefundDays} days after a renewal ([refund policy](/legal/refunds))."
+    - "**The free trial isn't a subscription.** It needs no card and never turns into a paid plan by itself."
+  link: "Terms of sale"
+
 annualOnly: "In your country, Pro is offered yearly only, at a lower regional price."
-local: "Prices are adjusted for many countries so {product} is fair to buy wherever you live. Local taxes are added at checkout where they apply."
+local: "Prices are adjusted for many countries so {product} is fair to buy wherever you live. Paddle shows your price, including any tax, before you pay."
 reseller: "Secure checkout by Paddle. Our order process is run by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders, and handles payment, tax and invoices."
 
 table:
@@ -76,7 +89,7 @@ table:
 
 guarantee:
   title: "{refundDays}-day money-back guarantee"
-  text: "If {product} Pro isn't right for you, ask for a refund within {refundDays} days of your first payment and you get all your money back. No questions. For yearly renewals, you can ask within {renewalRefundDays} days of the renewal. You can cancel any time from the app or the link in your receipt email."
+  text: "If {product} Pro isn't right for you, ask for a refund within {refundDays} days of your first payment and you get all your money back. No questions. After a renewal, you have {renewalRefundDays} days to ask: a yearly renewal is refunded in full, and a monthly one if you haven't used Pro since it was charged. You can cancel any time from the app or the link in your receipt email."
   link: "Refund policy"
 
 help: "**Need help choosing?** Most people should start with the [free download](/download). You get {trialDays} days of Pro, so you can see if the AI clean-up and Tab are worth it for the way you type. If they are, choose yearly. It costs about the same as seven months of monthly."

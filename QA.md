@@ -15,7 +15,7 @@ below, and the full reports are in the run's `qa-reports` artifact). The first r
 | Sideways scrolling at 360 / 768 / 1440 px | **None** on any page (the legal tables now wrap on phones) |
 | Keyboard: every tab stop on the home page, light and dark | **42 tab stops, all with a visible focus ring** |
 | Script errors in the browser | **None** |
-| Links | **323 checked: 0 broken** internal or external |
+| Links | **325 checked: 0 broken** internal or external |
 | Checkout against a fake Paddle.js | **24 / 24 passed**: local prices, the three checkouts, Founding Member discount, yearly-only (Tier C) countries by country and by price, Paddle blocked, `/thanks` |
 | Type and content checks (`astro check`) | **0 errors, 0 warnings** |
 
@@ -47,7 +47,7 @@ Reports go to `qa-reports/` (not committed).
 
 ## Everything that needs your input
 
-The same list, file by file, comes from `npm run qa:todos` (52 items on 14 Dec; the QA workflow attaches it as
+The same list, file by file, comes from `npm run qa:todos` (40 items on 14 Dec, after B6; the QA workflow attaches it as
 `todos.md`). Items marked ★ block launch.
 
 ### Paddle and analytics
@@ -68,9 +68,11 @@ The same list, file by file, comes from `npm run qa:todos` (52 items on 14 Dec; 
 - Your photo for `/about` (optional).
 
 ### Words only you can write or approve
-- ★ Legal pages: Cowork's check of the drafts (tracker B6), then `python3 scripts/import-legal.py` to bring them in
-  again; every highlighted `[FILL IN]` and `[CONFIRM WITH APP]` note (privacy 6, EULA 6, terms 4, refunds 3,
-  third-party notices 1), then remove `draft: true`. There is no paid solicitor (DECISIONS 14 Dec).
+- ★ Legal pages (checked by Cowork in B6 and imported on 14 Dec): the UK Postbox address in all four pages (B11) and
+  the ICO registration number in the privacy policy (B8a); then set each "Last updated" date, remove the draft box
+  and `draft: true`. If the drafts change again, run `python3 scripts/import-legal.py`.
+- ★ Renewal reminders the terms promise (monthly every 6 months; yearly at 30 and 7 days; cooling-off email after a
+  yearly renewal): Paddle confirms in writing, or the licence Worker sends them (B6 follow-up 1, B6a).
 - `/about`: who you are and why you built it (`src/content/pages/en/about.yaml`).
 
 ### Facts to check before publishing

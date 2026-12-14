@@ -1,20 +1,39 @@
 ---
 title: "Third-party notices"
-description: "Licences for the open-source software, word lists and AI models used in {product}."
+description: "The open-source software, AI model and word data in {product}, and their licences."
 order: 6
 draft: true
 ---
 
-<!-- TODO: the full notices come from the app repo (tracker C3, THIRD_PARTY_NOTICES.txt). No B5 draft covers this page. -->
+<!-- Written by hand from the list at the top of the app repo's assets/THIRD_PARTY_NOTICES.txt (OmniCorrect D282) and section 7 of the EULA draft (checked in tracker B6). Update it when either changes. -->
 
-{product} is built with open-source software and openly licensed data. The full list, with each licence text, is installed with the app and shown on its About page.
+{product} is built with open-source software, an openly licensed AI model and openly licensed word data. Each is used under its own licence. The full notices, with every licence text, are in **THIRD_PARTY_NOTICES.txt**, installed with the app and shown on its **About** page. Their authors don't endorse {product}.
 
-What we know so far (tracker B12, licence checks of 14 December 2026):
+## In the app's folder
 
-- **Gemma 4** AI models (E4B and E2B), by Google: Apache License 2.0.
-- **llama.cpp**, which runs the AI on your PC: MIT License. It's downloaded from llama.cpp's own releases.
-- **NVIDIA CUDA runtime**, for NVIDIA graphics cards: redistributed under NVIDIA's licence terms, downloaded from llama.cpp's release.
-- **Word lists and word counts** made from the Leipzig Corpora Collection: Creative Commons Attribution 4.0 (CC BY 4.0).
-- **Velopack**, the installer and updater: MIT License.
+| Component | Licence |
+|---|---|
+| WPF-UI, WPF-UI.Tray and WPF-UI.Abstractions 4.3.0 | MIT |
+| CommunityToolkit.Mvvm 8.4.2 | MIT |
+| WeCantSpell.Hunspell 7.0.1 | MPL 1.1 (chosen from MPL 1.1, GPL 2.0 and LGPL 2.1) |
+| SymSpell 6.7.3 | MIT |
+| BouncyCastle.Cryptography 2.7.0 | MIT |
+| Velopack 1.2.161 (the installer and updates) | MIT |
+| Interop.UIAutomationClient 10.19041.0 | MIT |
+| .NET runtime and Windows Desktop runtime | MIT, with the .NET third-party notices |
+| Spelling dictionaries: SCOWL (English); RLA-ES (Spanish, unmodified) | SCOWL licence; RLA-ES used under MPL 1.1 |
 
-<mark class="legal-mark" data-kind="fill-in">[FILL IN: the full list and licence texts from THIRD_PARTY_NOTICES.txt (tracker C3)]</mark>
+## Downloaded when {product} is installed or first started
+
+| Component | Licence |
+|---|---|
+| llama.cpp (llama-server), which runs the AI on your PC | MIT |
+| NVIDIA CUDA runtime, only on PCs with an NVIDIA graphics card, from llama.cpp's own release | NVIDIA CUDA Toolkit EULA |
+| Gemma 4 language model by Google, as GGUF files quantised (modified) by Unsloth | Apache License 2.0 |
+| Microsoft Visual C++ runtime, from Microsoft | Microsoft Visual C++ redistributable terms |
+
+## Word data
+
+{product}'s word-frequency lists and next-word model are made from the [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download) (Leipzig University), under the [Creative Commons Attribution 4.0 licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The app contains only word counts, not the original sentences. The full credit, what we changed and the citation are in [section 7 of the licence agreement](/legal/eula#7-third-party-components).
+
+Each language you add is a separate download with its own LICENSE.txt, naming its dictionary and its Leipzig corpus.

@@ -33,7 +33,7 @@ items:
   - id: refunds
     tags: [home, pricing]
     q: "Can I get a refund or cancel?"
-    a: "Yes. You can cancel any time from the app (**Account › Manage subscription**) or from the link in your receipt email. Pro keeps working until the end of the period you paid for. If you're not happy, ask for a refund within {refundDays} days of your first payment and you get all your money back. For yearly renewals, ask within {renewalRefundDays} days. See the [refund policy](/legal/refunds)."
+    a: "Yes. You can cancel any time from the app (**Account › Manage subscription**) or from the link in your receipt email. Pro keeps working until the end of the period you paid for. If you're not happy, ask for a refund within {refundDays} days of your first payment and you get all your money back. After a renewal, you have {renewalRefundDays} days to ask: a yearly renewal is refunded in full, and a monthly one if you haven't used Pro since. See the [refund policy](/legal/refunds)."
 
   - id: trial-end
     tags: [pricing]

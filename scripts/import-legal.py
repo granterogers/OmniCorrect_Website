@@ -9,7 +9,8 @@ can be checked by hand.
 
 - [FILL IN] and [CONFIRM WITH APP] markers stay, highlighted on the page.
 - [SOLICITOR CHECK] markers are dropped: there is no paid solicitor (DECISIONS 14 Dec 2026, B6).
-- [UPDATED TO MATCH APP: ...] marks a place where the draft was corrected to match the app as built.
+- Corrections made here, to match the app as built or the live web, are listed below; anything that no longer
+  applies is reported when the script runs.
 """
 import os
 import re
@@ -22,7 +23,6 @@ DST = os.path.join(ROOT, 'src', 'content', 'legal', 'en')
 
 MARK = re.compile(r'\[(FILL IN|CONFIRM WITH APP|UPDATED TO MATCH APP)((?::[^\]]*)?)\]')
 SOLICITOR = re.compile(r' ?\[SOLICITOR CHECK(?::[^\]]*)?\]')
-U = '[UPDATED TO MATCH APP: '
 skipped = []
 
 
@@ -39,6 +39,10 @@ def convert(src, dst, title, desc, order, fixes=()):
         else:
             skipped.append((src, a))
     s = s.replace(*paddle_cookies)
+    # The box at the top links to the commercialisation repo's README, which isn't public.
+    s = re.sub(r' and \[README\]\(README\.md[^)]*\)', '', s)
+    # Editor-only blocks ("Optional block: ... Delete otherwise.") are for the drafts, not the site.
+    s = re.sub(r'\n> \*\*Optional block:[^\n]*\n(>[^\n]*\n)*', '\n', s)
     # The draft box names the marker kinds; drop [SOLICITOR CHECK] from that list, then every marker of that kind.
     s = s.replace('[SOLICITOR CHECK], ', '').replace('[SOLICITOR CHECK] or ', '')
     s = SOLICITOR.sub('', s)
@@ -56,41 +60,21 @@ def convert(src, dst, title, desc, order, fixes=()):
         f.write(head + note + marks(body))
 
 
-# Every draft: the Paddle cookie-policy page no longer exists.
-paddle_cookies = ("see [Paddle's cookie policy](https://www.paddle.com/legal/cookie-policy).",
-                  "see [Paddle's privacy policy](https://www.paddle.com/legal/privacy), which covers its cookies. "
-                  + U + "the draft linked to paddle.com/legal/cookie-policy, which no longer exists (14 Dec 2026)]")
+# Every draft: the Paddle cookie-policy page no longer exists (404 on 14 Dec 2026); its privacy policy covers cookies.
+paddle_cookies = ("[Paddle's cookie policy](https://www.paddle.com/legal/cookie-policy)",
+                  "[Paddle's privacy policy](https://www.paddle.com/legal/privacy), which covers its cookies")
 
-privacy_fixes = [
-    ("(support emails, and crash reports if you switch them on)",
-     "(support emails, and problem reports you choose to send) " + U
-     + "the app has no crash reports or usage statistics (app decision D278, 14 Dec 2026)]"),
-    ("Email: privacy@omnicorrect.com [FILL IN: set up this alias in Zoho, or use support@]",
-     "Email: privacy@omnicorrect.com"),
-    ("| **Device name you choose** [CONFIRM WITH APP: only if the Account page shows device names] |",
-     "| **Device name you choose** " + U + "the Account page lists the PCs on a licence by name (app D272)] |"),
-    ("""| **Crash reports** | Only if you switch them on | To find and fix bugs. Reports contain technical details (error, versions, hardware) and **no typed text, window titles or field contents** | Consent (you can withdraw it in Settings) |
-| **Anonymous usage counts** (for example, how many corrections were accepted or undone; never the text) | Only if you switch them on | To improve accuracy | Consent |
-| **"Report a wrong correction"** (the original and corrected word only) | Only when you press the button and confirm, and only if usage counts are on | To improve accuracy | Consent |""",
-     """| **Problem reports** ("Report a problem" in the app): what you write, an optional screenshot, the app version, the program in front and the last 90 seconds of app events, **never typed text** | Only when you press Send, after seeing what will be sent | To answer you and fix the problem | Consent; legitimate interests (support) |"""),
-    ("[CONFIRM WITH APP: C9 produces the full list of network destinations. Check this table against it before publishing.]",
-     U + "checked against the app's list of network destinations (docs/network.md, D278). The app sends no crash "
-     "reports and no usage statistics; there is no crash-reporting service. The licence server stores no IP "
-     "addresses (D269).]"),
-    ("| Resend | Sends licence-key emails | Email address, licence key |",
-     "| Resend | Sends licence-key emails, and forwards problem reports to our support mailbox | Email address, licence key; problem reports |"),
-    ("| [FILL IN: crash-report provider, e.g. Sentry, if used] | Stores opt-in crash reports | Technical crash details | [FILL IN] |\n", ""),
-    ("| Crash reports | 90 days |",
-     "| Problem reports | Kept as support emails (below); the licence server keeps no copy |"),
-    ("- **withdraw consent** at any time (for crash reports, usage counts and correction reports: switch them off in Settings), and",
-     "- **withdraw consent** at any time, where we rely on it, and"),
+eula_fixes = [
+    # Confirmed in the app repo (14 Dec 2026): AppSettings.CheckForUpdates and InstallUpdatesWhenIdle both default to
+    # true, and UpdateMonitor installs a found update by itself when the PC is idle or locked, without asking.
+    (" [CONFIRM WITH APP: that Check for updates is on by default and that updates install without asking; reword if not.]", ""),
+    ("fill in the address, clear the one [CONFIRM WITH APP] item, set the date", "fill in the address, set the date"),
 ]
 
 convert('privacy-policy.md', 'privacy.md', 'Privacy policy',
-        'How Grant Rogers, trading as {product}, handles personal data on this website and in the app. Draft.',
-        1, privacy_fixes)
+        'How Grant Rogers, trading as {product}, handles personal data on this website and in the app. Draft.', 1)
 convert('eula.md', 'eula.md', 'Licence agreement (EULA)',
-        'The licence agreement for using {product} on your Windows PCs. Draft.', 2)
+        'The licence agreement for using {product} on your Windows PCs. Draft.', 2, eula_fixes)
 convert('terms-of-sale.md', 'terms.md', 'Terms of sale',
         'The terms that apply when you buy {product} Pro through Paddle, our reseller: payment, renewal and '
         'cancelling. Draft.', 3)
