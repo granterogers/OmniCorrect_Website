@@ -3,7 +3,7 @@
 # Merged with the content pack (commercialisation repo research/website/home.md, 13 Dec 2026); see MIGRATION.md.
 
 meta:
-  title: "{product}: autocorrect for Windows 11 and 10, with private AI"
+  title: "{product}: autocorrect for Windows {windowsVersions}, with private AI"
   description: "Fixes typing slips in every Windows app, tidies each sentence when you pause and finishes words with Tab. The AI runs on your PC, so your typing never leaves it."
 
 hero:

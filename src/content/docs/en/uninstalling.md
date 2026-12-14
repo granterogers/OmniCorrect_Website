@@ -15,9 +15,9 @@ You can remove {product} from your PC at any time. It takes a minute.
 ## Uninstall {product}
 
 1. Right-click the {product} icon in the system tray and choose **Quit**.
-2. Open Windows **Settings › Apps › Installed apps**. On Windows 10, open **Settings › Apps › Apps & features**.
+2. Open Windows **Settings › Apps › Installed apps**.
 3. Find {product} in the list.
-4. Click **…** next to it (on Windows 10, click the app name), then click **Uninstall**.
+4. Click **…** next to it, then click **Uninstall**.
 
 Uninstalling closes {product}, stops it starting with Windows, and deletes the app and the AI model it downloaded.
 
