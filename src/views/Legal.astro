@@ -32,7 +32,7 @@ const path = `/legal/${slugOf(entry.id)}`;
   /* The legal tables have long words in narrow columns: wrap them rather than scroll sideways on phones. */
   .prose :global(table) { display: table; table-layout: fixed; font-size: 0.95rem; }
   .prose :global(th), .prose :global(td) { overflow-wrap: anywhere; hyphens: auto; padding: 0.5rem 0.4rem; }
-  /* Open items in the drafts (fill-in, solicitor-check...) stay visible on purpose until they are resolved. */
+  /* Open items in the drafts (fill-in, confirm-with-app...) stay visible on purpose until they are resolved. */
   .prose :global(mark.legal-mark) { background: var(--todo-bg, #fff3b0); color: var(--todo-fg, #3d3000); padding: 0 0.2em; border-radius: 3px; font-weight: 600; }
   @media (max-width: 800px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>

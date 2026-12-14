@@ -47,7 +47,7 @@ Reports go to `qa-reports/` (not committed).
 
 ## Everything that needs your input
 
-The same list, file by file, comes from `npm run qa:todos` (84 items on 14 Dec; the QA workflow attaches it as
+The same list, file by file, comes from `npm run qa:todos` (52 items on 14 Dec; the QA workflow attaches it as
 `todos.md`). Items marked ★ block launch.
 
 ### Paddle and analytics
@@ -68,8 +68,9 @@ The same list, file by file, comes from `npm run qa:todos` (84 items on 14 Dec; 
 - Your photo for `/about` (optional).
 
 ### Words only you can write or approve
-- ★ Legal pages: every highlighted `[FILL IN]` and `[SOLICITOR CHECK]` note (privacy 16, EULA 16, terms 10,
-  refunds 6, cookies 3, third-party notices 1), then remove `draft: true` (tracker B5, C3).
+- ★ Legal pages: Cowork's check of the drafts (tracker B6), then `python3 scripts/import-legal.py` to bring them in
+  again; every highlighted `[FILL IN]` and `[CONFIRM WITH APP]` note (privacy 6, EULA 6, terms 4, refunds 3,
+  third-party notices 1), then remove `draft: true`. There is no paid solicitor (DECISIONS 14 Dec).
 - `/about`: who you are and why you built it (`src/content/pages/en/about.yaml`).
 
 ### Facts to check before publishing

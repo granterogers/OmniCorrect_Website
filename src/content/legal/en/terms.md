@@ -1,13 +1,13 @@
 ---
 title: "Terms of sale"
-description: "The terms that apply when you buy {product} Pro through Paddle, our reseller: payment, renewal and cancelling. Draft awaiting legal review."
+description: "The terms that apply when you buy {product} Pro through Paddle, our reseller: payment, renewal and cancelling. Draft."
 order: 3
 draft: true
 ---
 
-<!-- Imported from the commercialisation repo research/legal/terms-of-sale.md (tracker B5, drafts of 13 Dec 2026). Not reviewed by a solicitor yet (B6). Markers stay visible until they are resolved. -->
+<!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/terms-of-sale.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK]</mark>, <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> or <mark class="legal-mark" data-kind="confirm-with-app">[CONFIRM WITH APP]</mark> must be resolved before publishing. Remove this box and all markers on the live page.
+> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> or <mark class="legal-mark" data-kind="confirm-with-app">[CONFIRM WITH APP]</mark> must be resolved before publishing. Remove this box and all markers on the live page.
 
 **Last updated:** <mark class="legal-mark" data-kind="fill-in">[FILL IN: date]</mark>
 
@@ -19,7 +19,7 @@ OmniCorrect is made by **Grant Rogers, trading as OmniCorrect** ("we", "us"), a 
 Address: <mark class="legal-mark" data-kind="fill-in">[FILL IN: public service address]</mark>
 Email: support@omnicorrect.com
 
-**Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders.** Paddle provides all customer service enquiries about payment and handles returns. When you buy, you're buying from Paddle, under [Paddle's buyer terms](https://www.paddle.com/legal/checkout-buyer-terms), and Paddle licenses the Software to you on our behalf. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: confirm this matches the current Paddle seller agreement and the exact wording Paddle requires.]</mark>
+**Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders.** Paddle provides all customer service enquiries about payment and handles returns. When you buy, you're buying from Paddle, under [Paddle's buyer terms](https://www.paddle.com/legal/checkout-buyer-terms), and Paddle licenses the Software to you on our behalf.
 
 By continuing to use omnicorrect.com or the app, you agree to these terms.
 
@@ -34,7 +34,7 @@ By continuing to use omnicorrect.com or the app, you agree to these terms.
 | Founding Member (limited, launch only) | $24 for the first year, then $35.99 a year | Same as Annual, plus a founder badge and feature voting. Limited to the first 500 buyers |
 
 - **Regional prices.** Prices are lower in some countries. Paddle shows the price for your country at checkout, based on your location and billing address.
-- **Taxes.** Paddle adds or includes VAT, GST or sales tax as your country requires. The total is shown before you pay. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: UK/EU consumer prices must be shown including VAT; confirm Paddle's checkout settings do this.]</mark>
+- **Taxes.** Paddle adds or includes VAT, GST or sales tax as your country requires. The total is shown before you pay.
 - **Prices shown in your currency** are converted by Paddle; your bank may charge for currency conversion.
 
 ## 3. Buying and getting your licence
@@ -48,7 +48,7 @@ The contract is made when Paddle confirms your payment.
 ## 4. Renewals
 
 - **Subscriptions renew automatically** at the end of each billing period (monthly or yearly) at the price for your plan and country, using your saved payment method, until you cancel.
-- Before an **annual** plan renews, you'll get a reminder email with the renewal date and price. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: DMCC Act subscription regime (from January 2027) reminder timing and content; confirm whether Paddle's reminder emails cover this or we must send our own.]</mark>
+- Before an **annual** plan renews, you'll get a reminder email with the renewal date and price.
 - **Founding Member** renews at the then-standard annual price for your country (currently $35.99 in the US) from the second year. You'll be told the price in the reminder.
 - If a payment fails, Paddle will retry it and email you. Pro keeps working for a short grace period while this happens.
 
@@ -60,13 +60,13 @@ The contract is made when Paddle confirms your payment.
 
 ## 6. Your right to cancel (UK and EU consumers)
 
-If you're a consumer in the UK or EU, you normally have a **14-day right to cancel** a purchase of digital content. Because your licence is supplied straight away, the law lets that right end once you start using Pro, if you agree to this at checkout. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: whether to rely on the digital-content waiver at all, and the exact checkout wording; Paddle's checkout may already handle this.]</mark>
+If you're a consumer in the UK or EU, you normally have a **14-day right to cancel** a purchase of digital content. Because your licence is supplied straight away, the law lets that right end once you start using Pro, if you agree to this at checkout.
 
 **But you don't need to rely on that:** our **30-day money-back guarantee** on your first purchase is more generous. Details are in the [Refund Policy](/legal/refunds).
 
 ## 7. Price changes
 
-We may change subscription prices. We'll tell you by email at least **30 days** before a new price applies to you, and it will only apply from your next renewal. If you don't want to pay the new price, cancel before the renewal. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: notice period and DMCC Act requirements.]</mark>
+We may change subscription prices. We'll tell you by email at least **30 days** before a new price applies to you, and it will only apply from your next renewal. If you don't want to pay the new price, cancel before the renewal.
 
 ## 8. Acceptable use
 
@@ -94,7 +94,7 @@ We may update these terms. The date at the top shows the latest version. Changes
 
 ## 14. Law and disputes
 
-These terms are governed by the law of England and Wales. If you're a consumer, you also keep the protection of the mandatory laws of the country where you live and can bring a claim in your local courts. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: same wording as the EULA.]</mark>
+These terms are governed by the law of England and Wales. If you're a consumer, you also keep the protection of the mandatory laws of the country where you live and can bring a claim in your local courts.
 
 If you have a problem, please email support@omnicorrect.com first; we'll try to sort it out quickly.
 

@@ -53,7 +53,7 @@ export const en = {
 
   'faq.title': 'Questions',
 
-  'legal.draft': 'Draft: this text has not yet had a legal review, and the highlighted items are still open.',
+  'legal.draft': 'Draft: this text is still being checked, and the highlighted items are still open.',
   'footer.product': 'Product',
   'footer.help': 'Help',
   'footer.compare': 'Compare',

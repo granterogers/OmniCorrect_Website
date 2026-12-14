@@ -1,13 +1,13 @@
 ---
 title: "Licence agreement (EULA)"
-description: "The licence agreement for using {product} on your Windows PCs. Draft awaiting legal review."
+description: "The licence agreement for using {product} on your Windows PCs. Draft."
 order: 2
 draft: true
 ---
 
-<!-- Imported from the commercialisation repo research/legal/eula.md (tracker B5, drafts of 13 Dec 2026). Not reviewed by a solicitor yet (B6). Markers stay visible until they are resolved. -->
+<!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/eula.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK]</mark>, <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> or <mark class="legal-mark" data-kind="confirm-with-app">[CONFIRM WITH APP]</mark> must be resolved before publishing. Remove this box and all markers on the live version.
+> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> or <mark class="legal-mark" data-kind="confirm-with-app">[CONFIRM WITH APP]</mark> must be resolved before publishing. Remove this box and all markers on the live version.
 
 **Last updated:** <mark class="legal-mark" data-kind="fill-in">[FILL IN: date]</mark>
 
@@ -17,7 +17,7 @@ By installing or using the Software, you agree to this agreement. If you don't a
 
 If you buy a subscription, the [Terms of Sale](/legal/terms) and [Refund Policy](/legal/refunds) also apply. Our [Privacy Policy](/legal/privacy) explains how we handle personal data.
 
-**Consumers:** nothing in this agreement takes away your legal rights as a consumer. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: wording of the consumer-rights savings statement.]</mark>
+**Consumers:** nothing in this agreement takes away your legal rights as a consumer.
 
 ## 1. What you may do
 
@@ -27,7 +27,7 @@ We give you a personal, non-exclusive, non-transferable licence to install and u
 - **Free trial:** Pro features on one PC for 14 days. One trial per PC.
 - **Pro (paid subscription):** Pro features on **up to 3 Windows PCs** that you own or control, for as long as your subscription is paid up. You can move Pro to a different PC by removing an old one in the app's Account page.
 
-The licence is for **you** (one person). Pro isn't for sharing between different people. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: is "one person, up to 3 PCs" clear enough for family or shared PCs?]</mark>
+The licence is for **you** (one person). Pro isn't for sharing between different people.
 
 You may use the Software for personal or work purposes.
 
@@ -44,7 +44,7 @@ You may not, and may not help anyone else to:
 - copy, sell, rent, lend, sublicense or distribute the Software, except as this agreement allows;
 - remove, bypass or tamper with licence checks, the device limit or the licence file;
 - share your licence key publicly or with people outside this licence;
-- reverse engineer, decompile or disassemble the Software, except where the law allows this and can't be excluded (for example, to make it work with other software) <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: UK Copyright, Designs and Patents Act 1988 s.50B interoperability exception wording]</mark>;
+- reverse engineer, decompile or disassemble the Software, except where the law allows this and can't be excluded (for example, to make it work with other software);
 - use the Software to break the law, to monitor anyone else's typing without their knowledge, or on a PC you don't have permission to install software on.
 
 ## 4. The AI: please check important text
@@ -55,15 +55,13 @@ OmniCorrect uses an AI model to suggest corrections and words. **AI makes mistak
 - One key undoes any correction. You can pause the Software or turn it off for any app.
 - Corrections and suggestions are not professional advice of any kind.
 
-<mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: is this AI accuracy disclaimer enough, and consistent with the Consumer Rights Act 2015 duty that digital content matches its description?]</mark>
-
 ## 5. Your text and your data
 
 Your typing is processed only on your PC and never sent to us (see the [Privacy Policy](/legal/privacy)). You own your text. We claim no rights over it or over the corrections the Software makes to it.
 
 ## 6. Updates and downloads
 
-- The Software can download updates, the AI model and its correction data from our servers. Updates may add, improve or change features. We won't use an update to remove a core feature you've paid for during your current billing period. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK]</mark>
+- The Software can download updates, the AI model and its correction data from our servers. Updates may add, improve or change features. We won't use an update to remove a core feature you've paid for during your current billing period.
 - Some updates may be needed for the Software to keep working correctly with Windows or our licence server.
 - <mark class="legal-mark" data-kind="confirm-with-app">[CONFIRM WITH APP: whether updates are automatic or need the user's OK; describe it here.]</mark>
 
@@ -83,7 +81,7 @@ The full list and licence texts are in **THIRD_PARTY_NOTICES.txt**, installed wi
 
 ## 8. Ownership
 
-We (and our licensors) own the Software and all intellectual property in it. This agreement gives you a licence to use it; it doesn't sell it to you. "OmniCorrect" and its logo are our trade marks. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: don't claim registered status until a mark is registered (B7).]</mark>
+We (and our licensors) own the Software and all intellectual property in it. This agreement gives you a licence to use it; it doesn't sell it to you. "OmniCorrect" and its logo are our trade marks.
 
 ## 9. Our promises to you
 
@@ -95,9 +93,9 @@ We don't promise the Software will be uninterrupted or error-free, that it will 
 
 **Nothing in this agreement limits or excludes our liability for:** death or personal injury caused by our negligence; fraud or fraudulent misrepresentation; or anything else that can't legally be limited or excluded.
 
-**If you're a consumer:** we're responsible for loss or damage you suffer that is a foreseeable result of our breaking this agreement or failing to use reasonable care and skill. If digital content we supply damages your device or other digital content because we didn't use reasonable care and skill, we'll either repair the damage or pay you compensation. We're not responsible for loss that wasn't foreseeable, or for business losses (the Software is for personal use when you buy as a consumer). <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: consumer liability wording under CRA 2015 s.46 and for EU consumers.]</mark>
+**If you're a consumer:** we're responsible for loss or damage you suffer that is a foreseeable result of our breaking this agreement or failing to use reasonable care and skill. If digital content we supply damages your device or other digital content because we didn't use reasonable care and skill, we'll either repair the damage or pay you compensation. We're not responsible for loss that wasn't foreseeable, or for business losses (the Software is for personal use when you buy as a consumer).
 
-**If you use the Software for business:** our total liability to you under or in connection with this agreement is limited to the amount you paid us in the 12 months before the claim. We're not liable for loss of profits, revenue, data, goodwill or any indirect loss. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: reasonableness under the Unfair Contract Terms Act 1977.]</mark>
+**If you use the Software for business:** our total liability to you under or in connection with this agreement is limited to the amount you paid us in the 12 months before the claim. We're not liable for loss of profits, revenue, data, goodwill or any indirect loss.
 
 ## 11. Ending this agreement
 
@@ -107,11 +105,11 @@ We don't promise the Software will be uninterrupted or error-free, that it will 
 
 ## 12. Changes to this agreement
 
-We may update this agreement, for example for new features or legal changes. We'll show the new date at the top and, for significant changes, tell you in the app or by email before they apply. If you don't agree, you can cancel your subscription and stop using Pro. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: is this enough for consumer contracts?]</mark>
+We may update this agreement, for example for new features or legal changes. We'll show the new date at the top and, for significant changes, tell you in the app or by email before they apply. If you don't agree, you can cancel your subscription and stop using Pro.
 
 ## 13. Law and disputes
 
-This agreement is governed by the law of **England and Wales**. If you're a consumer, you also keep the protection of mandatory laws of the country where you live, and you can bring a claim in your local courts. Otherwise, the courts of England and Wales have exclusive jurisdiction. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: wording for consumers in Scotland, Northern Ireland and the EU.]</mark>
+This agreement is governed by the law of **England and Wales**. If you're a consumer, you also keep the protection of mandatory laws of the country where you live, and you can bring a claim in your local courts. Otherwise, the courts of England and Wales have exclusive jurisdiction.
 
 ## 14. General
 

@@ -1,13 +1,13 @@
 ---
 title: "Privacy policy"
-description: "How Grant Rogers, trading as {product}, handles personal data on this website and in the app. Draft awaiting legal review."
+description: "How Grant Rogers, trading as {product}, handles personal data on this website and in the app. Draft."
 order: 1
 draft: true
 ---
 
-<!-- Imported from the commercialisation repo research/legal/privacy-policy.md (tracker B5, drafts of 13 Dec 2026). Not reviewed by a solicitor yet (B6). Markers stay visible until they are resolved. -->
+<!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/privacy-policy.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK]</mark>, <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> or <mark class="legal-mark" data-kind="confirm-with-app">[CONFIRM WITH APP]</mark> must be resolved before publishing. Remove this box and all markers on the live page.
+> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> or <mark class="legal-mark" data-kind="confirm-with-app">[CONFIRM WITH APP]</mark> must be resolved before publishing. Remove this box and all markers on the live page.
 
 **Last updated:** <mark class="legal-mark" data-kind="fill-in">[FILL IN: date of publication]</mark>
 
@@ -20,7 +20,7 @@ draft: true
 
 ## 1. Who we are
 
-OmniCorrect is run by **Grant Rogers, trading as OmniCorrect**, a sole trader in the United Kingdom. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: is a trading-name statement like this enough to identify the controller?]</mark>
+OmniCorrect is run by **Grant Rogers, trading as OmniCorrect**, a sole trader in the United Kingdom.
 
 Address: <mark class="legal-mark" data-kind="fill-in">[FILL IN: public service address chosen in tracker B8a]</mark>
 Email: privacy@omnicorrect.com
@@ -51,12 +51,12 @@ Because your text never leaves your PC, **we never see it, and we can't recover 
 | What | When | Why (purpose) | Legal basis |
 | --- | --- | --- | --- |
 | **Email address, licence key, plan, renewal date, Paddle customer and subscription IDs** | When you buy Pro | To issue your licence, email you your key, and keep your licence in step with your subscription | Contract (to provide what you bought) |
-| **Hashed device ID** (a one-way scrambled code made from your PC's hardware details; it can't be turned back into those details) | When you start a trial or activate a PC | To enforce 3 PCs per licence and one free trial per PC | Contract (device limit); legitimate interests (preventing trial abuse) <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: legitimate interests for trial abuse prevention, and is a hashed device ID personal data here? We treat it as personal data to be safe.]</mark> |
+| **Hashed device ID** (a one-way scrambled code made from your PC's hardware details; it can't be turned back into those details) | When you start a trial or activate a PC | To enforce 3 PCs per licence and one free trial per PC | Contract (device limit); legitimate interests (preventing trial abuse) |
 | **Device name you choose** <mark class="legal-mark" data-kind="updated-to-match-app">[UPDATED TO MATCH APP: the Account page lists the PCs on a licence by name (app D272)]</mark> | When you activate a PC | So you can tell your PCs apart when removing one | Contract |
 | **App version, Windows version, IP address, time of request** | When the app activates, refreshes its licence (about once a day when online), checks for updates or downloads the AI model | To deliver updates and downloads, keep the licence valid, and protect the service from abuse | Contract; legitimate interests (security) |
-| **Problem reports** ("Report a problem" in the app): what you write, an optional screenshot, the app version, the program in front and the last 90 seconds of app events, **never typed text** | Only when you press Send, after seeing what will be sent | To answer you and fix the problem | Consent; legitimate interests (support) <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: legal basis]</mark> |
+| **Problem reports** ("Report a problem" in the app): what you write, an optional screenshot, the app version, the program in front and the last 90 seconds of app events, **never typed text** | Only when you press Send, after seeing what will be sent | To answer you and fix the problem | Consent; legitimate interests (support) |
 | **Emails you send us** | When you contact support | To answer you | Legitimate interests (support); contract where it's about your purchase |
-| **Website visits** | When you visit omnicorrect.com | To see which pages are useful. We use Plausible Analytics, which doesn't use cookies and doesn't collect personal data that identifies you | Legitimate interests <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: confirm cookieless Plausible needs no consent under PECR]</mark> |
+| **Website visits** | When you visit omnicorrect.com | To see which pages are useful. We use Plausible Analytics, which doesn't use cookies and doesn't collect personal data that identifies you | Legitimate interests |
 
 <mark class="legal-mark" data-kind="updated-to-match-app">[UPDATED TO MATCH APP: checked against the app's list of network destinations (docs/network.md, D278). The app sends no crash reports and no usage statistics; there is no crash-reporting service. The licence server stores no IP addresses (D269).]</mark>
 
@@ -92,15 +92,15 @@ Some providers are based outside the UK and the European Economic Area, mainly i
 - a UK adequacy regulation (including the UK Extension to the EU–US Data Privacy Framework, where the provider is certified), or
 - the UK International Data Transfer Agreement (IDTA) or the UK Addendum to the EU Standard Contractual Clauses (SCCs) in the provider's data processing terms.
 
-You can ask us for details of the safeguard used for any provider. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: confirm the right mechanism for Cloudflare and Resend.]</mark>
+You can ask us for details of the safeguard used for any provider.
 
 ## 7. How long we keep data
 
 | Data | How long |
 | --- | --- |
-| Licence and subscription records | While your subscription is active, then 2 years after it ends (to handle reactivations and disputes) <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK]</mark> |
-| Records needed for tax (held mainly by Paddle) | As long as UK tax law requires, normally 6 years <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: link to accountant's advice, B4]</mark> |
-| Hashed device IDs used for trials | 3 years, so the same PC can't restart free trials <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: proportionate?]</mark> |
+| Licence and subscription records | While your subscription is active, then 2 years after it ends (to handle reactivations and disputes) |
+| Records needed for tax (held mainly by Paddle) | As long as UK tax law requires, normally 6 years |
+| Hashed device IDs used for trials | 3 years, so the same PC can't restart free trials |
 | Hashed device IDs on a licence | Until you remove the PC, or the licence record is deleted |
 | Server request logs | Up to 30 days |
 | Problem reports | Kept as support emails (below); the licence server keeps no copy |
@@ -130,11 +130,11 @@ To complain in the UK, contact the [Information Commissioner's Office](https://i
 
 ## 10. Cookies
 
-omnicorrect.com doesn't use cookies for analytics or advertising. Paddle's checkout, when you open it to buy, may set cookies it needs to process your payment and prevent fraud; see [Paddle's privacy policy](https://www.paddle.com/legal/privacy), which covers its cookies. <mark class="legal-mark" data-kind="updated-to-match-app">[UPDATED TO MATCH APP: the draft linked to paddle.com/legal/cookie-policy, which no longer exists (14 Dec 2026)]</mark> <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: is a cookie banner needed when only Paddle's checkout sets strictly necessary cookies?]</mark>
+omnicorrect.com doesn't use cookies for analytics or advertising. Paddle's checkout, when you open it to buy, may set cookies it needs to process your payment and prevent fraud; see [Paddle's privacy policy](https://www.paddle.com/legal/privacy), which covers its cookies. <mark class="legal-mark" data-kind="updated-to-match-app">[UPDATED TO MATCH APP: the draft linked to paddle.com/legal/cookie-policy, which no longer exists (14 Dec 2026)]</mark>
 
 ## 11. Children
 
-OmniCorrect isn't aimed at children under 13, and we don't knowingly collect their data. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: right age threshold for a worldwide consumer app (13 in the UK for information society services; up to 16 in some EU countries).]</mark>
+OmniCorrect isn't aimed at children under 13, and we don't knowingly collect their data.
 
 ## 12. Changes
 

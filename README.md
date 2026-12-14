@@ -99,7 +99,7 @@ overwrite this one file and trigger a deploy.
 
 While `PUBLIC_SHOW_TODOS` is not `false`, yellow **TODO** notes mark every placeholder: media slots, unverified
 competitor data, untested apps. Staging shows them; production hides them. Legal pages are different: their
-`[FILL IN]`, `[SOLICITOR CHECK]` and `[UPDATED TO MATCH APP]` notes are always highlighted, on purpose, until the
+`[FILL IN]`, `[CONFIRM WITH APP]` and `[UPDATED TO MATCH APP]` notes are always highlighted, on purpose, until the
 text is final and `draft: true` is removed from each file.
 
 ## Deploy (Cloudflare Workers static assets)
@@ -182,7 +182,9 @@ YAML files in `src/content/pages/en/`. Each lists `sections` with a `type`; the 
 `src/views/ContentPage.astro`.
 
 **Legal pages:** `src/content/legal/en/*.md`, filled from the B5 drafts in the commercialisation repo
-(`research/legal/`). Each has `draft: true` until a solicitor has checked it.
+(`research/legal/`) by `python3 scripts/import-legal.py`. Don't edit the four imported pages here: Cowork updates
+the drafts there (tracker B6, no paid solicitor), then run the script again and read the diff. `cookies.md` and
+`third-party.md` are written by hand. Each page has `draft: true` until its text is final.
 
 ## Search, social images and feeds
 
@@ -217,5 +219,6 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] `/privacy` connection list still matches the app's `docs/network.md`.
 - [ ] 14 screenshots and the press screenshots re-taken with the OmniCorrect name (list in `MIGRATION.md`).
 - [ ] `/about`: your story and an optional photo.
-- [ ] Legal pages: every highlighted note resolved, `draft: true` removed, solicitor check done (tracker B5).
+- [ ] Legal pages: Cowork's check done and re-imported (tracker B6), every highlighted note resolved, `draft: true`
+      removed.
 - [ ] Every `CHECK` / `VERIFY` note in the help pages and blog drafts (they show as TODO markers on staging).

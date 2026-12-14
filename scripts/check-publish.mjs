@@ -29,8 +29,8 @@ if (paddle === 'live') {
 if (target === 'production' && paddle === 'sandbox') warnings.push('Production is using the Paddle sandbox: test cards only, no real sales.');
 
 const legalDir = path.join(root, 'src/content/legal/en');
-const open = fs.readdirSync(legalDir).reduce((n, f) => n + (fs.readFileSync(path.join(legalDir, f), 'utf8').match(/\[(FILL IN|SOLICITOR CHECK|CONFIRM WITH APP)/g) ?? []).length, 0);
-if (open) warnings.push(`Legal pages: ${open} open [FILL IN] / [SOLICITOR CHECK] / [CONFIRM WITH APP] markers, shown on the pages (tracker B6).`);
+const open = fs.readdirSync(legalDir).reduce((n, f) => n + (fs.readFileSync(path.join(legalDir, f), 'utf8').match(/\[(FILL IN|CONFIRM WITH APP)/g) ?? []).length, 0);
+if (open) warnings.push(`Legal pages: ${open} open [FILL IN] / [CONFIRM WITH APP] markers, shown on the pages (tracker B6).`);
 if (/sha256": "TODO/.test(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'))) warnings.push('src/config/release.json has no real release yet (version and SHA-256).');
 
 for (const w of warnings) console.log(`::warning::${w}`);

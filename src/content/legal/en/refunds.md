@@ -1,13 +1,13 @@
 ---
 title: "Refund policy"
-description: "How to get a refund for {product} Pro: {refundDays} days on your first payment, {renewalRefundDays} days on yearly renewals. Draft awaiting legal review."
+description: "How to get a refund for {product} Pro: {refundDays} days on your first payment, {renewalRefundDays} days on yearly renewals. Draft."
 order: 4
 draft: true
 ---
 
-<!-- Imported from the commercialisation repo research/legal/refund-policy.md (tracker B5, drafts of 13 Dec 2026). Not reviewed by a solicitor yet (B6). Markers stay visible until they are resolved. -->
+<!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/refund-policy.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK]</mark> or <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> must be resolved before publishing. Remove this box and all markers on the live page.
+> **Draft for review, not legal advice.** Lines marked <mark class="legal-mark" data-kind="fill-in">[FILL IN]</mark> must be resolved before publishing. Remove this box and all markers on the live page.
 
 **Last updated:** <mark class="legal-mark" data-kind="fill-in">[FILL IN: date]</mark>
 
@@ -21,8 +21,8 @@ If you're not happy for any reason, ask for a refund within **30 days** of your 
 
 ## 2. Renewals
 
-- **Annual and Founding Member renewals:** you can ask for a full refund within **14 days** of the renewal payment. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: matches the DMCC Act renewal cooling-off right for 12-month contracts from January 2027?]</mark>
-- **Monthly renewals:** we don't normally refund a monthly renewal once it has been charged, but you can cancel at any time to stop the next one. If you were charged after you tried to cancel, or forgot to cancel and haven't used Pro since the renewal, email us and we'll sort it out. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: Paddle requires a 14–90 day change-of-mind window; confirm this wording (with section 1 and the annual renewal window) is acceptable to Paddle and lawful under the DMCC Act.]</mark>
+- **Annual and Founding Member renewals:** you can ask for a full refund within **14 days** of the renewal payment.
+- **Monthly renewals:** we don't normally refund a monthly renewal once it has been charged, but you can cancel at any time to stop the next one. If you were charged after you tried to cancel, or forgot to cancel and haven't used Pro since the renewal, email us and we'll sort it out.
 
 ## 3. Your legal rights
 
@@ -41,7 +41,7 @@ When a payment is refunded in full, the Pro licence for that payment ends and th
 
 ## 6. Abuse
 
-We may refuse a refund if the same person repeatedly buys and refunds to get Pro for free. This never affects your legal rights. <mark class="legal-mark" data-kind="solicitor-check">[SOLICITOR CHECK: Paddle rejects "unreasonable qualifiers"; is this clause safe?]</mark>
+We may refuse a refund if the same person repeatedly buys and refunds to get Pro for free. This never affects your legal rights.
 
 ## 7. Contact
 
