@@ -33,7 +33,7 @@ Everything lives in **`src/config/site.ts`**:
 | Store badge, winget, SmartScreen notice, "Signed app" | `flags` |
 | System requirements | `requirements` |
 | Measured numbers (and their sources) | `facts` |
-| Installer link, version, checksum, model size | `src/config/release.json` (the release pipeline can overwrite this file) |
+| Installer link, version, checksum, model size, beta or stable, signed or not | `src/config/release.json` (the release pipeline can overwrite this file). With `"signed": false` the download page says Windows will warn and the "Signed app" badge is hidden |
 
 Words never mention the name or a price directly. They use tokens such as `{product}`, `{annualPrice}`,
 `{trialDays}` and `{maxPcs}` (full list in `src/lib/fill.ts`), so a change in `site.ts` reaches every page.

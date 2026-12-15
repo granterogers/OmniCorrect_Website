@@ -19,9 +19,9 @@ Check that your PC has:
 
 1. Go to the [download page](/download) and click **Download for Windows**.
 2. Open the file you downloaded.
-3. If Windows shows a blue "Windows protected your PC" message, click **More info**. Check that the publisher is **{signedAs}**, then click **Run anyway**. [Read more about this message](/docs/antivirus-smartscreen).
+3. The beta isn't signed yet, so Windows will warn you with a blue "Windows protected your PC" message. Click **More info**, then **Run anyway**. [Read more about this message](/docs/antivirus-smartscreen).
 4. Follow the steps on the screen. You don't need admin rights.
-<!-- CHECK: the signed installer isn't built yet. Confirm its steps, and that it needs no admin rights. -->
+<!-- App D288: betas ship unsigned (tracker B2 on hold). The installer needs no admin rights (installer check, app D270). -->
 5. When it's done, {product} starts and a welcome window opens. Go on to [First run and the AI model download](/docs/first-run).
 
 Some PCs don't have a Microsoft part that the AI needs, called the Visual C++ runtime. On these PCs, Windows asks you to allow it to be installed. This happens only once.

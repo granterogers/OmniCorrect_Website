@@ -31,6 +31,7 @@ if (target === 'production' && paddle === 'sandbox') warnings.push('Production i
 const legalDir = path.join(root, 'src/content/legal/en');
 const open = fs.readdirSync(legalDir).reduce((n, f) => n + (fs.readFileSync(path.join(legalDir, f), 'utf8').match(/\[(FILL IN|CONFIRM WITH APP)/g) ?? []).length, 0);
 if (open) warnings.push(`Legal pages: ${open} open [FILL IN] / [CONFIRM WITH APP] markers, shown on the pages (tracker B6).`);
+if (JSON.parse(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8')).signed !== true) warnings.push('The installer in src/config/release.json is unsigned (a beta): the download page says Windows will warn (app D288).');
 if (/sha256": "TODO/.test(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'))) warnings.push('src/config/release.json has no real release yet (version and SHA-256).');
 
 for (const w of warnings) console.log(`::warning::${w}`);

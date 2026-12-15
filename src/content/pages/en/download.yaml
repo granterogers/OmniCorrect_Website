@@ -6,6 +6,8 @@ meta:
 headline: "Download {product}"
 sub: "Free for Windows {windowsVersions}. Includes {trialDays} days of Pro, with no card and no sign-up."
 button: "Download for Windows"
+# Shown under the button while the installer isn't signed (release.json `signed: false`; betas, app D288).
+unsigned: "This beta isn't signed yet, so Windows will warn you: click **More info**, then **Run anyway**."
 mobile: "On your phone? {product} is for Windows PCs. Email yourself the link and open it on your computer."
 
 winget:
@@ -42,6 +44,11 @@ smartscreen:
   steps:
     - "Click **More info**."
     - "Check that the publisher is **{signedAs}**."
+    - "Click **Run anyway**."
+  # Used instead of text and steps while the installer isn't signed (betas, app D288).
+  unsignedText: "This beta of {product} isn't signed yet, so Windows shows a blue “Windows protected your PC” message and calls the publisher unknown. It doesn't mean something is wrong. Download it only from this page, and check its checksum below if you want to be sure."
+  unsignedSteps:
+    - "Click **More info**."
     - "Click **Run anyway**."
   screenshot: { label: "Screenshot: the “Windows protected your PC” message with More info opened", width: 800, height: 600 }
   link: "Antivirus and SmartScreen warnings"

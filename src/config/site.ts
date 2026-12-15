@@ -95,7 +95,9 @@ export const site = {
     winget: false,
     smartScreenNotice: true,
     testimonials: true, // the section still hides itself while the testimonials file is empty
-    signedApp: true, // TODO(Grant): the trust strip says "Signed app"; true only once the installer is signed
+    // The trust strip says "Signed app" only when the installer is signed (release.json `signed`). Betas ship unsigned
+    // until the code-signing certificate is bought (tracker B2 on hold, app D288).
+    signedApp: release.signed === true,
     showTodos: env.PUBLIC_SHOW_TODOS !== 'false',
     // Staging (staging.omnicorrect.com): keep search engines out of the whole site.
     noindex: env.PUBLIC_NOINDEX === 'true',
