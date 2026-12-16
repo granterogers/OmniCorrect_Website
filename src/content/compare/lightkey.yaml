@@ -1,41 +1,43 @@
-# Facts from the content pack (commercialisation repo research/website/compare/lightkey.yaml, checked 13 Dec 2026).
+# Facts checked against Lightkey's own editions page on 16 Dec 2026 (tracker W3a). Each fact has a "src:" comment
+# naming its source; every source is also listed in `sources` and shown on the page. Prices quoted from lightkey.io only
+# (deal sites often sell lifetime licences at deep discounts).
 # verifyBeforePublishing must be empty before a production deploy (the deploy workflow refuses otherwise).
 name: Lightkey
 order: 3
-checkedOn: "2026-12-13"
+checkedOn: "2026-12-16"
 competitorUrl: "https://www.lightkey.io/"
 sources:
-  - { label: "Lightkey editions and prices", url: "https://www.lightkey.io/editions" }
+  - { label: "Lightkey editions and prices (Pro, Business, AT; trial; features)", url: "https://www.lightkey.io/editions" }
 prices:
-  - { plan: "Pro", billing: "yearly", price: "$49.95", note: "per licence; or $229.95 lifetime" }
-  - { plan: "Business", billing: "yearly", price: "$69.95", note: "per licence; or $299.95 lifetime" }
-  - { plan: "Free trial", billing: "trial", price: "$0", note: "30 days, every feature, no card; no free plan after" }
+  - { plan: "Pro", billing: "yearly", price: "$49.95", note: "per licence; or $229.95 lifetime" } # src: lightkey.io/editions
+  - { plan: "Business", billing: "yearly", price: "$69.95", note: "per licence; or $299.95 lifetime" } # src: lightkey.io/editions
+  - { plan: "Free trial", billing: "trial", price: "$0", note: "30 days, every feature, no card; no free plan after" } # src: lightkey.io/editions
 pricePerYear: 49.95
 priceNote: "Pro, yearly (or $229.95 once)"
 teaser:
-  allApps: { v: partly, note: "Office, Chrome, Edge, plus Lightkey Anywhere" }
-  onDevice: { v: yes, note: "Prediction on your PC, no AI clean-up" }
-  autoFix: { v: partly, note: "Shows spelling suggestions" }
-  tabPrediction: { v: yes, note: "Up to 18 words" }
-  keepsVoice: { v: yes }
+  allApps: { v: yes, note: "Most desktop apps, plus Chrome and Edge" } # src: lightkey.io/editions
+  onDevice: { v: yes, note: "Prediction on your PC, no AI clean-up" } # src: lightkey.io/editions
+  autoFix: { v: partly, note: "Shows spelling suggestions" } # src: lightkey.io/editions ("real-time spelling suggestions")
+  tabPrediction: { v: yes, note: "Up to 18 words" } # src: lightkey.io/editions
+  keepsVoice: { v: yes } # src: lightkey.io/editions (predictions in your own style)
 strengths:
-  - "Long predictions, up to 18 words, in your style"
-  - "80+ languages"
-  - "Lifetime licence option"
+  - "Long predictions, up to 18 words, in your style" # src: lightkey.io/editions
+  - "80+ languages" # src: lightkey.io/editions
+  - "Lifetime licence option" # src: lightkey.io/editions
 
 title: "{product} vs Lightkey for Windows"
 description: "{product} vs Lightkey: two private, on-device Windows typing tools. AI typo clean-up vs long text prediction in 80+ languages, compared fairly."
 summary: "Lightkey and {product} are both private: they run on your PC and work offline. Lightkey is built around long text predictions, up to 18 words, in 80+ languages, with spelling suggestions. {product} is built around fixing mistakes: it corrects slips as you type and cleans up each sentence with on-device AI, with Tab to finish shorter phrases. Choose Lightkey for long predictions or other languages; choose {product} if typos are your main problem."
 table:
-  - { label: "Works in most Windows apps", us: { v: yes, note: "Yes, at the keyboard level" }, them: { v: yes, note: "Yes; native in Office, Chrome and Edge, plus Lightkey Anywhere for other apps" } }
-  - { label: "Where your text is checked", us: { v: yes, note: "On your PC" }, them: { v: yes, note: "On your PC" } }
-  - { label: "Works offline", us: { v: yes }, them: { v: yes } }
-  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: partly, note: "Shows spelling suggestions" } }
-  - { label: "AI clean-up of the whole sentence", us: { v: yes, note: "Yes (Pro)" }, them: { v: no } }
-  - { label: "Text prediction", us: { v: yes, note: "Tab finishes common phrases" }, them: { v: yes, note: "Up to 18 words, in your style" } }
-  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "80+ languages" } }
-  - { label: "Free plan", us: { v: yes, note: "Basic: instant fixes, free forever" }, them: { v: no, note: "No; 30-day free trial" } }
-  - { label: "Lifetime licence", us: { v: no }, them: { v: yes, note: "Yes, $229.95" } }
+  - { label: "Works in most Windows apps", us: { v: yes, note: "Yes, at the keyboard level" }, them: { v: yes, note: "Yes; most desktop apps, plus web apps in Chrome and Edge" } } # src: lightkey.io/editions
+  - { label: "Where your text is checked", us: { v: yes, note: "On your PC" }, them: { v: yes, note: "On your PC" } } # src: lightkey.io/editions
+  - { label: "Works offline", us: { v: yes }, them: { v: yes } } # src: lightkey.io/editions
+  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: partly, note: "Shows spelling suggestions" } } # src: lightkey.io/editions
+  - { label: "AI clean-up of the whole sentence", us: { v: yes, note: "Yes (Pro)" }, them: { v: no, note: "Not listed in its editions" } } # src: lightkey.io/editions
+  - { label: "Text prediction", us: { v: yes, note: "Tab finishes common phrases" }, them: { v: yes, note: "Up to 18 words, in your style" } } # src: lightkey.io/editions
+  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "80+ languages" } } # src: lightkey.io/editions
+  - { label: "Free plan", us: { v: yes, note: "Basic: instant fixes, free forever" }, them: { v: no, note: "No; 30-day free trial" } } # src: lightkey.io/editions
+  - { label: "Lifetime licence", us: { v: no }, them: { v: yes, note: "Yes, $229.95" } } # src: lightkey.io/editions
 betterUs:
   - "Your main problem is typing mistakes, not typing speed."
   - "You want whole sentences tidied (capitals, apostrophes, mixed-up letters) automatically."
@@ -45,13 +47,10 @@ betterThem:
   - "You want long predictions that finish whole sentences in your style."
   - "You write in languages other than English."
   - "You prefer to pay once for a lifetime licence."
-  - "You need accessibility editions (dyslexia-optimised spelling, read-aloud) or team terminology."
+  - "You need accessibility editions (dyslexia-optimised spelling, read-aloud) or team terminology." # src: lightkey.io/editions (AT and Business editions)
 faq:
   - q: "Are both private?"
-    a: "Yes. Both run on your PC and work offline. Neither needs to send your text to the cloud."
+    a: "Yes. Both run on your PC and work offline. Neither needs to send your text to the cloud." # src: lightkey.io/editions
   - q: "Can I use both?"
     a: "You can, but both act on your typing, so suggestions may clash. Try each on its own first."
-verifyBeforePublishing:
-  - "Confirm whether Lightkey now auto-corrects spelling as you type or only suggests (the editions page says 'real-time spelling suggestions')."
-  - "Confirm Lightkey has no AI sentence or grammar clean-up in the current version."
-  - "Confirm current prices; Lightkey lifetime licences are often sold at deep discounts on deal sites, so quote only lightkey.io."
+verifyBeforePublishing: []

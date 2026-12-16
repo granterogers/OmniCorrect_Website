@@ -78,8 +78,10 @@ The same list, file by file, comes from `npm run qa:todos` (31 items on 16 Dec; 
 - `/about`: who you are and why you built it (`src/content/pages/en/about.yaml`).
 
 ### Facts to check before publishing
-- ★ Competitor facts: the `verifyBeforePublishing` list in each of the four `src/content/compare/*.yaml` files.
-  A production deploy refuses to run until they are empty.
+- Done (W3a, 16 Dec 2026): competitor facts on the four `src/content/compare/*.yaml` pages checked against each
+  competitor's own site, with a source for each fact (a `src:` comment in the file, and in `sources` on the page) and
+  "checked on" set to 16 Dec 2026. All four `verifyBeforePublishing` lists are empty. Re-check before any later
+  price or feature change; add new items there and the production deploy will refuse to run until they're cleared.
 - Blog drafts: 11 `VERIFY` notes.
 - Help pages: 6 `CHECK` notes about app features not built yet (trial and Basic/Pro, signed installer, how support
   frees a place for a lost PC, instant fixes during the first download).

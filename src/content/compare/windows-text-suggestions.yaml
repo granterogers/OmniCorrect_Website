@@ -1,40 +1,43 @@
-# Facts from the content pack (commercialisation repo research/website/compare/windows-text-suggestions.yaml, 13 Dec 2026).
+# Facts checked against Microsoft's own pages on 16 Dec 2026 (tracker W3a). Each fact has a "src:" comment naming its
+# source; every source is also listed in `sources` and shown on the page. Microsoft's pages don't say whether text
+# suggestions are on by default, or what "Autocorrect misspelled words" does with a physical keyboard, so the page
+# makes no claim either way on those two points.
 # verifyBeforePublishing must be empty before a production deploy (the deploy workflow refuses otherwise).
 name: Windows text suggestions
 order: 4
-checkedOn: "2026-12-13"
+checkedOn: "2026-12-16"
 competitorUrl: "https://support.microsoft.com/en-US/accessibility/windows/enable-text-suggestions-in-windows"
 sources:
-  - { label: "Microsoft Support, Enable text suggestions in Windows", url: "https://support.microsoft.com/en-US/accessibility/windows/enable-text-suggestions-in-windows" }
+  - { label: "Microsoft Support, Enable text suggestions in Windows (setting names, how to pick a suggestion, multilingual)", url: "https://support.microsoft.com/en-US/accessibility/windows/enable-text-suggestions-in-windows" }
+  - { label: "Microsoft Support, Windows Backup settings catalog (Typing settings, including Autocorrect misspelled words)", url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-backup-settings-catalog" }
 prices:
   - { plan: "Built into Windows", billing: "free", price: "$0" }
 pricePerYear: 0
 priceNote: "Built into Windows"
 teaser:
   allApps: { v: yes }
-  onDevice: { v: info, note: "On your PC, but no AI clean-up" }
-  autoFix: { v: no }
-  tabPrediction: { v: partly, note: "Single words" }
+  onDevice: { v: info, note: "Built into Windows, no AI clean-up" }
+  autoFix: { v: info, note: "Has an autocorrect switch; Microsoft doesn't say how it works with a physical keyboard" } # src: Windows Backup settings catalog
+  tabPrediction: { v: partly, note: "Picked with arrow keys and Enter" } # src: Enable text suggestions in Windows
   keepsVoice: { v: yes }
 strengths:
   - "Free and built into Windows"
-  - "Suggestions in several languages"
+  - "Suggestions in several languages" # src: Enable text suggestions in Windows (Multilingual text suggestions)
 
 title: "{product} vs Windows text suggestions"
 description: "Windows has free built-in word suggestions. Here's what they do, how to turn them on, and when {product}'s AI typo fixing is worth adding."
-summary: "Windows 11 can suggest words as you type on a physical keyboard. It's free, private and built in, but it's turned on in Settings, it suggests single words, and you pick one with the arrow keys and Enter. {product} goes further: it fixes slips automatically, cleans up whole sentences with on-device AI, and finishes phrases with Tab. Try the Windows feature first. If it's enough for you, you don't need us."
+summary: "Windows 11 can suggest text as you type on a physical keyboard. It's free and built in. You switch it on in Settings, and you pick a suggestion with the arrow keys and Enter. Its Typing settings also have an \"Autocorrect misspelled words\" switch. {product} goes further: it fixes slips automatically in every app, cleans up whole sentences with on-device AI, and finishes phrases with Tab. Try the Windows features first. If they're enough for you, you don't need us."
 table:
   - { label: "Works in most Windows apps", us: { v: yes }, them: { v: yes } }
-  - { label: "Where your text is checked", us: { v: yes, note: "On your PC" }, them: { v: yes, note: "On your PC" } }
   - { label: "Cost", us: { v: info, note: "Basic free; Pro {annualPrice} a year" }, them: { v: yes, note: "Free" } }
-  - { label: "Turned on by default", us: { v: yes, note: "Yes, after install" }, them: { v: no, note: "No, you switch it on in Settings" } }
-  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: no } }
-  - { label: "AI clean-up of the whole sentence", us: { v: yes, note: "Yes (Pro)" }, them: { v: no } }
-  - { label: "Suggestions", us: { v: yes, note: "Phrases, accepted with Tab" }, them: { v: partly, note: "Single words, chosen with Up arrow and Enter" } }
-  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "Several, with multilingual suggestions" } }
-  - { label: "Per-app on/off", us: { v: yes }, them: { v: no } }
+  - { label: "How you turn it on", us: { v: yes, note: "On after install" }, them: { v: info, note: "Settings → Time & language → Typing" } } # src: Enable text suggestions in Windows
+  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: info, note: "Has an \"Autocorrect misspelled words\" switch; Microsoft doesn't say how it works with a physical keyboard" } } # src: Windows Backup settings catalog
+  - { label: "AI clean-up of the whole sentence", us: { v: yes, note: "Yes (Pro)" }, them: { v: no, note: "Not offered in Microsoft's guide" } } # src: Enable text suggestions in Windows
+  - { label: "Suggestions", us: { v: yes, note: "Phrases, accepted with Tab" }, them: { v: partly, note: "Picked with Up arrow, Left/Right arrows and Enter, or with the mouse" } } # src: Enable text suggestions in Windows
+  - { label: "Languages", us: { v: info, note: "English only" }, them: { v: yes, note: "Several, with multilingual text suggestions" } } # src: Enable text suggestions in Windows
+  - { label: "Per-app on/off", us: { v: yes }, them: { v: no, note: "Not offered in Microsoft's guide" } } # src: Enable text suggestions in Windows
 betterUs:
-  - "You want mistakes fixed for you, not just words suggested."
+  - "You want mistakes fixed for you in every app, not just words suggested."
   - "You want whole sentences tidied: capitals, apostrophes, mixed-up letters."
   - "You want to finish common phrases with a single Tab."
   - "You want to turn help off in some apps and keep it in others."
@@ -44,9 +47,7 @@ betterThem:
   - "You don't want to install anything."
 faq:
   - q: "How do I turn on Windows text suggestions?"
-    a: "Open Settings → Time & language → Typing and turn on 'Show text suggestions when typing on the physical keyboard'. You can also turn on 'Multilingual text suggestions'."
+    a: "Open Settings → Time & language → Typing and turn on 'Show text suggestions when typing on the physical keyboard'. You can also turn on 'Multilingual text suggestions'." # src: Enable text suggestions in Windows
   - q: "Should I use both?"
-    a: "We suggest turning the Windows suggestions off while you use {product}, so you don't see two sets of suggestions at once."
-verifyBeforePublishing:
-  - "Confirm on a clean Windows 11 install that physical-keyboard text suggestions are off by default (Microsoft's page implies it but doesn't say)."
-  - "Check whether current Windows 11 builds include an autocorrect switch for physical keyboards, and add a row if so."
+    a: "We suggest turning the Windows suggestions and Windows autocorrect off while you use {product}, so you don't see two sets of suggestions or get two sets of changes."
+verifyBeforePublishing: []

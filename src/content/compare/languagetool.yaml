@@ -1,46 +1,50 @@
-# Facts from the content pack (commercialisation repo research/website/compare/languagetool.yaml, checked 13 Dec 2026).
+# Facts checked against LanguageTool's own pages on 16 Dec 2026 (tracker W3a). Each fact has a "src:" comment naming
+# its source; every source is also listed in `sources` and shown on the page. Prices are in euros because that is the
+# only currency LanguageTool publishes as text (its Premium page did not display prices on 13 or 16 Dec 2026).
 # verifyBeforePublishing must be empty before a production deploy (the deploy workflow refuses otherwise).
 name: LanguageTool
 order: 2
-checkedOn: "2026-12-13"
+checkedOn: "2026-12-16"
 competitorUrl: "https://languagetool.org/"
 sources:
   - { label: "LanguageTool help centre, individual Premium subscriptions (EUR prices)", url: "https://help.languagetool.org/hc/en-us/articles/39254510973335" }
-  - { label: "LanguageTool Premium page (plans, limits, languages)", url: "https://languagetool.org/premium" }
-  - { label: "PricingSaaS record of LanguageTool USD prices, Aug 2026 (third party)", url: "https://pricingsaas.com/companies/languagetool/diffs/2026W34" }
+  - { label: "LanguageTool Premium page (plans, limits, languages, apps)", url: "https://languagetool.org/premium" }
+  - { label: "LanguageTool help centre, browser extension now for Premium subscribers only", url: "https://help.languagetool.org/hc/en-us/articles/39254502438551" }
+  - { label: "LanguageTool for developers (open-source project)", url: "https://languagetool.org/dev" }
+  - { label: "LanguageTool dev docs, run your own LanguageTool server", url: "https://dev.languagetool.org/http-server" }
 prices:
-  - { plan: "Basic", billing: "free", price: "€0", note: "2,000 characters per text field; 3 AI rephrasings a day" }
-  - { plan: "Premium", billing: "monthly", price: "€19.90", note: "USD list price seen at $24.90" }
-  - { plan: "Premium", billing: "quarterly", price: "€39.90", note: "USD $49.90" }
-  - { plan: "Premium", billing: "yearly", price: "€59.89", note: "about €4.90 a month; USD $69.90" }
-  - { plan: "Premium", billing: "every 2 years", price: "€99.90", note: "about €4.16 a month; USD $119.80" }
-pricePerYear: 69.90
-priceText: "€59.89 (about $70)"
+  - { plan: "Basic", billing: "free", price: "€0", note: "2,000 characters per text field; 3 AI rephrasings a day; no browser add-on" } # src: languagetool.org/premium; add-on: help article 39254502438551
+  - { plan: "Premium", billing: "monthly", price: "€19.90" } # src: help article 39254510973335
+  - { plan: "Premium", billing: "quarterly", price: "€39.90" } # src: help article 39254510973335
+  - { plan: "Premium", billing: "yearly", price: "€59.89", note: "about €5 a month" } # src: help article 39254510973335
+  - { plan: "Premium", billing: "every 2 years", price: "€99.90", note: "about €4.16 a month" } # src: help article 39254510973335
+pricePerYear: null
+priceText: "€59.89"
 priceNote: "Premium, billed yearly; cheaper per year on a 2-year plan"
 teaser:
-  allApps: { v: partly, note: "Selected apps and browsers" }
-  onDevice: { v: no, note: "No (cloud)" }
-  autoFix: { v: no, note: "No, you accept suggestions" }
-  tabPrediction: { v: no }
-  keepsVoice: { v: info, note: "Offers rewrites" }
+  allApps: { v: partly, note: "Selected apps and browsers" } # src: languagetool.org/premium
+  onDevice: { v: no, note: "No (cloud)" } # src: languagetool.org/premium (Premium service); self-hosting: dev.languagetool.org/http-server
+  autoFix: { v: no, note: "No, you accept suggestions" } # src: languagetool.org/premium
+  tabPrediction: { v: no } # src: languagetool.org/premium (no prediction feature listed)
+  keepsVoice: { v: info, note: "Offers rewrites" } # src: languagetool.org/premium (AI sentence rephrasing)
 strengths:
-  - "Checks 30+ languages"
-  - "Style and rephrasing suggestions"
-  - "Open-source core you can run yourself"
+  - "Checks 30+ languages" # src: languagetool.org/premium
+  - "Style and rephrasing suggestions" # src: languagetool.org/premium
+  - "Open-source core you can run yourself" # src: languagetool.org/dev, dev.languagetool.org/http-server
 
 title: "{product} vs LanguageTool for Windows"
 description: "{product} vs LanguageTool: private on-device English typo fixing for Windows, compared fairly with LanguageTool's multilingual cloud checker."
-summary: "LanguageTool is a grammar and style checker for 30+ languages, with a Windows app, browser add-ons and Office plug-ins. Its checks run on LanguageTool's servers. {product} only corrects English, but it fixes slips as you type in every Windows app and keeps the AI on your PC. If you write in several languages, LanguageTool covers far more. If you write English at work and want it private and automatic, {product} may suit you better."
+summary: "LanguageTool is a grammar and style checker for 30+ languages, with a Windows app, browser add-ons (now Premium only) and Office plug-ins. Its service checks your text on LanguageTool's servers. {product} only corrects English, but it fixes slips as you type in every Windows app and keeps the AI on your PC. If you write in several languages, LanguageTool covers far more. If you write English at work and want it private and automatic, {product} may suit you better."
 table:
-  - { label: "Works in most Windows apps", us: { v: yes, note: "Yes, at the keyboard level" }, them: { v: partly, note: "In its Windows app, browsers, Office and selected email apps" } }
-  - { label: "Where your text is checked", us: { v: yes, note: "On your PC. Nothing is sent" }, them: { v: info, note: "On LanguageTool's servers (cloud)" } }
-  - { label: "Works offline", us: { v: yes }, them: { v: no, note: "No (except a self-hosted server you run yourself)" } }
-  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: no, note: "No, you accept each suggestion" } }
-  - { label: "Finish phrases with Tab", us: { v: yes }, them: { v: no } }
-  - { label: "Languages corrected", us: { v: info, note: "English only" }, them: { v: yes, note: "30+ languages" } }
-  - { label: "Style and rephrasing suggestions", us: { v: no, note: "No, by design" }, them: { v: yes } }
-  - { label: "Mac and iPhone", us: { v: no, note: "No, Windows only" }, them: { v: yes } }
-  - { label: "Free plan", us: { v: yes, note: "Basic: instant fixes, free forever" }, them: { v: yes, note: "Basic: limited checks, 2,000 characters per field" } }
+  - { label: "Works in most Windows apps", us: { v: yes, note: "Yes, at the keyboard level" }, them: { v: partly, note: "In its Windows app, browsers, Office and selected email apps" } } # src: languagetool.org/premium
+  - { label: "Where your text is checked", us: { v: yes, note: "On your PC. Nothing is sent" }, them: { v: info, note: "On LanguageTool's servers (cloud)" } } # src: languagetool.org/premium; dev.languagetool.org/http-server
+  - { label: "Works offline", us: { v: yes }, them: { v: no, note: "No (except a self-hosted server you run yourself)" } } # src: dev.languagetool.org/http-server
+  - { label: "Fixes typos as you type, no clicking", us: { v: yes }, them: { v: no, note: "No, you accept each suggestion" } } # src: languagetool.org/premium
+  - { label: "Finish phrases with Tab", us: { v: yes }, them: { v: no } } # src: languagetool.org/premium
+  - { label: "Languages corrected", us: { v: info, note: "English only" }, them: { v: yes, note: "30+ languages" } } # src: languagetool.org/premium
+  - { label: "Style and rephrasing suggestions", us: { v: no, note: "No, by design" }, them: { v: yes } } # src: languagetool.org/premium
+  - { label: "Mac and iPhone", us: { v: no, note: "No, Windows only" }, them: { v: yes } } # src: languagetool.org/premium
+  - { label: "Free plan", us: { v: yes, note: "Basic: instant fixes, free forever" }, them: { v: yes, note: "Basic: 2,000 characters per field; browser add-on needs Premium" } } # src: languagetool.org/premium; help article 39254502438551
 betterUs:
   - "You write mostly in English and want every Windows app covered, including chat apps."
   - "You don't want your text sent to a cloud service."
@@ -56,10 +60,7 @@ faq:
   - q: "Does {product} check other languages?"
     a: "No. It corrects English only and leaves other languages alone. LanguageTool is the better choice if you need several languages checked."
   - q: "Is LanguageTool open source?"
-    a: "Its core checker is open source and can be run on your own server. The Premium service and AI features are run by LanguageTool in the cloud."
+    a: "Its core checker is open source and can be run on your own server. The Premium service and AI features are run by LanguageTool in the cloud." # src: languagetool.org/dev, dev.languagetool.org/http-server
   - q: "Can I use both?"
     a: "Yes. Turn {product} off in apps where you rely on LanguageTool, so you don't get two sets of changes. While you write a long message in another language, press {pauseShortcut} to pause {product}."
-verifyBeforePublishing:
-  - "languagetool.org/premium did not show prices on 13 Dec 2026 (\"There was an issue displaying the prices\"). Re-check USD prices on the page itself; the USD figures here come from a third-party tracker."
-  - "Confirm whether the free browser add-on still works without Premium (some reports say it became Premium-only in 2026)."
-  - "Confirm the core checker is still open source and self-hostable."
+verifyBeforePublishing: []
