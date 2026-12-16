@@ -13,16 +13,16 @@ Windows or your antivirus may show a warning about {product}. This page explains
 
 New apps can also show a "Windows protected your PC" message. This message stops when enough people have installed the app. It doesn't mean something is wrong.
 
-{product} is signed, so you can check who made it.
-<!-- CHECK: the installer is not signed yet. Confirm before publishing. -->
+The {product} beta isn't signed yet, so Windows always shows this message for it and calls the publisher unknown. Download it only from the [download page](/download). To be sure the file wasn't changed on the way, compare its checksum with the one on that page.
+<!-- App D288: betas ship unsigned until the code-signing certificate (tracker B2). When signed installers return, put back
+     the step "Check that the publisher is **{signedAs}**." -->
 
 ## "Windows protected your PC"
 
 1. Click **More info**.
-2. Check that the publisher is **{signedAs}**.
-3. Click **Run anyway**.
+2. Click **Run anyway**.
 
-If the publisher is different, don't run the file. Delete it and download {product} again from the [download page](/download).
+If you downloaded the file from anywhere else, don't run it. Delete it and download {product} again from the [download page](/download).
 
 ## If the app disappears after you start it
 

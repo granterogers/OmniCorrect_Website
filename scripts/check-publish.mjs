@@ -42,7 +42,12 @@ for (const f of fs.readdirSync(legalDir).filter((f) => f.endsWith('.md'))) {
   if (/change to the publication date/.test(text)) problems.push('"Last updated" date not set');
   if (problems.length) (target === 'production' ? errors : warnings).push(`Legal page ${f}: ${problems.join(', ')}.`);
 }
-if (/sha256": "TODO/.test(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'))) warnings.push('src/config/release.json has no real release yet (version and SHA-256).');
+// Release: production needs a real installer link and checksum, or the Download button leads nowhere. The app's release
+// run fills src/config/release.json. An unsigned beta is allowed: the download page then says Windows will warn (app D288).
+const release = JSON.parse(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'));
+if (String(release.sha256).startsWith('TODO') || /example\.com/.test(release.installerUrl))
+  (target === 'production' ? errors : warnings).push('src/config/release.json has no real release yet (installer link and SHA-256 from the app\'s release run).');
+if (release.signed !== true) warnings.push(`The installer in src/config/release.json (${release.version}) is unsigned: the download page says Windows will warn (app D288).`);
 
 for (const w of warnings) console.log(`::warning::${w}`);
 for (const e of errors) console.log(`::error::${e}`);

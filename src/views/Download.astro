@@ -24,6 +24,7 @@ const f = site.flags;
 const downloadPage = new URL(L('/download'), Astro.site).href;
 const mailto = `mailto:?subject=${encodeURIComponent(t('cta.emailSubject'))}&body=${encodeURIComponent(t('cta.emailBody', { url: downloadPage }))}`;
 const dateText = new Date(d.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const unsigned = d.signed !== true;   // app D288: betas ship unsigned until the certificate (tracker B2)
 const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.startsWith('TODO');
 ---
 <Base locale={locale} title={c.meta.title} description={c.meta.description}
@@ -44,6 +45,7 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
               <Icon name="mail" />{t('cta.emailLink')}
             </a>
           </div>
+          {unsigned && <p class="unsigned only-desktop" set:html={inline(c.unsigned, locale)} />}
           {f.storeBadge && d.storeUrl && (
             <a class="btn btn--secondary" href={d.storeUrl} rel="noopener" data-event="Store Badge Clicked"><Icon name="window" />{t('download.store')}</a>
           )}
@@ -94,8 +96,8 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
       <div class="container ss">
         <div class="stack">
           <h2 id="ss-title">{fill(c.smartscreen.title)}</h2>
-          <p>{fill(c.smartscreen.text)}</p>
-          <ol class="ss-steps">{c.smartscreen.steps.map((s: string) => <li set:html={inline(s, locale)} />)}</ol>
+          <p>{fill(unsigned ? c.smartscreen.unsignedText : c.smartscreen.text)}</p>
+          <ol class="ss-steps">{(unsigned ? c.smartscreen.unsignedSteps : c.smartscreen.steps).map((s: string) => <li set:html={inline(s, locale)} />)}</ol>
           <p><a class="link-arrow" href={L('/docs/antivirus-smartscreen')}>{fill(c.smartscreen.link)}</a></p>
         </div>
         <MediaSlot label={fill(c.smartscreen.screenshot.label)} width={c.smartscreen.screenshot.width} height={c.smartscreen.screenshot.height} />
@@ -124,6 +126,7 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
   .hero-copy { gap: 1.25rem; min-width: 0; }
   .lede { font-size: var(--step-1); color: var(--muted); max-width: 36rem; }
   .get { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .unsigned { flex-basis: 100%; margin: 0; max-width: 46ch; font-size: var(--step--1); color: var(--muted); }
   .big { min-height: 60px; padding-inline: 1.75rem; font-size: 1.2rem; }
   .mobile { display: grid; gap: 0.75rem; justify-items: start; }
   .mobile p { color: var(--muted); }

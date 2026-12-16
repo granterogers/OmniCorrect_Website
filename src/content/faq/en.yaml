@@ -48,7 +48,7 @@ items:
   - id: warnings
     tags: [pricing, download]
     q: "Why does Windows or my antivirus warn me?"
-    a: "{product} is signed with a code-signing certificate. Even so, Windows SmartScreen can show “Windows protected your PC” for new apps until enough people have installed them. Choose **More info**, check the publisher is **{signedAs}**, then **Run anyway**. Some antivirus tools are careful with any app that reads the keyboard, because that's what it needs to fix your typing. If yours blocks it, please [tell us](mailto:{supportEmail}) which one, and we'll report it as a false alarm. [What to do if you see a warning](/docs/antivirus-smartscreen)."
+    a: "Windows SmartScreen shows “Windows protected your PC” for new apps until enough people have installed them, and for the {product} beta, which isn't signed yet. Choose **More info**, then **Run anyway**. Some antivirus tools are careful with any app that reads the keyboard, because that's what it needs to fix your typing. If yours blocks it, please [tell us](mailto:{supportEmail}) which one, and we'll report it as a false alarm. [What to do if you see a warning](/docs/antivirus-smartscreen)."
 
   - id: languages
     tags: [home, pricing]

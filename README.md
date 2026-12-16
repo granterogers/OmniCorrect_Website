@@ -33,7 +33,7 @@ Everything lives in **`src/config/site.ts`**:
 | Store badge, winget, SmartScreen notice, "Signed app" | `flags` |
 | System requirements | `requirements` |
 | Measured numbers (and their sources) | `facts` |
-| Installer link, version, checksum, model size | `src/config/release.json` (the release pipeline can overwrite this file) |
+| Installer link, version, checksum, model size, beta or stable, signed or not | `src/config/release.json` (the release pipeline can overwrite this file). With `"signed": false` the download page says Windows will warn and the "Signed app" badge is hidden |
 
 Words never mention the name or a price directly. They use tokens such as `{product}`, `{annualPrice}`,
 `{trialDays}` and `{maxPcs}` (full list in `src/lib/fill.ts`), so a change in `site.ts` reaches every page.
@@ -117,8 +117,9 @@ the **Deploy website** workflow (`.github/workflows/deploy.yml`), started by han
 | Confirm | for production only, type `DEPLOY PRODUCTION` |
 
 Before it builds, `scripts/check-publish.mjs` stops a production deploy while any competitor fact is still marked
-"verify before publishing", and stops a live-Paddle deploy while any live ID or token is missing. Legal drafts and the
-release placeholders only produce warnings.
+"verify before publishing", while a legal page is still a draft, or while `src/config/release.json` has no real
+installer link and SHA-256. It stops a live-Paddle deploy while any live ID or token is missing. On staging all of
+these are warnings. An unsigned installer is always just a warning: the download page then says Windows will warn.
 
 **GitHub secrets it reads** (repository **Settings › Secrets and variables › Actions**):
 
@@ -204,8 +205,8 @@ The full, grouped list of inputs needed is at the end of `QA.md`.
 
 Claims the site makes that depend on the app release it launches with. Each one must be true on launch day:
 
-- [ ] "Signed app" (trust strip, FAQ) and the SmartScreen steps on `/download`, which name the signer as "Grant
-      Rogers" (`publisher.signedAs`). Turn off `flags.signedApp` if the installer isn't signed yet (tracker B2).
+- [x] "Signed app" and the SmartScreen steps follow `release.json` → `signed` (app D288). While it is `false`, the badge
+      is hidden and every page says Windows will warn (More info, Run anyway). Set it to `true` once signed (B2).
 - [ ] 14-day Pro trial with no card, then Basic free forever, and the Basic/Pro feature split.
 - [ ] Up to 3 PCs per licence; 30-day offline grace period; Account page with "Enter a licence key", "Remove" and
       "Restore purchase".
@@ -213,12 +214,12 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] Installer needs no admin rights.
 - [ ] Windows 11 only on the site until the app is tested on Windows 10 (`requirements.windows`).
 - [ ] Hero subhead names Outlook, Teams and WhatsApp; the app's "Apps tested" list doesn't include them yet.
-- [ ] Competitor facts: every `verifyBeforePublishing` list in `src/content/compare/` empty.
+- [x] Competitor facts: every `verifyBeforePublishing` list in `src/content/compare/` empty (W3a, 16 Dec 2026).
 - [ ] Measured numbers in `site.ts` still match the latest holdout run.
-- [ ] `release.json`: real SHA-256 and sizes from the first stable release.
+- [ ] `release.json`: real installer link, SHA-256 and size from the app's release run (production refuses until then).
 - [ ] `/privacy` connection list still matches the app's `docs/network.md`.
 - [ ] `/about`: your story and an optional photo.
-- [ ] Legal pages final: `python3 scripts/import-legal.py --publish <date>` (dates set, draft boxes and `draft: true`
+- [x] Legal pages final (16 Dec 2026): `python3 scripts/import-legal.py --publish <date>` (dates set, draft boxes and `draft: true`
       removed); the production deploy checks this. The address (B11) is in `site.ts` → `publisher.address`. The ICO
       number (B8a) is added once the fee is paid (DECISIONS 16 Dec; see the comment in `scripts/import-legal.py`).
 - [ ] The renewal reminders promised in the terms of sale are really sent (B6a).
