@@ -47,7 +47,7 @@ Reports go to `qa-reports/` (not committed).
 
 ## Everything that needs your input
 
-The same list, file by file, comes from `npm run qa:todos` (32 items on 16 Dec; the QA workflow attaches it as
+The same list, file by file, comes from `npm run qa:todos` (31 items on 16 Dec; the QA workflow attaches it as
 `todos.md`). Items marked ★ block launch.
 
 ### Paddle and analytics
@@ -69,9 +69,10 @@ The same list, file by file, comes from `npm run qa:todos` (32 items on 16 Dec; 
 
 ### Words only you can write or approve
 - ★ Legal pages (checked by Cowork in B6, imported 14 Dec; the public address from B11 filled in on 16 Dec from
-  `site.ts` → `publisher.address`): the ICO registration number in the privacy policy (B8a); then set each "Last
-  updated" date, remove the draft box and `draft: true`. If the drafts change again, run
-  `python3 scripts/import-legal.py`.
+  `site.ts` → `publisher.address`; the ICO number is left out until the fee is paid, DECISIONS 16 Dec, with a comment
+  in `scripts/import-legal.py` and the privacy page source saying how to add it): when the text is final, run
+  `python3 scripts/import-legal.py --publish <date>` to set every "Last updated" date and remove the draft boxes.
+  The production deploy refuses to run until then. If the drafts change, run the script again.
 - ★ Renewal reminders the terms promise (monthly every 6 months; yearly at 30 and 7 days; cooling-off email after a
   yearly renewal): Paddle confirms in writing, or the licence Worker sends them (B6 follow-up 1, B6a).
 - `/about`: who you are and why you built it (`src/content/pages/en/about.yaml`).

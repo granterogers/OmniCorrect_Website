@@ -1,6 +1,7 @@
 // Refuses a production deploy that would publish something not ready (run by .github/workflows/deploy.yml).
 //   node scripts/check-publish.mjs <staging|production> <sandbox|live>
-// Production: every competitor's verifyBeforePublishing list must be empty (content pack rule), and with Paddle live
+// Production: every competitor's verifyBeforePublishing list must be empty (content pack rule, tracker W3a), every legal
+// page must be final (dated, no draft box, not a draft), and with Paddle live
 // the live price IDs and token must be set. Things that need Grant but don't block are printed as warnings.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,9 +29,19 @@ if (paddle === 'live') {
 }
 if (target === 'production' && paddle === 'sandbox') warnings.push('Production is using the Paddle sandbox: test cards only, no real sales.');
 
+// Legal pages: production needs final text (no open markers), a real "Last updated" date, no draft box and no
+// `draft: true`. `python3 scripts/import-legal.py --publish <date>` does the last three in one go.
 const legalDir = path.join(root, 'src/content/legal/en');
-const open = fs.readdirSync(legalDir).reduce((n, f) => n + (fs.readFileSync(path.join(legalDir, f), 'utf8').match(/\[(FILL IN|CONFIRM WITH APP)/g) ?? []).length, 0);
-if (open) warnings.push(`Legal pages: ${open} open [FILL IN] / [CONFIRM WITH APP] markers, shown on the pages (tracker B6).`);
+for (const f of fs.readdirSync(legalDir).filter((f) => f.endsWith('.md'))) {
+  const text = fs.readFileSync(path.join(legalDir, f), 'utf8');
+  const problems = [];
+  const open = (text.match(/\[(FILL IN|CONFIRM WITH APP)/g) ?? []).length;
+  if (open) problems.push(`${open} open [FILL IN] / [CONFIRM WITH APP] marker(s)`);
+  if (/^draft:\s*true\s*$/m.test(text)) problems.push('draft: true');
+  if (/^> \*\*Draft/m.test(text)) problems.push('draft box at the top');
+  if (/change to the publication date/.test(text)) problems.push('"Last updated" date not set');
+  if (problems.length) (target === 'production' ? errors : warnings).push(`Legal page ${f}: ${problems.join(', ')}.`);
+}
 if (/sha256": "TODO/.test(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'))) warnings.push('src/config/release.json has no real release yet (version and SHA-256).');
 
 for (const w of warnings) console.log(`::warning::${w}`);

@@ -7,7 +7,7 @@ draft: true
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/privacy-policy.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements and ICO guidance (no solicitor, see tracker B6). Before publishing: fill in the ICO number, set the date, and remove this box and all markers.
+> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements and ICO guidance (no solicitor, see tracker B6). Before publishing: set the date, and remove this box and all markers.
 
 **Last updated:** 14 December 2026 (change to the publication date)
 
@@ -26,7 +26,7 @@ OmniCorrect is run by **Grant Rogers, trading as OmniCorrect**, a sole trader in
 Address: Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom\
 Email: privacy@omnicorrect.com
 
-For the personal data described here, we are the **controller**: we decide why and how it is used. We are registered with the UK Information Commissioner's Office (ICO), registration number <mark class="legal-mark" data-kind="fill-in">[FILL IN: ICO registration number, after paying the fee, tracker B8a]</mark>.
+For the personal data described here, we are the **controller**: we decide why and how it is used. <!-- ICO number (tracker B8a): once the fee is paid, add back: We are registered with the UK Information Commissioner's Office (ICO), registration number Z0000000. Or delete ICO_SENTENCE in scripts/import-legal.py and put the number in the draft. -->
 
 ## 2. What the app does with your typing
 

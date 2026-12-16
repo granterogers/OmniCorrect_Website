@@ -1,6 +1,10 @@
 """Import the legal drafts from the commercialisation repo into src/content/legal/en/.
 
-    python3 scripts/import-legal.py [path to the OmniCorrect_Commercialisation checkout]
+    python3 scripts/import-legal.py [path to the OmniCorrect_Commercialisation checkout] [--publish 2026-12-20]
+
+--publish DATE: make the pages final for production: "Last updated" becomes DATE (written out, e.g. 20 December
+2026), the "Draft, not legal advice" box goes, and `draft: true` becomes false. It applies to the four imported pages
+and to cookies.md and third-party.md. The production deploy refuses to run until every legal page is final.
 
 Default path: ../omnicorrect_commercialisation. Rewrites privacy.md, eula.md, terms.md and refunds.md (cookies.md
 and third-party.md are written by hand). Run it again whenever research/legal/ changes (tracker B6), then read the
@@ -16,8 +20,17 @@ import os
 import re
 import sys
 
+import datetime
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), 'omnicorrect_commercialisation')
+_args = sys.argv[1:]
+PUBLISH = None
+if '--publish' in _args:
+    _i = _args.index('--publish')
+    _d = datetime.date.fromisoformat(_args[_i + 1])
+    PUBLISH = f'{_d.day} {_d.strftime("%B %Y")}'
+    del _args[_i:_i + 2]
+REPO = _args[0] if _args else os.path.join(os.path.dirname(ROOT), 'omnicorrect_commercialisation')
 SRC = os.path.join(REPO, 'research', 'legal')
 DST = os.path.join(ROOT, 'src', 'content', 'legal', 'en')
 
@@ -44,6 +57,8 @@ def convert(src, dst, title, desc, order, fixes=()):
         else:
             skipped.append((src, a))
     s = s.replace(*paddle_cookies)
+    if src == 'privacy-policy.md':
+        s = drop_ico(s)
     if ADDRESS:
         s = ADDRESS_MARK.sub(ADDRESS, s)
         s = s.replace('fill in the address and ', 'fill in the ').replace('fill in the address, ', '')
@@ -69,11 +84,42 @@ def convert(src, dst, title, desc, order, fixes=()):
             'Do not edit here: change the draft there (tracker B6) and import again. -->\n\n')
     with open(os.path.join(DST, dst), 'w', encoding='utf-8', newline='\n') as f:
         f.write(head + note + marks(body))
+    if PUBLISH:
+        publish(dst)
+
+
+def publish(dst):
+    """Final for production: real date, no draft box, draft: false."""
+    p = os.path.join(DST, dst)
+    s = open(p, encoding='utf-8').read()
+    s = re.sub(r'^\*\*Last updated:\*\* .*$', f'**Last updated:** {PUBLISH}', s, flags=re.M)
+    s = re.sub(r'^> \*\*Draft[^\n]*\n(>[^\n]*\n)*\n?', '', s, flags=re.M)
+    s = re.sub(r'^draft: true$', 'draft: false', s, count=1, flags=re.M)
+    s = re.sub(r'(description: "[^"]*?) Draft\."', r'\1"', s, count=1)
+    with open(p, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(s)
 
 
 # Every draft: the Paddle cookie-policy page no longer exists (404 on 14 Dec 2026); its privacy policy covers cookies.
 paddle_cookies = ("[Paddle's cookie policy](https://www.paddle.com/legal/cookie-policy)",
                   "[Paddle's privacy policy](https://www.paddle.com/legal/privacy), which covers its cookies")
+
+# ICO number: not shown until the fee is paid (DECISIONS 16 Dec 2026, tracker B8a). The draft's sentence would claim a
+# registration that doesn't exist yet, so it goes, and a comment in the page source says what to add back.
+ICO_SENTENCE = re.compile(r" We are registered with the UK Information Commissioner's Office \(ICO\), registration number "
+                          r"\[FILL IN:[^\]]*\]\.")
+ICO_COMMENT = (" <!-- ICO number (tracker B8a): once the fee is paid, add back: We are registered with the UK Information "
+               "Commissioner's Office (ICO), registration number Z0000000. Or delete ICO_SENTENCE in "
+               "scripts/import-legal.py and put the number in the draft. -->")
+
+
+def drop_ico(s):
+    if not ICO_SENTENCE.search(s):
+        skipped.append(('privacy-policy.md', 'the ICO registration sentence'))
+        return s
+    s = ICO_SENTENCE.sub(ICO_COMMENT, s)
+    return s.replace('fill in the ICO number, ', '').replace('fill in the address and ICO number, ', '')
+
 
 eula_fixes = [
     # The updates item was confirmed in the app repo and reworded in the draft (14 Dec 2026), but the draft's box still
@@ -91,6 +137,11 @@ convert('terms-of-sale.md', 'terms.md', 'Terms of sale',
 convert('refund-policy.md', 'refunds.md', 'Refund policy',
         'How to get a refund for {product} Pro: {refundDays} days on your first payment, {renewalRefundDays} days '
         'on yearly renewals. Draft.', 4)
+
+if PUBLISH:
+    for hand in ('cookies.md', 'third-party.md'):   # written by hand, not imported
+        publish(hand)
+    print(f'Published: legal pages dated {PUBLISH}, draft boxes removed, draft: false.')
 
 for src, text in skipped:
     print(f'Not applied to {src} (the draft has changed; check by hand): {text[:100]}...')
