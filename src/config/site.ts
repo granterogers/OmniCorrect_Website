@@ -41,8 +41,9 @@ export const site = {
     // tells people what SmartScreen or Windows' app list will show.
     signedAs: 'Grant Rogers',
     maker: 'Grant Rogers',
-    // Public UK service address (tracker B11, not bought yet). Shown on the legal pages when set.
-    address: '',
+    // Public UK service address (tracker B11, UK Postbox, 16 Dec 2026), without the name above. Shown in the footer and,
+    // through scripts/import-legal.py, on the legal pages. Never the home address.
+    address: 'Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom',
     country: 'United Kingdom',
   },
 

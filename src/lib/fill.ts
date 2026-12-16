@@ -19,6 +19,7 @@ export const tokens: Record<string, string | number> = {
   supportEmail: site.emails.support,
   maker: site.publisher.maker,
   publisher: site.publisher.legalName,
+  publisherAddress: site.publisher.address,
   signedAs: site.publisher.signedAs,
   privacyEmail: site.emails.privacy,
   monthlyPrice: usd(p.monthly.amount),

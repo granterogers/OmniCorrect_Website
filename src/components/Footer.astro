@@ -38,6 +38,9 @@ const cols = [
         <li><a href={`mailto:${site.emails.privacy}`}>{site.emails.privacy}</a></li>
         <li><a href={site.paddle.customerPortalUrl} rel="noopener">{t('link.manageSubscription')}</a></li>
       </ul>
+      {site.publisher.address && (
+        <address>{site.publisher.legalName}<br />{site.publisher.address}</address>
+      )}
     </div>
   </div>
   <div class="container base">
@@ -53,5 +56,6 @@ const cols = [
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
   a { color: var(--muted); text-decoration: none; display: inline-block; padding-block: 0.3rem; overflow-wrap: anywhere; }
   a:hover { color: var(--fg); text-decoration: underline; }
+  address { font-style: normal; color: var(--muted); margin-top: 0.75rem; max-width: 16rem; overflow-wrap: anywhere; }
   .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
 </style>

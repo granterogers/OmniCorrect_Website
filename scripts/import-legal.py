@@ -23,6 +23,11 @@ DST = os.path.join(ROOT, 'src', 'content', 'legal', 'en')
 
 MARK = re.compile(r'\[(FILL IN|CONFIRM WITH APP|UPDATED TO MATCH APP)((?::[^\]]*)?)\]')
 SOLICITOR = re.compile(r' ?\[SOLICITOR CHECK(?::[^\]]*)?\]')
+# The public address (tracker B11) lives in src/config/site.ts, publisher.address; it fills the drafts' address marker.
+_site = open(os.path.join(ROOT, 'src', 'config', 'site.ts'), encoding='utf-8').read()
+ADDRESS = re.search(r"^\s*address: '([^']*)'", _site, re.M).group(1)
+LEGAL_NAME = re.search(r"^\s*legalName: '([^']*)'", _site, re.M).group(1)
+ADDRESS_MARK = re.compile(r'\[FILL IN: [^\]]*address[^\]]*\]')
 skipped = []
 
 
@@ -39,6 +44,12 @@ def convert(src, dst, title, desc, order, fixes=()):
         else:
             skipped.append((src, a))
     s = s.replace(*paddle_cookies)
+    if ADDRESS:
+        s = ADDRESS_MARK.sub(ADDRESS, s)
+        s = s.replace('fill in the address and ', 'fill in the ').replace('fill in the address, ', '')
+    # Contact lines (name, address, email) are separate lines in the drafts; keep them on separate lines on the page.
+    held = [r'Address: .*', r'[\w.+-]+@[\w.-]+', re.escape(LEGAL_NAME)] + ([re.escape(ADDRESS)] if ADDRESS else [])
+    s = re.sub(r'^(' + '|'.join(held) + r')\n(?=\S)', lambda m: m.group(1) + '\\\n', s, flags=re.M)
     # The box at the top links to the commercialisation repo's README, which isn't public.
     s = re.sub(r' and \[README\]\(README\.md[^)]*\)', '', s)
     # Editor-only blocks ("Optional block: ... Delete otherwise.") are for the drafts, not the site.

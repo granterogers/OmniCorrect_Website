@@ -218,7 +218,8 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] `release.json`: real SHA-256 and sizes from the first stable release.
 - [ ] `/privacy` connection list still matches the app's `docs/network.md`.
 - [ ] `/about`: your story and an optional photo.
-- [ ] Legal pages: address (B11) and ICO number (B8a) filled in, dates set, draft box and `draft: true` removed.
+- [ ] Legal pages: ICO number (B8a) filled in, dates set, draft box and `draft: true` removed. (The address, B11, is in
+      `site.ts` → `publisher.address`; the import script puts it on the legal pages and the footer shows it.)
 - [ ] The renewal reminders promised in the terms of sale are really sent (B6a).
 - [ ] The "Key facts" box on `/pricing` still matches the terms of sale's box.
 - [ ] Every `CHECK` / `VERIFY` note in the help pages and blog drafts (they show as TODO markers on staging).

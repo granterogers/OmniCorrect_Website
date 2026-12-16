@@ -12,7 +12,7 @@ never changed. This file lists what changed afterwards, why, and what is still o
 | Hosting | Cloudflare Workers static assets instead of Pages (`wrangler.jsonc`), deployed only by the hand-started **Deploy website** workflow with GitHub secrets. Staging at staging.omnicorrect.com, hidden from search engines. |
 | Paddle | Sandbox price and discount IDs from tracker I4 in `site.ts`; the client token comes from the `PADDLE_CLIENT_TOKEN_SANDBOX` secret. Founding Member: 500 places. Tier C countries get the yearly plan only (the page hides the monthly card for them). Footer names Paddle as Merchant of Record and links "Manage subscription". |
 | Copy | Home, pricing, FAQ, `/thanks` and the four comparison pages merged with the 13 Dec content pack (below). |
-| Legal | `/legal/privacy`, `/eula`, `/terms`, `/refunds` imported from the B6-checked drafts (14 Dec) by `scripts/import-legal.py`; `/legal/cookies` written from the privacy policy's sections 3 and 11; `/legal/third-party` from the app's THIRD_PARTY_NOTICES.txt. The pricing page carries the terms' "Key facts" box (DMCC). `[FILL IN]` markers (the address and the ICO number) stay highlighted on the page; `[SOLICITOR CHECK]` notes are left out (no paid solicitor, DECISIONS 14 Dec). |
+| Legal | `/legal/privacy`, `/eula`, `/terms`, `/refunds` imported from the B6-checked drafts (14 Dec) by `scripts/import-legal.py`; `/legal/cookies` written from the privacy policy's sections 3 and 11; `/legal/third-party` from the app's THIRD_PARTY_NOTICES.txt. The pricing page carries the terms' "Key facts" box (DMCC). The address marker is filled from `site.ts` → `publisher.address` (B11, 16 Dec), which the footer also shows; the ICO number's `[FILL IN]` stays highlighted; `[SOLICITOR CHECK]` notes are left out (no paid solicitor, DECISIONS 14 Dec). |
 | Network list | `/privacy` lists exactly the connections in the app's `docs/network.md` (app D268): licence and trial on api.omnicorrect.com, AI model downloads through api.omnicorrect.com, updates from downloads.omnicorrect.com, the llama.cpp/CUDA runtime from GitHub, and "Report a problem" only when you send one. No crash reports or usage statistics (app D278). |
 | English mode | The "English mode" help page is gone (no English-mode shortcut in 1.0, app D274). The shortcuts page, features page, non-native page, FAQ and LanguageTool comparison now say the app recognises French, Spanish, German, Portuguese and Italian and leaves them alone, and that the pause shortcut turns it off for a moment. |
 | App facts | Windows 11 only until Windows 10 is tested; 8 GB memory minimum for the AI; Account page with "Enter a licence key", "Remove" and "Restore purchase" (app D272); app folder `%LOCALAPPDATA%\OmniCorrect`. |
@@ -95,8 +95,8 @@ longer needed: GitHub builds and deploys, so Cloudflare only needs one API token
    **Settings › Domains & Routes**.
 
 The production deploy (`omnicorrect.com` and `www`) is the same with Where to `production` and `DEPLOY PRODUCTION`
-typed in the confirm box. It refuses to run until the competitor facts are checked; it's best left until the address and ICO
-number are filled in on the legal pages too.
+typed in the confirm box. It refuses to run until the competitor facts are checked; it's best left until the ICO number is
+filled in on the privacy policy too.
 
 **Optional: www.** To send www.omnicorrect.com to omnicorrect.com instead of serving the same pages there: in the
 omnicorrect.com zone, **Rules › Overview › Create rule › Redirect Rule**, or pick the **Redirect from WWW to root**
@@ -107,5 +107,5 @@ search engines are fine either way.
 ## Still open
 
 See `QA.md`, "Everything that needs your input". In short: Paddle sandbox token secret and checkout settings,
-competitor checks, the address and ICO number on the legal pages, the 14 screenshots, the signed installer, the live Paddle
+competitor checks, the ICO number on the privacy policy, the signed installer, the live Paddle
 account, and the app features the help pages describe before they exist (each has a `CHECK` note).

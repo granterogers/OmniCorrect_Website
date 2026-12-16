@@ -7,11 +7,11 @@ draft: true
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/eula.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements, the app's own documents and the Leipzig CC BY 4.0 terms (no solicitor, see tracker B6). Before publishing: fill in the address, set the date, and remove this box and all markers.
+> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements, the app's own documents and the Leipzig CC BY 4.0 terms (no solicitor, see tracker B6). Before publishing: set the date, and remove this box and all markers.
 
 **Last updated:** 14 December 2026 (change to the publication date)
 
-This agreement is between you and **Grant Rogers, trading as OmniCorrect** ("we", "us"), <mark class="legal-mark" data-kind="fill-in">[FILL IN: UK Postbox service address, tracker B11]</mark>, support@omnicorrect.com. It covers your use of the OmniCorrect app for Windows, its updates, and the AI model and data files it downloads (together, "the Software").
+This agreement is between you and **Grant Rogers, trading as OmniCorrect** ("we", "us"), Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom, support@omnicorrect.com. It covers your use of the OmniCorrect app for Windows, its updates, and the AI model and data files it downloads (together, "the Software").
 
 By installing or using the Software, you agree to this agreement. If you don't agree, don't install or use it.
 
@@ -124,6 +124,6 @@ This agreement is governed by the law of **England and Wales**. If you're a cons
 
 ## 15. Contact
 
-Grant Rogers, trading as OmniCorrect
-<mark class="legal-mark" data-kind="fill-in">[FILL IN: UK Postbox service address, tracker B11]</mark>
+Grant Rogers, trading as OmniCorrect\
+Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom\
 support@omnicorrect.com

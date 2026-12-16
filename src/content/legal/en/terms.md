@@ -7,7 +7,7 @@ draft: true
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/terms-of-sale.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements and buyer terms, and the DMCC Act subscription rules from 1 January 2027 (no solicitor, see tracker B6). Before publishing: fill in the address, set the date, make sure the renewal reminders in section 4 are actually sent, and remove this box and all markers.
+> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements and buyer terms, and the DMCC Act subscription rules from 1 January 2027 (no solicitor, see tracker B6). Before publishing: set the date, make sure the renewal reminders in section 4 are actually sent, and remove this box and all markers.
 
 **Last updated:** 14 December 2026 (change to the publication date)
 
@@ -25,7 +25,7 @@ These terms cover buying an OmniCorrect Pro subscription. Using the app is cover
 ## 1. Who you're dealing with
 
 OmniCorrect is made by **Grant Rogers, trading as OmniCorrect** ("we", "us"), a sole trader in the United Kingdom. Grant Rogers is the legal person behind OmniCorrect; "OmniCorrect" is the trading name.
-Address: <mark class="legal-mark" data-kind="fill-in">[FILL IN: UK Postbox service address, tracker B11]</mark>
+Address: Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom\
 Email: support@omnicorrect.com
 
 **Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.** When you buy, you buy from Paddle under [Paddle's buyer terms](https://www.paddle.com/legal/checkout-buyer-terms), and you use OmniCorrect under our [EULA](/legal/eula). For anything about the app itself, contact us.
@@ -115,6 +115,6 @@ If you have a problem, please email support@omnicorrect.com first; we'll try to 
 
 ## 15. Contact
 
-Grant Rogers, trading as OmniCorrect
-<mark class="legal-mark" data-kind="fill-in">[FILL IN: UK Postbox service address, tracker B11]</mark>
+Grant Rogers, trading as OmniCorrect\
+Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom\
 support@omnicorrect.com
