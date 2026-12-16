@@ -1,4 +1,4 @@
-# /about. TODO(Grant): replace the bracketed parts with your own story. Keep it short and personal.
+# /about. Grant's story approved 16 Dec 2026. {product} in the story stays the trading name, so a rename reaches it too.
 meta:
   title: "About {product}: made by {maker}, independent developer"
   description: "{product} is made by {maker}, an independent developer in the UK. Why it exists, how it's built, and how to get in touch."
@@ -10,9 +10,8 @@ sections:
   - type: text
     title: "Why I built it"
     body:
-      - "[TODO(Grant): two or three sentences about who you are and what you do. For example, your work and how much you type every day.]"
-      - "[TODO(Grant): the moment you decided to build it. For example, typos in work email, colleagues who write English as a second language, or not wanting to send work text to a cloud service.]"
-      - "I wanted something that fixes the slips everywhere I type, keeps my words as they are, and never sends my text anywhere. So I built it."
+      - "I'm {maker}, a solo developer in the UK, and {product} is my trading name. I write customer support replies and emails all day, then work on my own projects in the evenings. I kept catching typos only after I'd hit send."
+      - "I wanted typo fixing and word prediction that run privately on my own PC, with nothing I type sent to the cloud. I didn't want to paste work text into an online checker. So I built it. Now I use it most to finish common phrases with Tab in support replies, and to fix typos in chat without thinking about it. {product} is the tool I wanted for myself, and I hope it's useful to you too."
     todo: "Add a photo (optional): square, at least 600×600."
 
   - type: cards
