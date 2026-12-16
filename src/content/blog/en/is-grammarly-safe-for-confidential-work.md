@@ -96,12 +96,13 @@ Grammarly's FAQ also says: "We cannot and do not guarantee absolute security." T
 
 To be fair, Grammarly does a lot well:
 
-- **Rewrites for tone and clarity.** It can suggest a more polite, shorter or clearer way to say something.
-- **Plagiarism check.** It can compare your text with sources on the web.
-- **Many platforms.** It works in browsers, on Windows and Mac, and on phones.
+- **Rewrites for tone and clarity.** It can suggest a more polite, shorter or clearer way to say something. Full rewrites need a Pro plan. Source: [Grammarly plans](https://www.grammarly.com/plans).
+- **Plagiarism check.** With Pro, it can compare your text with sources on the web and flag text that looks AI-written. Source: [Grammarly plans](https://www.grammarly.com/plans).
+- **Many languages.** It checks spelling and grammar in 20+ languages, and offers tone and rewrite suggestions in 6. Source: [Grammarly languages](https://www.grammarly.com/languages).
+- **Many platforms.** It works in browsers, on Windows and Mac, and on iPhone and Android. Source: [where Grammarly works](https://www.grammarly.com/where-grammarly-works).
 - **A documented security programme.** Few writing tools publish this many outside audits.
 
-<!-- VERIFY: tone rewrites, plagiarism check (which plan) and platform list; check https://www.grammarly.com/plans and https://www.grammarly.com/plagiarism-checker and add links -->
+<!-- Strengths checked 16 Dec 2026 against the sources on /compare/grammarly (tracker W3a). -->
 
 ## So, is Grammarly safe for confidential work?
 
@@ -140,6 +141,6 @@ There are trade-offs. On-device tools need disk space and a reasonably modern PC
 
 ## Where {product} fits
 
-If you want a Grammarly alternative for Windows that keeps your text on your PC, {product} is one option. It does a smaller job than Grammarly. It fixes English typing slips, spelling, capitals and apostrophes as you type, and it finishes words with Tab.
+If you want a Grammarly alternative for Windows that keeps your text on your PC, {product} is one option. It does a smaller job than Grammarly. It corrects English only, where Grammarly covers 20+ languages. It fixes typing slips, spelling, capitals and apostrophes as you type, and it finishes words with Tab. Grammarly doesn't do that: it [retired its autocomplete feature](https://support.grammarly.com/hc/en-us/articles/360053604991-Does-Grammarly-offer-autocomplete), and you accept each of its suggestions yourself.
 
 The AI runs on your own PC, so 0 bytes of what you type are sent anywhere. The app only goes online to download the AI model, get updates and check your licence. It skips password fields, terminals and password managers automatically, and you can exclude any app. It doesn't rewrite for tone or check for plagiarism. You can read [a fair comparison of {product} and Grammarly](/compare/grammarly), with sources for both.

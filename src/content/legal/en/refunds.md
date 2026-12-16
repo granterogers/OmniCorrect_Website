@@ -1,15 +1,13 @@
 ---
 title: "Refund policy"
-description: "How to get a refund for {product} Pro: {refundDays} days on your first payment, {renewalRefundDays} days on yearly renewals. Draft."
+description: "How to get a refund for {product} Pro: {refundDays} days on your first payment, {renewalRefundDays} days on yearly renewals."
 order: 4
-draft: true
+draft: false
 ---
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/refund-policy.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements and refund policy, and the DMCC Act subscription rules from 1 January 2027 (no solicitor, see tracker B6). Before publishing: set the date, and remove this box and all markers.
-
-**Last updated:** 14 December 2026 (change to the publication date)
+**Last updated:** 16 December 2026
 
 We want you to be happy with OmniCorrect. Try it free for 14 days first (no card needed, and nothing is charged when the trial ends), and if you buy and it isn't right for you, here's how refunds work.
 

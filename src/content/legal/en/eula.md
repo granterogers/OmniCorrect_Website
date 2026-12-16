@@ -1,15 +1,13 @@
 ---
 title: "Licence agreement (EULA)"
-description: "The licence agreement for using {product} on your Windows PCs. Draft."
+description: "The licence agreement for using {product} on your Windows PCs."
 order: 2
-draft: true
+draft: false
 ---
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/eula.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements, the app's own documents and the Leipzig CC BY 4.0 terms (no solicitor, see tracker B6). Before publishing: set the date, and remove this box and all markers.
-
-**Last updated:** 14 December 2026 (change to the publication date)
+**Last updated:** 16 December 2026
 
 This agreement is between you and **Grant Rogers, trading as OmniCorrect** ("we", "us"), Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom, support@omnicorrect.com. It covers your use of the OmniCorrect app for Windows, its updates, and the AI model and data files it downloads (together, "the Software").
 

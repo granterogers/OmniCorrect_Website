@@ -2,10 +2,12 @@
 title: "Third-party notices"
 description: "The open-source software, AI model and word data in {product}, and their licences."
 order: 6
-draft: true
+draft: false
 ---
 
 <!-- Written by hand from the list at the top of the app repo's assets/THIRD_PARTY_NOTICES.txt (OmniCorrect D282) and section 7 of the EULA draft (checked in tracker B6). Update it when either changes. -->
+
+**Last updated:** 16 December 2026
 
 {product} is built with open-source software, an openly licensed AI model and openly licensed word data. Each is used under its own licence. The full notices, with every licence text, are in **THIRD_PARTY_NOTICES.txt**, installed with the app and shown on its **About** page. Their authors don't endorse {product}.
 

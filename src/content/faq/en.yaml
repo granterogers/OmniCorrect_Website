@@ -43,7 +43,7 @@ items:
   - id: other-tools
     tags: [pricing]
     q: "Can I use it with Grammarly or Windows text suggestions?"
-    a: "Yes, but two tools fixing the same text can get in each other's way. If you keep Grammarly, turn {product} off in the apps where you use Grammarly most (one click in Settings), or turn off Grammarly's own autocorrect there. If you use Windows text suggestions, we suggest turning them off (**Settings › Time & language › Typing**) so you don't see two sets of suggestions at once."
+    a: "Yes, but two tools fixing the same text can get in each other's way. If you keep Grammarly, turn {product} off in the apps where you use Grammarly most (one click in Settings), or turn Grammarly off in the apps where you rely on {product}. If you use Windows text suggestions, we suggest turning them off, and Windows' own \"Autocorrect misspelled words\" switch too (**Settings › Time & language › Typing**), so you don't see two sets of suggestions or get two sets of changes."
 
   - id: warnings
     tags: [pricing, download]

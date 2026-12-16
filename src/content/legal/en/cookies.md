@@ -1,13 +1,13 @@
 ---
 title: "Cookies on this website"
-description: "Which cookies this website uses, and why. Our analytics are cookieless, there are no ad trackers, and so there is no cookie banner. Draft."
+description: "Which cookies this website uses, and why. Our analytics are cookieless, there are no ad trackers, and so there is no cookie banner."
 order: 5
-draft: true
+draft: false
 ---
 
 <!-- Written by hand from sections 3 and 11 of the privacy policy (commercialisation repo research/legal/privacy-policy.md, checked in tracker B6). Update it when those sections change. -->
 
-> **Draft, not legal advice.** It says the same as sections 3 and 11 of the [Privacy Policy](/legal/privacy), which Cowork checked on 14 December 2026 against ICO guidance (tracker B6).
+**Last updated:** 16 December 2026
 
 omnicorrect.com doesn't use cookies for analytics or advertising, so it has no cookie banner.
 

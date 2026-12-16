@@ -93,6 +93,8 @@ def publish(dst):
     p = os.path.join(DST, dst)
     s = open(p, encoding='utf-8').read()
     s = re.sub(r'^\*\*Last updated:\*\* .*$', f'**Last updated:** {PUBLISH}', s, flags=re.M)
+    if '**Last updated:**' not in s:  # the hand-written pages: put the date after the source comment
+        s = re.sub(r'^(<!--[^\n]*-->\n\n)', rf'\1**Last updated:** {PUBLISH}\n\n', s, count=1, flags=re.M)
     s = re.sub(r'^> \*\*Draft[^\n]*\n(>[^\n]*\n)*\n?', '', s, flags=re.M)
     s = re.sub(r'^draft: true$', 'draft: false', s, count=1, flags=re.M)
     s = re.sub(r'(description: "[^"]*?) Draft\."', r'\1"', s, count=1)

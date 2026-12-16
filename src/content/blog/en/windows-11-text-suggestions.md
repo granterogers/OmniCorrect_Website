@@ -6,7 +6,7 @@ tags: ["windows", "productivity"]
 draft: true
 ---
 
-Windows 11 can suggest words while you type on a normal keyboard. The feature is called text suggestions. It is free and already on your PC, but it is off by default.
+Windows 11 can suggest words while you type on a normal keyboard. The feature is called text suggestions. It is free and already on your PC, but you switch it on yourself in Settings.
 
 This guide shows you how to turn it on and how to use it. It also explains what it can't do, so you know what to expect.
 
@@ -80,7 +80,7 @@ Each suggestion is one word. Windows doesn't offer a whole phrase, such as "Let 
 
 ### They don't fix mistakes for you
 
-Text suggestions only offer words. If you type "recieve" and keep going, the mistake stays in your text. The autocorrect switch on the same page is mainly for the touch keyboard, as noted above.
+Text suggestions only offer words. If you type "recieve" and keep going, the mistake stays in your text. The page also has an autocorrect switch, but Microsoft doesn't say how it works with a physical keyboard, as noted above.
 
 Text suggestions don't check grammar, capital letters or apostrophes either. Some apps, such as Word and Outlook, have their own spelling check. That is a separate feature, and it only works inside those apps.
 

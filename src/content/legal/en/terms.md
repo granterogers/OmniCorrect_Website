@@ -1,15 +1,13 @@
 ---
 title: "Terms of sale"
-description: "The terms that apply when you buy {product} Pro through Paddle, our reseller: payment, renewal and cancelling. Draft."
+description: "The terms that apply when you buy {product} Pro through Paddle, our reseller: payment, renewal and cancelling."
 order: 3
-draft: true
+draft: false
 ---
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/terms-of-sale.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-> **Draft, not legal advice.** Checked by Cowork on 14 December 2026 against Paddle's seller-policy requirements and buyer terms, and the DMCC Act subscription rules from 1 January 2027 (no solicitor, see tracker B6). Before publishing: set the date, make sure the renewal reminders in section 4 are actually sent, and remove this box and all markers.
-
-**Last updated:** 14 December 2026 (change to the publication date)
+**Last updated:** 16 December 2026
 
 These terms cover buying an OmniCorrect Pro subscription. Using the app is covered by the [End-User Licence Agreement](/legal/eula), and personal data by the [Privacy Policy](/legal/privacy).
 
