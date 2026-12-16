@@ -35,9 +35,7 @@ So the question "Is it safe?" really means: "Are this company's controls good en
 
 Everything in this section comes from Grammarly's own pages, checked on 30 November 2026. Policies change, so read the current versions before you decide.
 
-Grammarly's company now uses the name Superhuman, and some help pages carry that name. The Grammarly product keeps its own name.
-
-<!-- VERIFY: the Grammarly / Superhuman company name and how to refer to it; check the footer and about pages linked from https://www.grammarly.com/trust -->
+Grammarly's company now uses the name Superhuman, and some help pages carry that name. The Grammarly product keeps its own name. Source: [Grammarly's announcement](https://www.grammarly.com/blog/company/announcing-company-rebrand-to-superhuman).
 
 ### Where your text is processed and stored
 
@@ -82,9 +80,7 @@ Grammarly's [security page](https://www.grammarly.com/security) lists these cont
 - Admin tools to add and remove users and manage roles
 - Your own encryption key, and how long people stay logged in
 
-Grammarly's desktop app also has a block list of apps and websites where it is switched off. The list shows items blocked by you and items blocked by an admin.
-
-<!-- VERIFY: the desktop app's Block List (Settings › Block List, "Blocked by you" / "Blocked by admin") and how admins set it; check https://support.grammarly.com/hc/en-us/articles/4406998780813 and link it here -->
+Grammarly's desktop app also lets you switch it off in chosen apps and websites. You manage that list under **Settings › Block list**. Source: [how to choose where Grammarly for Windows and Mac works](https://support.grammarly.com/hc/en-us/articles/4406998780813). On Enterprise plans, admins can also block it in chosen desktop apps for the whole team. Source: [Grammarly's application controls](https://support.grammarly.com/hc/en-us/articles/27454187430029).
 
 ### Health data
 
