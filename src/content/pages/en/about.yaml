@@ -11,7 +11,7 @@ sections:
     title: "Why I built it"
     body:
       - "I'm {maker}, a solo developer in the UK, and {product} is my trading name. I write customer support replies and emails all day, then work on my own projects in the evenings. I kept catching typos only after I'd hit send."
-      - "I wanted typo fixing and word prediction that run privately on my own PC, with nothing I type sent to the cloud. I didn't want to paste work text into an online checker. So I built it. Now I use it most to finish common phrases with Tab in support replies, and to fix typos in chat without thinking about it. {product} is the tool I wanted for myself, and I hope it's useful to you too."
+      - "I wanted typo fixing and word prediction that run privately on my own PC, with nothing I type sent to the cloud. I didn't want to paste work text into an online checker. So I built it. Now I use it most to finish common phrases with Tab in replies, and to fix typos in chat without thinking about it. {product} is the tool I wanted for myself, and I hope it's useful to you too."
     todo: "Add a photo (optional): square, at least 600×600."
 
   - type: cards
