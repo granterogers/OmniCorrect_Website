@@ -1,7 +1,8 @@
 ---
 /**
  * The main download button. On phones and tablets (class "is-mobile" on <html>, set before paint in Base.astro) it
- * becomes "Email me the download link", because the app is for Windows PCs.
+ * becomes "Email me the download link", because the app is for Windows PCs. Before the first release
+ * (site.download.released is false) it is "Join the beta" on every device and opens the beta sign-up form.
  */
 import Icon from './Icon.astro';
 import { site } from '~/config/site';
@@ -13,15 +14,27 @@ const downloadPage = new URL(localisedPath('/download', locale), Astro.site).hre
 const mailto = `mailto:?subject=${encodeURIComponent(t('cta.emailSubject'))}&body=${encodeURIComponent(t('cta.emailBody', { url: downloadPage }))}`;
 const emailHref = site.download.emailLinkFormUrl || mailto;
 const small = size === 'small' ? 'btn--small' : '';
+const released = site.download.released;
 ---
-<a class:list={['btn btn--primary only-desktop', small]} href={localisedPath('/download', locale)} data-event="Download Clicked" data-event-from={from}>
-  <Icon name="download" />{t('cta.download')}
-</a>
-<a class:list={['btn btn--primary only-mobile', small]} href={emailHref} data-event="Email Link Clicked" data-event-from={from}>
-  <Icon name="mail" />{t('cta.emailLink')}
-</a>
-{note && <p class="dl-note only-desktop">{t('cta.downloadNote')}</p>}
-{note && <p class="dl-note only-mobile">{t('cta.emailLinkNote')}</p>}
+{released ? (
+  <>
+    <a class:list={['btn btn--primary only-desktop', small]} href={localisedPath('/download', locale)} data-event="Download Clicked" data-event-from={from}>
+      <Icon name="download" />{t('cta.download')}
+    </a>
+    <a class:list={['btn btn--primary only-mobile', small]} href={emailHref} data-event="Email Link Clicked" data-event-from={from}>
+      <Icon name="mail" />{t('cta.emailLink')}
+    </a>
+    {note && <p class="dl-note only-desktop">{t('cta.downloadNote')}</p>}
+    {note && <p class="dl-note only-mobile">{t('cta.emailLinkNote')}</p>}
+  </>
+) : (
+  <>
+    <a class:list={['btn btn--primary', small]} href={site.download.betaSignupUrl} rel="noopener" data-event="Beta Clicked" data-event-from={from}>
+      <Icon name="mail" />{t('cta.joinBeta')}
+    </a>
+    {note && <p class="dl-note">{t('cta.betaNote')}</p>}
+  </>
+)}
 <style>
   .dl-note { font-size: var(--step--1); color: var(--muted); max-width: 34ch; }
   .btn.only-mobile { display: none; }

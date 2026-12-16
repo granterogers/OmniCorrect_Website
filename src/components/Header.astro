@@ -28,7 +28,9 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
         <li><a href={site.paddle.customerPortalUrl} rel="noopener">{t('nav.account')}</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--small cta" href={localisedPath('/download', locale)} data-event="Download Clicked" data-event-from="header">{t('nav.download')}</a>
+    {site.download.released
+      ? <a class="btn btn--primary btn--small cta" href={localisedPath('/download', locale)} data-event="Download Clicked" data-event-from="header">{t('nav.download')}</a>
+      : <a class="btn btn--primary btn--small cta" href={site.download.betaSignupUrl} rel="noopener" data-event="Beta Clicked" data-event-from="header">{t('cta.joinBeta')}</a>}
     <details class="menu">
       <summary><Icon name="menu" /><span>{t('nav.menu')}</span></summary>
       <ul>

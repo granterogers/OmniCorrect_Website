@@ -49,12 +49,13 @@ for (const f of fs.readdirSync(pagesDir)) {
   if (n) warnings.push(`${f}: ${n} placeholder paragraph(s) left out of production until written.`);
 }
 
-// Release: production needs a real installer link and checksum, or the Download button leads nowhere. The app's release
-// run fills src/config/release.json. An unsigned beta is allowed: the download page then says Windows will warn (app D288).
+// Release: until src/config/release.json holds a real installer link and SHA-256 (the app's release run), every Download
+// button says "Join the beta" and opens the beta sign-up form (DECISIONS 16 Dec 2026), so this only warns. An unsigned
+// beta is allowed too: the download page then says Windows will warn (app D288).
 const release = JSON.parse(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'));
-if (String(release.sha256).startsWith('TODO') || /example\.com/.test(release.installerUrl))
-  (target === 'production' ? errors : warnings).push('src/config/release.json has no real release yet (installer link and SHA-256 from the app\'s release run).');
-if (release.signed !== true) warnings.push(`The installer in src/config/release.json (${release.version}) is unsigned: the download page says Windows will warn (app D288).`);
+const released = !String(release.sha256).startsWith('TODO') && !/example\.com/.test(release.installerUrl);
+if (!released) warnings.push('No app release in src/config/release.json yet: every Download button shows "Join the beta" (the beta sign-up form).');
+if (released && release.signed !== true) warnings.push(`The installer in src/config/release.json (${release.version}) is unsigned: the download page says Windows will warn (app D288).`);
 
 for (const w of warnings) console.log(`::warning::${w}`);
 for (const e of errors) console.log(`::error::${e}`);

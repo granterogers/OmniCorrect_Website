@@ -117,9 +117,11 @@ the **Deploy website** workflow (`.github/workflows/deploy.yml`), started by han
 | Confirm | for production only, type `DEPLOY PRODUCTION` |
 
 Before it builds, `scripts/check-publish.mjs` stops a production deploy while any competitor fact is still marked
-"verify before publishing", while a legal page is still a draft, or while `src/config/release.json` has no real
-installer link and SHA-256. It stops a live-Paddle deploy while any live ID or token is missing. On staging all of
-these are warnings. An unsigned installer is always just a warning: the download page then says Windows will warn.
+"verify before publishing", or while a legal page is still a draft. It stops a live-Paddle deploy while any live ID or token is missing. On staging all of
+these are warnings. With no release in `src/config/release.json` yet (no real installer link and SHA-256), the deploy only warns: every
+Download button says "Join the beta" and opens the beta sign-up form (`site.download.betaSignupUrl`), and `/download`
+is a beta page (DECISIONS 16 Dec 2026). A real release switches them back by itself. An unsigned installer is also
+just a warning: the download page then says Windows will warn.
 
 **GitHub secrets it reads** (repository **Settings › Secrets and variables › Actions**):
 
@@ -216,7 +218,7 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] Hero subhead names Outlook, Teams and WhatsApp; the app's "Apps tested" list doesn't include them yet.
 - [x] Competitor facts: every `verifyBeforePublishing` list in `src/content/compare/` empty (W3a, 16 Dec 2026).
 - [ ] Measured numbers in `site.ts` still match the latest holdout run.
-- [ ] `release.json`: real installer link, SHA-256 and size from the app's release run (production refuses until then).
+- [ ] `release.json`: real installer link, SHA-256 and size from the app's release run. Until then the buttons say "Join the beta".
 - [ ] `/privacy` connection list still matches the app's `docs/network.md`.
 - [ ] `/about`: your story and an optional photo. Until written, production leaves the two placeholder paragraphs out.
 - [x] Legal pages final (16 Dec 2026): `python3 scripts/import-legal.py --publish <date>` (dates set, draft boxes and `draft: true`

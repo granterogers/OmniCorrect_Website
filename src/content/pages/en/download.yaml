@@ -8,6 +8,14 @@ sub: "Free for Windows {windowsVersions}. Includes {trialDays} days of Pro, with
 button: "Download for Windows"
 # Shown under the button while the installer isn't signed (release.json `signed: false`; betas, app D288).
 unsigned: "This beta isn't signed yet, so Windows will warn you: click **More info**, then **Run anyway**."
+# Before the first release (release.json has no real installer yet; DECISIONS 16 Dec 2026) the page uses these instead.
+beta:
+  meta:
+    title: "Join the {product} beta for Windows {windowsVersions}"
+    description: "{product} is in beta. Join the beta to try private, on-device autocorrect for Windows before the first release."
+  headline: "Join the {product} beta"
+  sub: "{product} is being tested now. Join the beta to try it on your Windows PC before the first release."
+  nextTitle: "What to expect"
 mobile: "On your phone? {product} is for Windows PCs. Email yourself the link and open it on your computer."
 
 winget:

@@ -5,7 +5,6 @@ import Icon from '~/components/Icon.astro';
 import Faq from '~/components/Faq.astro';
 import CopyField from '~/components/CopyField.astro';
 import MediaSlot from '~/components/MediaSlot.astro';
-import Todo from '~/components/Todo.astro';
 import { site } from '~/config/site';
 import { useT, localisedPath, type Locale } from '~/i18n';
 import { fill } from '~/lib/fill';
@@ -25,16 +24,29 @@ const downloadPage = new URL(L('/download'), Astro.site).href;
 const mailto = `mailto:?subject=${encodeURIComponent(t('cta.emailSubject'))}&body=${encodeURIComponent(t('cta.emailBody', { url: downloadPage }))}`;
 const dateText = new Date(d.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const unsigned = d.signed !== true;   // app D288: betas ship unsigned until the certificate (tracker B2)
-const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.startsWith('TODO');
+// Before the first release (DECISIONS 16 Dec 2026) this is a beta page: "Join the beta" opens the sign-up form, and the
+// installer details, checksum and Windows-warning sections stay out until release.json holds a real release.
+const released = d.released;
+const meta = released ? c.meta : c.beta.meta;
 ---
-<Base locale={locale} title={c.meta.title} description={c.meta.description}
-  jsonLd={[softwareApplication(downloadPage, plain(c.meta.description)), faqPage(faq)]}>
+<Base locale={locale} title={meta.title} description={meta.description}
+  jsonLd={[softwareApplication(downloadPage, plain(meta.description)), faqPage(faq)]}>
   <section class="section top">
     <div class="container hero">
       <div class="stack hero-copy">
-        <h1>{fill(c.headline)}</h1>
-        <p class="lede">{fill(c.sub)}</p>
+        <h1>{fill(released ? c.headline : c.beta.headline)}</h1>
+        <p class="lede">{fill(released ? c.sub : c.beta.sub)}</p>
 
+        {!released && (
+          <div class="get">
+            <a class="btn btn--primary big" href={d.betaSignupUrl} rel="noopener" data-event="Beta Clicked" data-event-from="download">
+              <Icon name="mail" />{t('cta.joinBeta')}
+            </a>
+            <p class="beta-note">{t('cta.betaNote')}</p>
+          </div>
+        )}
+
+        {released && (<>
         <div class="get">
           <a class="btn btn--primary big only-desktop" href={d.installerUrl} data-event="Download Clicked" data-event-from="installer">
             <Icon name="download" />{fill(c.button)}
@@ -60,7 +72,7 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
           <p class="label" id="sha-label">{t('download.checksum')}</p>
           <CopyField id="sha256" value={d.sha256} label={t('download.checksum')} locale={locale} />
         </div>
-        {placeholderRelease && <Todo text="Installer URL and SHA-256 are placeholders (src/config/release.json)." />}
+        </>)}
 
         {f.winget && d.wingetId && (
           <div class="winget">
@@ -72,7 +84,7 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
       </div>
 
       <ol class="steps" aria-labelledby="next-title">
-        <li class="steps-title"><h2 id="next-title">{fill(c.next.title)}</h2></li>
+        <li class="steps-title"><h2 id="next-title">{fill(released ? c.next.title : c.beta.nextTitle)}</h2></li>
         {c.next.steps.map((s: { title: string; text: string }) => (
           <li class="step"><h3>{fill(s.title)}</h3><p set:html={inline(s.text, locale)} /></li>
         ))}
@@ -91,7 +103,7 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
     </div>
   </section>
 
-  {f.smartScreenNotice && (
+  {released && f.smartScreenNotice && (
     <section class="section" id="smartscreen" aria-labelledby="ss-title">
       <div class="container ss">
         <div class="stack">
@@ -105,12 +117,12 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
     </section>
   )}
 
-  <section class="section" aria-labelledby="sum-title">
+  {released && <section class="section" aria-labelledby="sum-title">
     <div class="container stack narrow">
       <h2 id="sum-title">{fill(c.checksum.title)}</h2>
       <p set:html={inline(c.checksum.text, locale)} />
     </div>
-  </section>
+  </section>}
 
   <section class="section section--tint" aria-labelledby="faq-title">
     <div class="container">
@@ -126,6 +138,7 @@ const placeholderRelease = d.installerUrl.includes('example.com') || d.sha256.st
   .hero-copy { gap: 1.25rem; min-width: 0; }
   .lede { font-size: var(--step-1); color: var(--muted); max-width: 36rem; }
   .get { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .beta-note { flex-basis: 100%; margin: 0; font-size: var(--step--1); color: var(--muted); }
   .unsigned { flex-basis: 100%; margin: 0; max-width: 46ch; font-size: var(--step--1); color: var(--muted); }
   .big { min-height: 60px; padding-inline: 1.75rem; font-size: 1.2rem; }
   .mobile { display: grid; gap: 0.75rem; justify-items: start; }

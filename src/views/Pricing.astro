@@ -84,7 +84,9 @@ const url = new URL(L('/pricing'), Astro.site).href;
             <h2 id="plan-basic">{fill(c.plans.basic.name)}</h2>
             <p class="amount"><strong>{t('pricing.free')}</strong> <span>{t('pricing.forever')}</span></p>
             <p class="blurb">{fill(c.plans.basic.blurb)}</p>
-            <a class="btn btn--secondary" href={L('/download')} data-event="Download Clicked" data-event-from="pricing">{fill(c.plans.basic.button)}</a>
+            {site.download.released
+              ? <a class="btn btn--secondary" href={L('/download')} data-event="Download Clicked" data-event-from="pricing">{fill(c.plans.basic.button)}</a>
+              : <a class="btn btn--secondary" href={site.download.betaSignupUrl} rel="noopener" data-event="Beta Clicked" data-event-from="pricing">{t('cta.joinBeta')}</a>}
             <ul>{c.plans.basic.features.map((f: string) => <li><Icon name="check" />{fill(f)}</li>)}</ul>
           </article>
 

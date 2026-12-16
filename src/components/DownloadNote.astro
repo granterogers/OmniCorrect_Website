@@ -1,10 +1,20 @@
 ---
-/** The small line under the download button: trial note on PCs, "send yourself the link" on phones. */
+/**
+ * The small line under the download button: trial note on PCs, "send yourself the link" on phones. Before the first
+ * release: "The first release follows shortly." on every device.
+ */
+import { site } from '~/config/site';
 import { useT, type Locale } from '~/i18n';
 const t = useT(Astro.props.locale as Locale);
 ---
-<p class="dl-note only-desktop">{t('cta.downloadNote')}</p>
-<p class="dl-note only-mobile">{t('cta.emailLinkNote')}</p>
+{site.download.released ? (
+  <>
+    <p class="dl-note only-desktop">{t('cta.downloadNote')}</p>
+    <p class="dl-note only-mobile">{t('cta.emailLinkNote')}</p>
+  </>
+) : (
+  <p class="dl-note">{t('cta.betaNote')}</p>
+)}
 <style>
   .dl-note { font-size: var(--step--1); color: var(--muted); max-width: 40ch; }
 </style>

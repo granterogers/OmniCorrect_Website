@@ -12,8 +12,8 @@ export function softwareApplication(url: string, description: string) {
     url,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: `Windows ${site.requirements.windows.join(', ')}`,
-    downloadUrl: site.download.installerUrl,
-    softwareVersion: site.download.version,
+    // Before the first release there is no installer to point at (DECISIONS 16 Dec 2026).
+    ...(site.download.released ? { downloadUrl: site.download.installerUrl, softwareVersion: site.download.version } : {}),
     publisher: { '@type': 'Person', name: site.publisher.legalName },
     offers: [
       { '@type': 'Offer', name: 'Basic', price: '0', priceCurrency: p.currency },

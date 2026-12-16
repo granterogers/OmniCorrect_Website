@@ -16,6 +16,8 @@ export const en = {
 
   'cta.download': 'Download free for Windows',
   'cta.downloadNote': '{trialDays}-day Pro trial · no card',
+  'cta.joinBeta': 'Join the beta',
+  'cta.betaNote': 'The first release follows shortly.',
   'cta.demo': 'Watch the 30-second demo',
   'cta.emailLink': 'Email me the download link',
   'cta.emailLinkNote': '{product} is for Windows PCs. Send yourself the link and open it on your computer.',
