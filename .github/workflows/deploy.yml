@@ -12,6 +12,8 @@
 #
 # staging    -> https://staging.omnicorrect.com  (TODO markers shown, hidden from search engines)
 # production -> https://omnicorrect.com and www   (type DEPLOY PRODUCTION; refuses unverified competitor facts)
+# check-production -> runs production's checks with the real secrets (Paddle switch, live token, portal link) and stops:
+#                     nothing is built or deployed.
 name: Deploy website
 
 on:
@@ -21,7 +23,7 @@ on:
         description: 'Where to'
         required: true
         type: choice
-        options: [staging, production]
+        options: [staging, production, check-production]
         default: staging
       confirm:
         description: 'For production, type DEPLOY PRODUCTION'
@@ -36,11 +38,12 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ inputs.target == 'staging' || inputs.confirm == 'DEPLOY PRODUCTION' }}
+    if: ${{ inputs.target != 'production' || inputs.confirm == 'DEPLOY PRODUCTION' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      TARGET: ${{ inputs.target }}
+      TARGET: ${{ inputs.target == 'staging' && 'staging' || 'production' }}
+      CHECK_ONLY: ${{ inputs.target == 'check-production' }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       PUBLIC_PADDLE_CLIENT_TOKEN_SANDBOX: ${{ secrets.PADDLE_CLIENT_TOKEN_SANDBOX }}
       PUBLIC_PADDLE_CLIENT_TOKEN_LIVE: ${{ secrets.PADDLE_CLIENT_TOKEN_LIVE }}
@@ -67,6 +70,7 @@ jobs:
         run: node scripts/check-publish.mjs "$TARGET" "$PUBLIC_PADDLE_ENV"
 
       - name: Check the Cloudflare secret
+        if: env.CHECK_ONLY != 'true'
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::error::Add the GitHub secret CLOUDFLARE_API_TOKEN first (README, Deploy)."; exit 1
@@ -74,6 +78,7 @@ jobs:
           npx --yes "$WRANGLER" whoami > /dev/null
 
       - name: Build
+        if: env.CHECK_ONLY != 'true'
         env:
           PLAUSIBLE: ${{ secrets.PLAUSIBLE_DOMAIN }}
         run: |
@@ -87,10 +92,12 @@ jobs:
           if [ "$TARGET" = staging ]; then printf '\n/*\n  X-Robots-Tag: noindex\n' >> dist/_headers; fi
 
       - name: Deploy
+        if: env.CHECK_ONLY != 'true'
         run: |
           if [ "$TARGET" = production ]; then npx --yes "$WRANGLER" deploy; else npx --yes "$WRANGLER" deploy --env staging; fi
 
       - name: Smoke test
+        if: env.CHECK_ONLY != 'true'
         run: |
           if [ "$TARGET" = production ]; then host=omnicorrect.com; else host=staging.omnicorrect.com; fi
           # A new custom domain can take a minute or two to get its certificate.
