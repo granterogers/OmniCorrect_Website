@@ -47,7 +47,7 @@ Reports go to `qa-reports/` (not committed).
 
 ## Everything that needs your input
 
-The same list, file by file, comes from `npm run qa:todos` (21 items on 16 Dec, after W3a, the final legal pages and the /about story; the QA workflow attaches it as
+The same list, file by file, comes from `npm run qa:todos` (9 items on 16 Dec, after W3a, the final legal pages, the /about story and the blog fact-check; the QA workflow attaches it as
 `todos.md`). Items marked ★ block launch.
 
 ### Paddle and analytics

@@ -62,7 +62,7 @@ Microsoft describes each suggestion as a word, predicted from the letters you ha
 
 ### They don't fix mistakes for you
 
-Text suggestions only offer words. If you type "recieve" and keep going, the mistake stays in your text. Microsoft's guide to text suggestions doesn't describe any automatic correction for the physical keyboard.
+Text suggestions only offer words. If you type "recieve" and keep going, the mistake stays in your text. Microsoft's guide to text suggestions doesn't describe any automatic correction for the physical keyboard. Windows' Typing settings do include an **Autocorrect misspelled words** switch, but Microsoft doesn't say what it does with a physical keyboard. Source: [Windows Backup settings catalog](https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-backup-settings-catalog).
 
 Text suggestions don't check grammar, capital letters or apostrophes either. Some apps, such as Word and Outlook, have their own spelling check. That is a separate feature, and it only works inside those apps.
 
