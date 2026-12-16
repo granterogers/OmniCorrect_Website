@@ -1,10 +1,10 @@
 {
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "channel": "beta",
   "signed": false,
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "installerUrl": "https://downloads.omnicorrect.com/releases/beta/OmniCorrect-Setup.exe",
-  "sha256": "TODO-sha256-from-release-pipeline",
-  "installerSizeMB": null,
+  "sha256": "6157e71687468ee8752b98e0abaa0aa6455fc70039dc6c16232e242677bfe461",
+  "installerSizeMB": 82,
   "modelDownloadGB": 5.5
 }

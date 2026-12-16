@@ -1,4 +1,4 @@
 {
-  "production": "sandbox",
-  "livePortalUrl": ""
+  "production": "live",
+  "livePortalUrl": "https://customer-portal.paddle.com/cpl_01ma02ha4p4rmqsdzp7x2wpj1j"
 }
