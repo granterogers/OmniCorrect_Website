@@ -4,7 +4,10 @@
 # GitHub secrets it reads (Settings › Secrets and variables › Actions):
 #   CLOUDFLARE_API_TOKEN          Cloudflare account token for this site (README, "Deploy": step G of tracker I1)
 #   PADDLE_CLIENT_TOKEN_SANDBOX   Paddle sandbox client-side token "website" (tracker I4)
-#   PADDLE_CLIENT_TOKEN_LIVE      Paddle live client-side token (later, tracker W6/L4)
+#   PADDLE_CLIENT_TOKEN_LIVE      Paddle live client-side token (once Paddle live is approved, tracker W6/L4)
+#
+# Paddle: staging always uses the sandbox. Production uses whatever src/config/paddle.json says ("production":
+# "sandbox" or "live"), so the live switch is one committed line and a later deploy can't switch it back by accident.
 #   PLAUSIBLE_DOMAIN              optional: the site name in Plausible (tracker I6); analytics stay off without it
 #
 # staging    -> https://staging.omnicorrect.com  (TODO markers shown, hidden from search engines)
@@ -20,12 +23,6 @@ on:
         type: choice
         options: [staging, production]
         default: staging
-      paddle:
-        description: 'Paddle environment'
-        required: true
-        type: choice
-        options: [sandbox, live]
-        default: sandbox
       confirm:
         description: 'For production, type DEPLOY PRODUCTION'
         required: false
@@ -45,7 +42,6 @@ jobs:
     env:
       TARGET: ${{ inputs.target }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      PUBLIC_PADDLE_ENV: ${{ inputs.paddle }}
       PUBLIC_PADDLE_CLIENT_TOKEN_SANDBOX: ${{ secrets.PADDLE_CLIENT_TOKEN_SANDBOX }}
       PUBLIC_PADDLE_CLIENT_TOKEN_LIVE: ${{ secrets.PADDLE_CLIENT_TOKEN_LIVE }}
       WRANGLER: wrangler@4.173.1
@@ -59,6 +55,13 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Paddle environment
+        run: |
+          if [ "$TARGET" = production ]; then env=$(node -p "require('./src/config/paddle.json').production"); else env=sandbox; fi
+          if [ "$env" != sandbox ] && [ "$env" != live ]; then echo "::error::src/config/paddle.json: production must be sandbox or live"; exit 1; fi
+          echo "PUBLIC_PADDLE_ENV=$env" >> "$GITHUB_ENV"
+          echo "Paddle: $env"
 
       - name: Check it can be published
         run: node scripts/check-publish.mjs "$TARGET" "$PUBLIC_PADDLE_ENV"
@@ -92,9 +95,9 @@ jobs:
           if [ "$TARGET" = production ]; then host=omnicorrect.com; else host=staging.omnicorrect.com; fi
           # A new custom domain can take a minute or two to get its certificate.
           for i in $(seq 1 30); do
-            if curl -fsS "https://$host/pricing/" | grep -q 'id="paddle-config"'; then
+            if curl -fsS "https://$host/pricing/?deploy=$GITHUB_RUN_ID" | grep -q "\"environment\":\"$PUBLIC_PADDLE_ENV\""; then
               echo "https://$host is live."; echo "Deployed to https://$host (Paddle $PUBLIC_PADDLE_ENV)" >> "$GITHUB_STEP_SUMMARY"; exit 0
             fi
             sleep 10
           done
-          echo "::error::https://$host did not answer with the site."; exit 1
+          echo "::error::https://$host did not answer with the site on Paddle $PUBLIC_PADDLE_ENV."; exit 1

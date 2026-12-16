@@ -4,6 +4,8 @@
  * and the other tokens in lib/fill.ts, so renaming or repricing is a change to this file only.
  */
 import release from './release.json';
+// The Paddle live switch (README, "Paddle"): which Paddle production uses, and the live customer portal link.
+import paddleSwitch from './paddle.json';
 
 // Reads Vite's env (PUBLIC_* from .env) and the process environment, so it also works when the Markdown plugin
 // loads this file from astro.config. A variable set in the shell or on Cloudflare wins.
@@ -48,17 +50,18 @@ export const site = {
   },
 
   // ---- Prices (USD; Paddle shows local prices on top) -------------------------------------------------------------
-  // Sandbox IDs from tracker I4 (Paddle sandbox, 14 Dec 2026). Live IDs come when Paddle live is approved (W6, L4).
+  // Sandbox IDs from tracker I4 (Paddle sandbox, 14 Dec 2026); live IDs from the live account (16 Dec 2026, W6). Which
+  // set a build uses follows src/config/paddle.json for production; staging is always the sandbox.
   // IDs are not secrets; the client token is (kept in GitHub secrets, see README).
   pricing: {
     currency: 'USD',
     monthly: {
       amount: 4.99,
-      paddlePriceId: { sandbox: 'pri_01m9thf8e0wnjahpy0aw6v4mej', live: 'pri_TODO_monthly_live' },
+      paddlePriceId: { sandbox: 'pri_01m9thf8e0wnjahpy0aw6v4mej', live: 'pri_01ma032erqfghdwy1hbw1cpbd9' },
     },
     annual: {
       amount: 35.99,
-      paddlePriceId: { sandbox: 'pri_01m9thrm0kzhe59wtefkkds0yc', live: 'pri_TODO_annual_live' },
+      paddlePriceId: { sandbox: 'pri_01m9thrm0kzhe59wtefkkds0yc', live: 'pri_01ma02x2mtjr4pbbzesd2wth2m' },
     },
     trialDays: 14,
     refundDays: 30, // first purchase
@@ -69,7 +72,7 @@ export const site = {
       firstYearAmount: 24, // Paddle discount: 33.32% off Annual, first billing period only, 500 uses, code FOUNDING
       places: 500,
       seatsLeft: null as number | null, // shown only when set
-      paddleDiscountId: { sandbox: 'dsc_01m9thwpndshwgdcrqyefx6vhh', live: '' },
+      paddleDiscountId: { sandbox: 'dsc_01m9thwpndshwgdcrqyefx6vhh', live: 'dsc_01ma036mt7z1hjd5qvtah9zmgp' },
     },
     // Tier C countries (ISO codes): Paddle still holds a monthly price there, but only yearly is offered
     // (DECISIONS 13 Dec 2026). The pricing page hides Monthly when Paddle's price preview says the visitor is in one.
@@ -84,9 +87,10 @@ export const site = {
     clientToken:
       paddleEnv === 'live' ? env.PUBLIC_PADDLE_CLIENT_TOKEN_LIVE ?? '' : env.PUBLIC_PADDLE_CLIENT_TOKEN_SANDBOX ?? '',
     // The "Account" link. Sandbox: Paddle's sandbox portal, as the staging licence Worker uses (app D280).
-    // Live: the account's own portal link, from Paddle › Checkout › Customer portal (TODO when Paddle live exists).
+    // Live: the account's own portal link (https://customer-portal.paddle.com/cpl_...), from Paddle › Checkout ›
+    // Customer portal, kept in src/config/paddle.json → livePortalUrl. A live deploy refuses to run without it.
     customerPortalUrl:
-      paddleEnv === 'live' ? 'https://customer-portal.paddle.com/TODO' : 'https://sandbox-customer-portal.paddle.com',
+      paddleEnv === 'live' ? paddleSwitch.livePortalUrl : 'https://sandbox-customer-portal.paddle.com',
   },
 
   // ---- Switches ------------------------------------------------------------------------------------------------

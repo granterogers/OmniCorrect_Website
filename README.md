@@ -62,15 +62,23 @@ The site uses Paddle Billing with Paddle.js v2 overlay checkout. Paddle.js loads
 idle or on the first click of a buy button.
 
 **Settings.** Client-side tokens are GitHub secrets, read only by the Deploy workflow:
-`PADDLE_CLIENT_TOKEN_SANDBOX` and, later, `PADDLE_CLIENT_TOKEN_LIVE`. You choose sandbox or live each time you run
-the workflow. (A client-side token is public by design, since every visitor's browser receives it, but keeping it
+`PADDLE_CLIENT_TOKEN_SANDBOX` and `PADDLE_CLIENT_TOKEN_LIVE`. Staging always uses the sandbox. Production uses what
+**`src/config/paddle.json`** says: `"production": "sandbox"` or `"live"`, plus `livePortalUrl`, the live customer portal
+link for the "Account" link. That file is the live switch: one committed change, so a later deploy can't switch
+production back to the sandbox by accident, and after each deploy the workflow checks the live site uses the Paddle
+it asked for. (A client-side token is public by design, since every visitor's browser receives it, but keeping it
 in one place means it is entered once.) For local work only, the same values can go in `.env` (see `.env.example`).
 
 Price IDs (`pri_...`) for both environments are in `src/config/site.ts` under `pricing.monthly.paddlePriceId` and
 `pricing.annual.paddlePriceId`; the Founding Member discount ID (`dsc_...`) under `pricing.founding.paddleDiscountId`.
-The sandbox IDs from tracker I4 are filled in; the live ones are `TODO` until the live account exists (tracker L4),
-and the Deploy workflow refuses `paddle: live` while any of them is a placeholder. While an ID is a placeholder, the
-buy buttons show a short message instead of opening checkout.
+Both sets are filled in: sandbox from tracker I4, live from the live account (16 Dec 2026, W6). The Deploy workflow
+refuses a live production deploy while a live ID is missing, `PADDLE_CLIENT_TOKEN_LIVE` isn't a `live_` token, or
+`livePortalUrl` isn't a `https://customer-portal.paddle.com/cpl_...` link. While an ID is a placeholder, the buy
+buttons show a short message instead of opening checkout.
+
+**Going live (after Paddle approves W6):** add the GitHub secret `PADDLE_CLIENT_TOKEN_LIVE`; in `src/config/paddle.json`
+set `"production": "live"` and `livePortalUrl`; run QA, then the Deploy workflow for production. Before that, the
+production licence Worker must be live on the Paddle live webhook, or buyers get no licence key.
 
 **Yearly-only countries (Tier C).** Paddle's price preview tells the page the visitor's country. For the 14 countries
 in `pricing.annualOnlyCountries` (or when the monthly price comes back as US$1.99), the monthly card and the
@@ -87,7 +95,7 @@ needs Paddle's website review: pricing, terms, privacy and refund pages must be 
 
 **Test it without Paddle:** `npm run test:checkout` builds a copy of the site with test IDs and drives the pricing page
 against a fake Paddle.js: local prices, the three checkouts, the discount, the events, `/thanks`, and Paddle being
-blocked. **Test it with Paddle:** deploy to staging with `paddle: sandbox`, open https://staging.omnicorrect.com/pricing, buy
+blocked. **Test it with Paddle:** deploy to staging (always the sandbox), open https://staging.omnicorrect.com/pricing, buy
 with Paddle's test card `4242 4242 4242 4242` (any future date, any CVC), and check you land on `/thanks`.
 
 ## Release details on /download

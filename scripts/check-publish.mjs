@@ -22,8 +22,12 @@ for (const f of fs.readdirSync(compareDir).filter((f) => f.endsWith('.yaml'))) {
 const siteTs = fs.readFileSync(path.join(root, 'src/config/site.ts'), 'utf8');
 if (paddle === 'live') {
   if (/live: 'pri_TODO/.test(siteTs)) errors.push('Paddle live price IDs are still placeholders in src/config/site.ts.');
+  if (/paddleDiscountId: \{[^}]*live: ''/.test(siteTs)) errors.push('The Founding Member live discount ID is empty in src/config/site.ts.');
   if (!process.env.PUBLIC_PADDLE_CLIENT_TOKEN_LIVE) errors.push('GitHub secret PADDLE_CLIENT_TOKEN_LIVE is not set.');
-  if (/customer-portal\.paddle\.com\/TODO/.test(siteTs)) errors.push('Paddle live customer portal link is a placeholder in src/config/site.ts.');
+  else if (!/^live_/.test(process.env.PUBLIC_PADDLE_CLIENT_TOKEN_LIVE)) errors.push('GitHub secret PADDLE_CLIENT_TOKEN_LIVE is not a live client-side token (it starts with live_).');
+  const portal = JSON.parse(fs.readFileSync(path.join(root, 'src/config/paddle.json'), 'utf8')).livePortalUrl;
+  if (!/^https:\/\/customer-portal\.paddle\.com\/cpl_\w+$/.test(portal ?? '')) errors.push('src/config/paddle.json: livePortalUrl must be the live customer portal link (https://customer-portal.paddle.com/cpl_...).');
+  warnings.push('Paddle live: real payments. The production licence Worker must be live on the Paddle live webhook, or buyers get no licence key.');
 } else if (!process.env.PUBLIC_PADDLE_CLIENT_TOKEN_SANDBOX) {
   warnings.push('GitHub secret PADDLE_CLIENT_TOKEN_SANDBOX is not set: the buy buttons will say checkout is not connected yet.');
 }
