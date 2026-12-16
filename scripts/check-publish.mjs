@@ -42,6 +42,13 @@ for (const f of fs.readdirSync(legalDir).filter((f) => f.endsWith('.md'))) {
   if (/change to the publication date/.test(text)) problems.push('"Last updated" date not set');
   if (problems.length) (target === 'production' ? errors : warnings).push(`Legal page ${f}: ${problems.join(', ')}.`);
 }
+// Page text still in "[TODO(Grant): …]" form: production leaves those paragraphs out (ContentPage.astro), so this only warns.
+const pagesDir = path.join(root, 'src/content/pages/en');
+for (const f of fs.readdirSync(pagesDir)) {
+  const n = (fs.readFileSync(path.join(pagesDir, f), 'utf8').match(/"\[TODO/g) ?? []).length;
+  if (n) warnings.push(`${f}: ${n} placeholder paragraph(s) left out of production until written.`);
+}
+
 // Release: production needs a real installer link and checksum, or the Download button leads nowhere. The app's release
 // run fills src/config/release.json. An unsigned beta is allowed: the download page then says Windows will warn (app D288).
 const release = JSON.parse(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'));

@@ -22,13 +22,17 @@ import { fill } from '~/lib/fill';
 import { inline } from '~/lib/inline';
 import { pageCopy, faqItems, networkConnections } from '~/lib/content';
 import { faqPage } from '~/lib/jsonld';
+import { site } from '~/config/site';
 
 interface Props { locale: Locale; page: string; path: string }
 const { locale, page, path } = Astro.props;
 const c = await pageCopy(page, locale);
 const t = useT(locale);
 const md = (s: string) => inline(s, locale);
-const paras = (b: string | string[] | undefined) => (b === undefined ? [] : Array.isArray(b) ? b : [b]);
+// A paragraph that is still a "[TODO(Grant): …]" placeholder shows on staging and is left out where TODOs are hidden
+// (production), so placeholder text never goes live.
+const paras = (b: string | string[] | undefined) =>
+  (b === undefined ? [] : Array.isArray(b) ? b : [b]).filter((p) => site.flags.showTodos || !p.trimStart().startsWith('[TODO'));
 const L = (p: string) => localisedPath(p, locale);
 
 // FAQ sections also add FAQPage structured data.

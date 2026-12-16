@@ -218,7 +218,7 @@ Claims the site makes that depend on the app release it launches with. Each one 
 - [ ] Measured numbers in `site.ts` still match the latest holdout run.
 - [ ] `release.json`: real installer link, SHA-256 and size from the app's release run (production refuses until then).
 - [ ] `/privacy` connection list still matches the app's `docs/network.md`.
-- [ ] `/about`: your story and an optional photo.
+- [ ] `/about`: your story and an optional photo. Until written, production leaves the two placeholder paragraphs out.
 - [x] Legal pages final (16 Dec 2026): `python3 scripts/import-legal.py --publish <date>` (dates set, draft boxes and `draft: true`
       removed); the production deploy checks this. The address (B11) is in `site.ts` → `publisher.address`. The ICO
       number (B8a) is added once the fee is paid (DECISIONS 16 Dec; see the comment in `scripts/import-legal.py`).
