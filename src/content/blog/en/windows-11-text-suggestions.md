@@ -12,11 +12,9 @@ This guide shows you how to turn it on and how to use it. It also explains what 
 
 ## What text suggestions do
 
-When text suggestions are on, a small box appears near your cursor as you type. It shows a few words. Windows guesses the word you are typing, and sometimes the word you may want next.
+When text suggestions are on, a small box appears above your cursor as you type. It shows a few words. Microsoft says the words are predicted from what you have typed so far, and they change as you type more letters.
 
-You can pick one of the words. Or you can ignore the box and keep typing. The box goes away when you don't need it.
-
-<!-- VERIFY: how many words the box shows (usually three) and whether it also suggests the next word; check on a Windows 11 24H2/25H2 PC and https://support.microsoft.com/windows/enable-text-suggestions-in-windows-0bf313ca-c992-4173-aa5f-8341d3953498 -->
+You can pick one of the words. Or you can ignore the box and keep typing.
 
 Text suggestions were made first for the touch keyboard on tablets. You can also turn them on for a physical keyboard. That is the kind most people use at a desk, and it is the setting this guide covers.
 
@@ -34,27 +32,13 @@ In the menu on the left, select **Time & language**. Then select **Typing**.
 
 ### Step 3: Turn on suggestions for your physical keyboard
 
-Find the switch called **Show text suggestions when typing on the physical keyboard** and turn it on.
-
-On some versions of Windows 11, this switch is inside a section called **Text suggestions**. If you can't see the switch, select that section to open it.
-
-<!-- VERIFY: whether the switch sits inside a "Text suggestions" section that opens on current Windows 11 builds (24H2/25H2); check on a test PC -->
+Find the switch called **Show text suggestions when typing on the physical keyboard** and turn it on. These steps and switch names come from Microsoft's [guide to text suggestions](https://support.microsoft.com/windows/enable-text-suggestions-in-windows-0bf313ca-c992-4173-aa5f-8341d3953498).
 
 ### Step 4 (optional): Turn on multilingual suggestions
 
-Do you type in more than one language? Then turn on **Multilingual text suggestions** on the same page. Windows will then suggest words in the languages you have added to your PC.
+Do you type in more than one language? Then turn on **Multilingual text suggestions** on the same page, so Windows can suggest words in more than one language. Microsoft doesn't list which languages this supports, so try it with yours.
 
-To add a language, go to **Time & language › Language & region** and select **Add a language**.
-
-<!-- VERIFY: which languages multilingual text suggestions support (older Microsoft guidance said Latin-script languages only, up to three at a time); check https://support.microsoft.com/windows/enable-text-suggestions-in-windows-0bf313ca-c992-4173-aa5f-8341d3953498 -->
-
-You don't need to restart your PC. Open an app, such as Notepad, and start typing. The box should appear above or below your cursor.
-
-### Other switches on the same page
-
-The Typing page has a few more settings. You may see **Autocorrect misspelled words** and **Highlight misspelled words** there. On many PCs these work with the touch keyboard only. So they may do nothing when you type on a physical keyboard.
-
-<!-- VERIFY: exact labels of the autocorrect and highlight switches in Windows 11, and whether they affect the physical keyboard; check on a test PC and Microsoft documentation -->
+You don't need to restart your PC. Open an app, such as Notepad, and start typing. The box should appear above your cursor.
 
 ## How to pick a suggestion
 
@@ -74,13 +58,11 @@ Text suggestions are a simple tool. It helps to know where they stop.
 
 ### They suggest single words
 
-Each suggestion is one word. Windows doesn't offer a whole phrase, such as "Let me know if you have any questions". If you write the same sentences every day, you still type them word by word.
-
-<!-- VERIFY: that physical-keyboard text suggestions in current Windows 11 builds are single words only; check on a test PC -->
+Microsoft describes each suggestion as a word, predicted from the letters you have typed. Its guide doesn't mention whole phrases, such as "Let me know if you have any questions". If you write the same sentences every day, you still type them word by word.
 
 ### They don't fix mistakes for you
 
-Text suggestions only offer words. If you type "recieve" and keep going, the mistake stays in your text. The page also has an autocorrect switch, but Microsoft doesn't say how it works with a physical keyboard, as noted above.
+Text suggestions only offer words. If you type "recieve" and keep going, the mistake stays in your text. Microsoft's guide to text suggestions doesn't describe any automatic correction for the physical keyboard.
 
 Text suggestions don't check grammar, capital letters or apostrophes either. Some apps, such as Word and Outlook, have their own spelling check. That is a separate feature, and it only works inside those apps.
 
@@ -88,9 +70,7 @@ Text suggestions don't check grammar, capital letters or apostrophes either. Som
 
 Microsoft's guide gives three examples: a chat message in Microsoft Teams, a Word document and a comment box on a web page. It doesn't give a full list of apps.
 
-Text suggestions need the app to work with the text input system in Windows. Some apps don't, so the box never appears there. Games, some older programs and some apps built with web technology are common examples.
-
-<!-- VERIFY: which kinds of apps don't show text suggestions; test in a game, an older desktop program, Windows Terminal and an Electron app such as Slack or WhatsApp desktop -->
+Microsoft doesn't say which apps leave it out. So if the box never appears in one app, that app may simply not support it.
 
 Does the box not appear in one app? Try typing in Notepad. If the box appears there, your settings are fine. The problem is that one app.
 

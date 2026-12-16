@@ -135,17 +135,16 @@ Long sentences are hard to read, especially for readers whose first language isn
 
 Before you press reply-all, ask yourself: does everyone on this list need my answer? Often only the sender does. Remove the people who don't need it.
 
-Many email apps let you take back an email for a few seconds after you press Send. Look for "Undo send" in your settings.
+Many email apps let you take back an email for a few seconds after you press Send. Look for "Undo send" in your settings:
 
-<!-- VERIFY: where "Undo send" is in new Outlook for Windows (Settings › Mail › Compose and reply) and in Gmail (Settings › General); check Microsoft and Google help pages -->
+- **New Outlook for Windows:** Settings › Mail › Compose and reply, then choose a delay under **Undo send** (up to 10 seconds). Source: [Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/compose-send-mail-new-outlook-windows/3-schedule-send-delay-email).
+- **Gmail on a computer:** Settings › See all settings, then next to **Undo Send** choose 5, 10, 20 or 30 seconds, and save. Source: [Gmail Help](https://support.google.com/mail/answer/2645922).
 
 ### "Please find attached" with no attachment
 
 This happens to everyone. One simple habit helps: add the file first, then write the email.
 
-Some email apps also warn you when your text mentions an attachment but there isn't one. Check that this warning is switched on.
-
-<!-- VERIFY: the Outlook attachment reminder setting (classic Outlook: File › Options › Mail › Send messages, "Warn me when I send a message that may be missing an attachment") and Gmail's forgotten attachment warning; check Microsoft and Google help pages -->
+Some email apps also warn you when your text mentions an attachment but there isn't one. Check that this warning is switched on. In Outlook it is called **Warn me when I send a message that may be missing an attachment**. In new Outlook it is under Settings › Mail › Attachments. In classic Outlook it is under File › Options › Mail › Send messages. Source: [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/4593474/reminder-to-add-attachment-in-new-email-outlook-on).
 
 ## False friends
 
