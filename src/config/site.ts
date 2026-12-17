@@ -113,8 +113,10 @@ export const site = {
     ...release,
     // DECISIONS 16 Dec 2026: the site goes live before the first app release. Until release.json holds a real installer
     // link and SHA-256 (the app's release run), every Download button says "Join the beta" and opens the beta sign-up
-    // form, and /download is a beta page. A real release switches everything back by itself.
-    released: !String(release.sha256).startsWith('TODO') && !release.installerUrl.includes('example.com'),
+    // form, and /download is a beta page. A real release switches everything back by itself, once release.json also
+    // has `"public": true`. main keeps `public: false` (details ready, still "Join the beta"); the live-switch branch
+    // sets it true, so downloads and live checkout go out in one deploy.
+    released: release.public !== false && !String(release.sha256).startsWith('TODO') && !release.installerUrl.includes('example.com'),
     betaSignupUrl: 'https://tally.so/r/kbY8r1',
     storeUrl: '', // TODO(Grant): Microsoft Store listing
     wingetId: '', // TODO(Grant): e.g. Publisher.Product
