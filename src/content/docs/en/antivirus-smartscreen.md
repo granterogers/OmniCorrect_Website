@@ -52,6 +52,6 @@ Look for a list called quarantine or history. Find {product} there, restore it a
 
 ## Is it safe?
 
-{product} never sends your typing anywhere. The AI runs on your own PC. It only goes online to download the AI model, get updates and check your licence. See [how local AI works](/privacy).
+{product} never sends your typing anywhere. The AI runs on your own PC. It only goes online to download the AI model, get updates and check your licence. See [how {product} handles your typing](/privacy).
 
 Still stuck? Email {supportEmail}. Tell us the name of your antivirus and the exact warning.

@@ -124,7 +124,7 @@ sections:
     title: "It gets better by itself"
     body:
       - "{product} gets regular updates without you doing anything. Most improvements to the corrections arrive in the background, with no new version to install. New versions install when you're away from the keyboard, so they never interrupt your typing."
-      - "No update ever reads or sends what you type. [How local AI works](/privacy)."
+      - "No update ever reads or sends what you type. [How {product} handles your typing](/privacy)."
 
   - type: cta
     title: "Try every feature free for {trialDays} days"

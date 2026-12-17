@@ -24,7 +24,7 @@ After the one-off model download, all the correcting happens on your PC. With no
 - updates
 - the licence check
 
-Nothing you type is ever sent. See [how local AI works](/privacy).
+Nothing you type is ever sent. See [how {product} handles your typing](/privacy).
 
 ## The grace period
 
