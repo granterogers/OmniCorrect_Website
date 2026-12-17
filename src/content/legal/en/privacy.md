@@ -7,7 +7,7 @@ draft: false
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/privacy-policy.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 ## The short version
 
@@ -54,7 +54,7 @@ Because your text never leaves your PC, **we never see it, and we can't recover 
 | **Device code** (a one-way scrambled code made from your Windows installation ID and your PC's motherboard ID; it can't be turned back into those details, and it never includes your PC's name) | The app, when you start a trial or activate Pro | To keep Pro to 3 PCs per licence and give one free trial per PC | Contract (the device limit you agree to); legitimate interests (stopping the same PC taking repeated free trials, a form of fraud prevention) |
 | **PC label** (by default "Windows PC (added [date])"; you can rename it) | The app | So you can tell your PCs apart when removing one | Contract |
 | **Email address for a trial** (optional) | You, if you give it when starting a trial | To send you your trial details | Legitimate interests (helping you with your trial) |
-| **App version, IP address, time of request** | The app, when it starts a trial, activates, checks your licence (about once a day when online), downloads updates or the AI model | To deliver downloads, keep the licence valid, and protect the service from abuse. Our licence server uses your IP address only to limit repeated requests and doesn't store it | Contract; legitimate interests (security) |
+| **App and Windows version numbers, IP address, time of request** | The app, when it starts a trial, activates, checks your licence (about once a day when online), downloads updates or the AI model | To deliver downloads, keep the licence valid, and protect the service from abuse. Our licence server uses your IP address only to limit repeated requests and doesn't store it | Contract; legitimate interests (security) |
 | **Problem reports** | You, only when you press **Send** in **Report a problem**, after seeing what will be sent | To answer you and fix the problem. A report holds what you wrote, an optional screenshot (which shows whatever is on your screen, so check it first), the app version, the program you were using and a note of the last 90 seconds of app events, **never what you typed** | Legitimate interests (support) |
 | **Emails you send us** | You | To answer you | Legitimate interests (support); contract where it's about your purchase |
 | **Website visits** | Your browser, on omnicorrect.com | To see which pages are useful. We use Plausible Analytics, which doesn't use cookies or store anything on your device and doesn't identify you | Legitimate interests |

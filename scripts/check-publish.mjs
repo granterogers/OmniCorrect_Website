@@ -57,8 +57,10 @@ for (const f of fs.readdirSync(pagesDir)) {
 // button says "Join the beta" and opens the beta sign-up form (DECISIONS 16 Dec 2026), so this only warns. An unsigned
 // beta is allowed too: the download page then says Windows will warn (app D288).
 const release = JSON.parse(fs.readFileSync(path.join(root, 'src/config/release.json'), 'utf8'));
-const released = !String(release.sha256).startsWith('TODO') && !/example\.com/.test(release.installerUrl);
-if (!released) warnings.push('No app release in src/config/release.json yet: every Download button shows "Join the beta" (the beta sign-up form).');
+const released = release.public !== false && !String(release.sha256).startsWith('TODO') && !/example\.com/.test(release.installerUrl);
+if (!released) warnings.push(release.public === false
+  ? `The release in src/config/release.json (${release.version}) is not public yet ("public": false): every Download button shows "Join the beta" (the beta sign-up form).`
+  : 'No app release in src/config/release.json yet: every Download button shows "Join the beta" (the beta sign-up form).');
 if (released && release.signed !== true) warnings.push(`The installer in src/config/release.json (${release.version}) is unsigned: the download page says Windows will warn (app D288).`);
 
 for (const w of warnings) console.log(`::warning::${w}`);

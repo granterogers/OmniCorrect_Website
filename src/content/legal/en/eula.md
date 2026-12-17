@@ -7,7 +7,7 @@ draft: false
 
 <!-- Imported by scripts/import-legal.py from the commercialisation repo research/legal/eula.md. Do not edit here: change the draft there (tracker B6) and import again. -->
 
-**Last updated:** 16 December 2026
+**Last updated:** 17 December 2026
 
 This agreement is between you and **Grant Rogers, trading as OmniCorrect** ("we", "us"), Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset, BH16 6FA, United Kingdom, support@omnicorrect.com. It covers your use of the OmniCorrect app for Windows, its updates, and the AI model and data files it downloads (together, "the Software").
 
@@ -63,7 +63,7 @@ Your typing is processed only on your PC and never sent to us (see the [Privacy 
 
 ## 6. Updates and downloads
 
-- While **Check for updates** is on (it is on by default, on the **About** page), the Software checks about every 30 minutes and downloads and installs signed updates and its correction data from our servers without asking, when you are away from the keyboard or the PC is locked. You can turn it off at any time.
+- While **Check for updates** is on (it is on by default, on the **About** page), the Software checks our servers about 2 minutes after it starts and then about once a day (every 4 hours if you turn on **Beta versions**), and downloads and installs signed updates and its correction data without asking, when you are away from the keyboard or the PC is locked. You can turn it off at any time.
 - Updates may add, improve or change features. We won't use an update to remove a core feature you've paid for during your current billing period.
 - Some updates may be needed for the Software to keep working correctly with Windows or our licence server.
 
