@@ -55,7 +55,7 @@ sections:
     body:
       - "The AI runs on your own PC. Your emails and messages never go to the internet."
       - "This is important for work. Contracts, client names and plans stay on your computer."
-    link: { label: "How local AI works", href: "/privacy" }
+    link: { label: "How {product} handles your typing", href: "/privacy" }
 
   - type: text
     title: "A fair price in every country"

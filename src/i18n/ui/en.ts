@@ -70,7 +70,7 @@ export const en = {
   'link.manageSubscription': 'Manage subscription',
   'link.pricing': 'Pricing',
   'link.download': 'Download',
-  'link.privacy': 'How local AI works',
+  'link.privacy': 'How {product} handles your typing',
   'link.nonNative': 'For non-native speakers',
   'link.howWeMeasure': 'How we measure',
   'link.docs': 'Help centre',

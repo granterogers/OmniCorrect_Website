@@ -1,28 +1,29 @@
-# Every network connection the released app makes, shown on /privacy. Source: the app repo's docs/network.md
-# (granterogers/OmniCorrect, D268 and D278, 14 Dec 2026), which a test keeps equal to the list in the app's code.
+# Every network connection the released app makes, shown on /privacy. Source: the app repo's docs/network.md at
+# v1.0.0-beta.4 (D278, D295), which a test keeps equal to the list in the app's code (NetworkDestinations.cs).
 # Not listed: api-staging.omnicorrect.com (test builds only, never a release) and Hugging Face (development builds
 # without licensing only). Typed text is never part of any of these.
-# Timings come from the app's code, which docs/network.md still gives as "every few hours" (14 Dec 2026):
-# Brain.CheckEveryMinutes = 15 and Tunables Update.CheckMinutes = 30, both only while Check for updates is on.
+# The daily check-in (D295 N2): licence, brain and update list together, 2 minutes after the app starts, then every
+# 24 hours moved by up to an hour at random. Beta channel: the update list also every 4 hours.
+# Every request also carries the app and Windows version numbers (User-Agent "OmniCorrect/<version> (Windows <build>)").
 connections:
   - purpose: "Licence: the free trial, turning on Pro, the daily check, removing a PC, the subscription link, resending a key"
-    when: "When you start the trial or enter a key, then about once a day."
-    sends: "A scrambled ID for your PC (a hash, not its name), the name you gave the PC, and your licence key. Your email address only if you ask for your key to be sent again."
+    when: "In the daily check-in, and when you start the trial, enter a key, or choose Check now or Renew now."
+    sends: "A code made from your PC's parts (a hash, not its name), a label like “Windows PC (added 17 Dec 2026)”, your licence key, and the app and Windows version numbers. Your email address only if you ask for your key to be sent again."
     host: "api.omnicorrect.com"
   - purpose: "Trial and Pro downloads: the AI model and the correction rules and word lists"
-    when: "The AI model once. The rules and word lists about every 15 minutes while “Check for updates” is on."
+    when: "The rules and word lists in the daily check-in, while “Check for updates” is on. The AI model once, when you download it."
     sends: "Your signed licence file, to show the download is allowed. Nothing about your typing."
     host: "api.omnicorrect.com"
-  - purpose: "App updates"
-    when: "About every 30 minutes while “Check for updates” is on."
-    sends: "Nothing but the request. Each update is checked against OmniCorrect's signature before it's used."
+  - purpose: "App updates and language packs"
+    when: "The update list in the daily check-in, while “Check for updates” is on (beta versions: also every 4 hours). A language pack when you add a language."
+    sends: "Nothing but the request. Each update is checked against {product}'s signature before it's used."
     host: "downloads.omnicorrect.com"
   - purpose: "The program that runs the AI (llama.cpp) and NVIDIA's graphics runtime"
     when: "Once, with the AI download."
     sends: "Nothing but the request. Each file is checked against a known fingerprint (SHA-256) before it's used."
     host: "github.com, release-assets.githubusercontent.com"
   - purpose: "Report a problem, emailed to our support team"
-    when: "Only when you press Send, after you've seen what will be sent."
-    sends: "What you wrote, an optional screenshot, the app version, the program in front, and the last 90 seconds of app events. No typed text."
+    when: "Only when you press Send, after you've seen exactly what will be sent. A report that couldn't go then is sent in the next check-in."
+    sends: "What you wrote, an optional screenshot and the app version; the program in front and the last 90 seconds of app events unless you untick them; diagnostics only if you tick them. No typed text."
     host: "api.omnicorrect.com"
     optional: true

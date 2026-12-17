@@ -1,58 +1,82 @@
-# /privacy: how local AI works, in plain English. Not the legal privacy policy (that is /legal/privacy).
+# /privacy: "How OmniCorrect handles your typing", in plain English. Not the legal privacy policy (that is /legal/privacy).
+# Wording from Commercialisation research/2026-12-16-trust-lockdown.md section 6 (privacy box and page brief, P2),
+# checked against the app repo at v1.0.0-beta.4: docs/network.md, docs/user/privacy.md and docs/user/apps.md.
+# Avoid: "stores nothing", "nothing leaves your PC", "fully offline", absolute password claims, "anonymous".
 meta:
-  title: "How {product} keeps your typing private with local AI"
-  description: "{product} is a private, offline grammar checker for Windows. The AI runs on your PC, nothing you type is stored or sent, and you can check this yourself."
-headline: "How local AI works"
-lede: "{product} corrects your typing with an AI that runs on your own PC. Your typing never leaves it. This page explains how, in plain English, and how you can check it yourself."
-crumb: "How local AI works"
+  title: "How {product} handles your typing"
+  description: "{product} corrects your typing with an AI on your own PC. Your typing never leaves it. See what it keeps, where it stays out, and the one daily check-in it makes."
+headline: "How {product} handles your typing"
+lede: "Like any autocorrect, {product} has to see what you type. It keeps no record of your keys, and your text never leaves your PC. This page explains what it keeps, where it stays out and when it goes online, and how you can check for yourself."
+crumb: "How it handles your typing"
 
 sections:
+  - type: callout
+    tone: info
+    title: "Privacy at a glance"
+    body:
+      - "**Your typing stays on your PC.** {product} corrects your typing with an AI that runs on your own computer. What you type is never sent to us or anyone else."
+      - "**What it keeps.** To suggest your next word, {product} remembers which words you use and short phrases you repeat often (typed at least 3 times on 2 different days). It keeps these encrypted with your Windows account and forgets phrases you haven't used for 90 days. You can see and delete your phrases, pause or turn off learning, or clear everything at any time in Settings."
+      - "**Where it stays out.** {product} ignores password boxes and fields that look like card numbers, codes or recovery phrases, admin windows, private browser windows (for learning), and any app you exclude. By default it also stays out of password managers, crypto wallets, terminals, remote desktop and Windows sign-in windows. This works on a best-efforts basis: some apps don't say which of their boxes are private, so you can exclude any app from the tray menu."
+      - "**What it sends, and when.** Once a day, 2 minutes after it starts and then every day, it checks your licence and looks for updates, at omnicorrect.com addresses only. (If you choose beta versions, it also looks for updates every 4 hours. The one-time AI download also fetches the program that runs the AI from GitHub.) It sends a code made from your PC's parts (not its name), a label like “Windows PC (added 17 Dec 2026)”, your licence key and the app and Windows version numbers, never your text. You can see every connection in the app (**About › Network activity**) and turn on **Offline mode**."
+      - "**Problem reports** are sent only when you press Send, after you've seen exactly what goes."
+
   - type: diagram
-    title: "Your typing stays on your PC"
-    intro: "When you type, {product} reads the text box you're typing in, corrects it on your PC and types the fix for you. Nothing goes to the cloud."
+    title: "What happens when you type"
+    intro: "{product} looks only at the text box you're typing in, in memory, while you type there. It passes the text to the AI on your own PC (`127.0.0.1`, an address that never leaves the computer), then types the fix back into your app."
     diagram:
       keyboard: "You type"
-      pc: "AI on your PC"
-      app: "Your app"
-      cloud: "No cloud"
-      alt: "Diagram: your typing goes from the keyboard to the AI on your PC and then into your app. The cloud is crossed out: nothing is sent online."
+      pc: "AI on this PC"
+      app: "Fix typed back"
+      cloud: "Not sent online"
+      alt: "Diagram: your typing goes from the keyboard to the AI on your PC, and the fix is typed back into your app. The cloud is crossed out: your typing is not sent online."
 
   - type: cards
-    title: "What that means"
+    title: "In memory, on disk, never collected"
     tint: true
     items:
       - icon: chip
-        title: "The AI model runs on your PC"
-        body: "The AI is a small language model. It's downloaded once ({modelSize}) and then runs on your graphics card, or on your processor in CPU mode. It needs no internet to work."
+        title: "In memory, while you type"
+        body: "The text of the box you're typing in, while you type there. The AI model ({modelSize}, downloaded once) runs on your graphics card, or on your processor in CPU mode, and needs no internet to correct."
       - icon: lock
-        title: "Nothing you type is logged or stored"
-        body: "{product} doesn't keep a copy of your messages or a list of its corrections. It keeps only counts, such as how many fixes it made today."
+        title: "On disk, encrypted"
+        body: "The words you use and how often, phrases you repeat, and words it has learnt from you (each typed 3 times on 2 different days, so a one-off isn't kept). Encrypted with your Windows account: other people who use this PC, and anyone who takes the disk, can't read them."
       - icon: keyboard
-        title: "Learning stays on your PC"
-        body: "To suggest words, it counts the words and short phrases you use. Never whole sentences, numbers, email addresses or anything typed in a password box. Phrases are stored encrypted for your Windows account, and you can forget them all."
+        title: "On disk, plain files"
+        body: "Words you added to your dictionary, your rules and settings, and counts, timings and logs for the Home and About pages. The counts and logs hold numbers and events only, never anything you typed."
       - icon: info
-        title: "No usage statistics, no crash reports"
-        body: "{product} sends no usage statistics and no automatic crash reports. A crash log stays on your PC, without any text. If you want help, you choose what to send."
+        title: "Never collected"
+        body: "No record of your keys, no copy of your messages, no usage statistics (“telemetry”) and no automatic crash reports. A crash log stays on your PC, without any typed text."
 
   - type: text
-    title: "Places it never reads"
+    title: "You decide what it learns"
     body:
-      - "{product} skips some places automatically: password fields, terminals, code editors, password managers, remote desktop, games and windows running as administrator. You can add any other app to this list in **Settings › Apps**."
+      - "On the **Prediction** page in Settings you can turn off **Learn from my typing**, **Pause learning** for an hour or until you resume (also in the tray menu), see and remove the phrases it has learnt, or choose **Clear my typing data**. That shows what will be deleted first, then deletes the encrypted files, the counts and the logs."
+      - "On the **Apps** page, **Correct but don't learn here** lists apps where {product} corrects but learns nothing. In private browser windows (InPrivate, Incognito, Private Browsing) it corrects but learns nothing."
+
+  - type: text
+    title: "Where it stays out"
+    body:
+      - "{product} doesn't read, record, correct or learn from password boxes, boxes whose name or label says card number, security code, one-time code, PIN, recovery or seed phrase, IBAN and so on, or windows running as administrator."
+      - "By default it also stays out of password managers (1Password, Bitwarden, KeePass, LastPass, Dashlane and others), crypto wallets, terminals, remote-desktop windows, and Windows sign-in and permission windows. It leaves code editors, game launchers and full-screen games alone too."
+      - "This works on a best-efforts basis: some apps don't say which of their boxes are private. To exclude the app in front, right-click the tray icon and choose **Exclude**, or add it in **Settings › Apps**."
     link: { label: "How to turn it off in an app", href: "/docs/excluding-an-app" }
 
   - type: connections
     id: connections
     title: "Every connection the app makes"
-    intro: "This is the full list. None of them includes anything you type. All use HTTPS. The AI itself talks only to your own PC (127.0.0.1)."
+    intro: "This is the full list. None of them includes anything you type. All use HTTPS, and every connection goes through one guard that refuses any address not on this list. The licence check, word lists and update check happen together, once a day."
     tint: true
     head: ["What", "When", "What is sent", "Where to"]
     optionalLabel: "Only when you choose to"
     note: "Opened in your web browser, not by the app: omnicorrect.com (pricing and download) and Paddle's customer portal (your subscription)."
 
   - type: text
-    title: "Updates"
+    title: "Offline mode and Network activity"
     body:
-      - "{product} gets regular updates without you doing anything. Some update the app itself; most just improve the corrections. Each download is checked before it's used. No update reads, stores or sends what you type."
+      - "**Network activity**, on the app's **About** page, lists every connection of the last 30 days: where it went, what for, how much was sent and how it went. **Copy** puts the list on your clipboard."
+      - "**Offline mode**, also on the **About** page, stops every connection. Corrections and suggestions carry on. Pro keeps working for {graceDays} days after the last licence check; the **Account** page shows the date and has **Renew now**, which connects once. Problem reports wait until you turn Offline mode off."
+      - "**Updates.** Each download is checked before it's used: llama.cpp and the AI model against a known fingerprint (SHA-256), and updates, word lists and licence files against {product}'s signature. No update reads, stores or sends what you type."
+    link: { label: "Working offline and your licence", href: "/docs/offline-and-licence" }
 
   - type: steps
     title: "Check it yourself with a firewall"
@@ -62,17 +86,21 @@ sections:
       - title: "Let it finish the first download"
         text: "The AI model has to download once. After that, correcting needs no internet."
       - title: "Block it in Windows Firewall"
-        text: "Open **Windows Defender Firewall with Advanced Security**, choose **Outbound Rules › New Rule**, pick **Program**, and select `%LOCALAPPDATA%\\{appFolder}\\current\\{product}.exe`. Choose **Block the connection**."
+        text: "Open **Windows Defender Firewall with Advanced Security**, choose **Outbound Rules › New Rule**, pick **Program**, and select `%LOCALAPPDATA%\\{appFolder}\\current\\{product}.exe`. Choose **Block the connection**. (Offline mode in the app does the same with one switch.)"
       - title: "Keep typing"
         text: "Corrections and Tab keep working. Only updates and the licence check stop. Pro keeps working offline for {graceDays} days."
       - title: "Or watch the traffic"
-        text: "Tools like Resource Monitor (**Network** tab) or a firewall app show every connection a program makes. You will only see the ones listed above."
+        text: "**About › Network activity** in the app, Resource Monitor (**Network** tab) or a firewall app show every connection {product} makes. You will only see the ones listed above."
 
   - type: qa
     title: "Questions"
     items:
+      - q: "Is it a keylogger?"
+        a: "Like any autocorrect, {product} has to see what you type. It keeps no record of your keys, and your text never leaves your PC. If your antivirus asks about it, see [antivirus and SmartScreen](/docs/antivirus-smartscreen)."
       - q: "Does it send my text to an AI company?"
         a: "No. The AI runs on your PC. There is no cloud AI and no account to sign in to."
+      - q: "What's in a problem report?"
+        a: "What you wrote in the report window, a screenshot if you added one, and the version. Tick boxes let you leave out the program you were using and the last 90 seconds of app events, or add diagnostics. The events never hold what you typed. You see it all, word for word, before you press Send."
       - q: "Is it safe for confidential work?"
         a: "Your typing never leaves your PC, so it's a good fit for confidential email, contracts and chat. As always, follow your company's rules about the software you install."
       - q: "What does the legal privacy policy say?"

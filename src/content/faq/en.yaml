@@ -18,7 +18,7 @@ items:
   - id: data
     tags: [home, pricing]
     q: "What data leaves my PC?"
-    a: "Never your typing. {product} doesn't send, save or log what you type. It goes online for three things only: downloading the AI model, checking for updates, and the licence check. The licence check sends your licence key and a scrambled ID for your PC (a hash, not its name). There are no usage statistics and no automatic crash reports. The full list of connections is on our [privacy page](/privacy)."
+    a: "Never your typing. {product} doesn't send what you type, and keeps no record of your keys. It goes online once a day to check your licence, updates and word lists, and once to download the AI model. The licence check sends your licence key, a code made from your PC's parts (a hash, not its name), a label like “Windows PC (added 17 Dec 2026)” and the app and Windows version numbers. There are no usage statistics and no automatic crash reports. The full list of connections is on our [privacy page](/privacy)."
 
   - id: basic-vs-pro
     tags: [home, pricing]

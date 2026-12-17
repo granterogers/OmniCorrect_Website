@@ -101,15 +101,15 @@ privacy:
     pc: "AI on your PC"
     app: "Your app"
     cloud: "No cloud"
-    alt: "Diagram: your typing goes from the keyboard to the AI on your PC and then into your app. The cloud is crossed out: nothing is sent online."
+    alt: "Diagram: your typing goes from the keyboard to the AI on your PC and then into your app. The cloud is crossed out: your typing is not sent online."
   qa:
     - q: "What goes online?"
-      a: "The one-off AI model download, app updates and a short licence check. None of them contain your text. A problem report is sent only if you choose to send one."
+      a: "One check-in a day for your licence, updates and word lists, plus the one-off AI model download. None of them contain your text. A problem report is sent only if you choose to send one."
     - q: "Is my text stored?"
-      a: "No. It never keeps your messages. To suggest words, it counts the words and short phrases you use, and keeps those counts on your PC only. You can clear them at any time."
+      a: "It keeps no copy of your messages and no record of your keys. To suggest words, it remembers the words you use and short phrases you repeat, encrypted on your PC. You can see your phrases, turn learning off or clear everything at any time."
     - q: "What about passwords?"
-      a: "Password fields, terminals, password managers and admin windows are skipped automatically. You can turn {product} off for any app."
-  link: "Read how local AI works"
+      a: "Password boxes, fields that look like card numbers or codes, password managers, terminals and admin windows are skipped automatically, on a best-efforts basis. You can turn {product} off for any app."
+  link: "Read how {product} handles your typing"
 
 nonNative:
   title: "English isn't your first language? {product} is built for you."
