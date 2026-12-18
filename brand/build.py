@@ -203,23 +203,35 @@ png(paths['site/press/logo-wordmark-light.svg'], 1600, 'site/press/logo-wordmark
 png(paths['site/press/logo-wordmark-dark.svg'], 1600, 'site/press/logo-wordmark-dark.png')
 png(paths['tmp/avatar.svg'], 400, f'{B}/social/omnicorrect-avatar-400.png')
 
-# ---- LinkedIn banner, 1128 x 191: blue, the one-colour white lockup and the tagline, centred ---------------------
-BW, BH = 1128, 191
-lh = 72                                   # lockup height in px
-ls = lh / SH
-lw = LOCK_W * ls
-tx0, ty0, tx1, ty1 = TAG['bounds']
-tcap = 16                                 # tagline cap height in px
-ts = tcap / TAG['cap']
-tw = (tx1 - tx0) * ts
-block = lh + 22 + tcap
-top = (BH - block) / 2
-banner = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BW} {BH}" width="{BW}" height="{BH}"><title>OmniCorrect</title>'
-          f'<rect width="{BW}" height="{BH}" fill="{BLUE}"/>'
-          f'<g transform="translate({f((BW - lw) / 2)} {f(top)}) scale({ls:.6f}) translate({f(-SX)} {f(-SY)})">{lockup("#FFFFFF", symbol="#FFFFFF", mid="bn")}</g>'
-          f'<path fill="#FFFFFF" fill-opacity="0.9" transform="translate({f((BW - tw) / 2 - tx0 * ts)} {f(top + lh + 22 + tcap)}) scale({ts:.6f})" d="{TAG["d"]}"/></svg>\n')
-bp = write('tmp/banner.svg', banner)
-png(bp, BW, f'{B}/social/omnicorrect-linkedin-banner-1128x191.png')
+# ---- banners: blue, the one-colour white lockup with the tagline under it, centred -------------------------------
+def banner(name, bw, bh, lh, tcap, gap, safe=None):
+    """lh = lockup height, tcap = tagline cap height, gap = space between them (px). safe = (w, h) the block must fit."""
+    ls = lh / SH
+    lw = LOCK_W * ls
+    tx0, _, tx1, _ = TAG['bounds']
+    ts = tcap / TAG['cap']
+    tw = (tx1 - tx0) * ts
+    block = lh + gap + tcap
+    if safe:
+        assert max(lw, tw) <= safe[0] and block <= safe[1], (name, lw, tw, block, safe)
+    top = (bh - block) / 2
+    body = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {bw} {bh}" width="{bw}" height="{bh}"><title>OmniCorrect</title>'
+            f'<rect width="{bw}" height="{bh}" fill="{BLUE}"/>'
+            f'<g transform="translate({f((bw - lw) / 2)} {f(top)}) scale({ls:.6f}) translate({f(-SX)} {f(-SY)})">{lockup("#FFFFFF", symbol="#FFFFFF", mid="bn")}</g>'
+            f'<path fill="#FFFFFF" fill-opacity="0.9" transform="translate({f((bw - tw) / 2 - tx0 * ts)} {f(top + lh + gap + tcap)}) scale({ts:.6f})" d="{TAG["d"]}"/></svg>\n')
+    png(write(f'tmp/{name}.svg', body), bw, f'{B}/social/omnicorrect-{name}-{bw}x{bh}.png')
+    return {'lockup_w': round(lw), 'tagline_w': round(tw), 'block_h': round(block)}
+
+
+banner_info = {
+    # LinkedIn page: centred, clear of the mobile crop and of the profile picture over the bottom left
+    'linkedin-banner': banner('linkedin-banner', 1128, 191, 72, 16, 22),
+    # X: the profile picture covers the bottom left, and narrow screens crop the top and bottom
+    'x-header': banner('x-header', 1500, 500, 120, 26, 36, safe=(1100, 300)),
+    # YouTube: TVs show all 2560 x 1440, phones and computers only the central 1546 x 423, so everything goes there
+    'youtube-banner': banner('youtube-banner', 2560, 1440, 200, 40, 56, safe=(1546, 423)),
+}
+print(banner_info)
 
 json.dump({'font': WM['name'], 'tagline_font': TAG['name'], 'lockup_ratio': LOCK_W / SH, 'cap_share': CAP / SH},
           open(os.path.join(OUT, 'tmp', 'info.json'), 'w'), indent=1)
