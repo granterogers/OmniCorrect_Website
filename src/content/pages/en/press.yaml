@@ -41,6 +41,8 @@ sections:
       - { label: "Logo mark (SVG)", href: "/press/logo-mark.svg", note: "Any size" }
       - { label: "Logo mark (PNG, 1024 × 1024)", href: "/press/logo-mark-1024.png" }
       - { label: "Logo mark (PNG, 512 × 512)", href: "/press/logo-mark-512.png" }
+      - { label: "Logo mark for small sizes (SVG)", href: "/press/logo-mark-small.svg", note: "For 32 px and smaller" }
+      - { label: "Logo mark in white, for dark or coloured backgrounds (SVG)", href: "/press/logo-mark-white.svg" }
       - { label: "Logo with name, for light backgrounds (SVG)", href: "/press/logo-wordmark-light.svg" }
       - { label: "Logo with name, for light backgrounds (PNG, 1600 px wide)", href: "/press/logo-wordmark-light.png" }
       - { label: "Logo with name, for dark backgrounds (SVG)", href: "/press/logo-wordmark-dark.svg" }

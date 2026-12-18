@@ -7,3 +7,5 @@ dist/
 .DS_Store
 qa-reports/
 previews/
+__pycache__/
+brand/out/

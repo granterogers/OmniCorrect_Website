@@ -1,6 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '~/assets/logo.png';
+// The logo: the symbol and the outlined wordmark (scripts/brand/build.py, TRACKER W2). The wordmark is brand blue,
+// white in dark mode; the link's aria-label names it.
+import lockup from '~/assets/brand/lockup.svg?raw';
 import Icon from './Icon.astro';
 import { site } from '~/config/site';
 import { useT, localisedPath, stripLocale, type Locale } from '~/i18n';
@@ -19,8 +20,7 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href={localisedPath('/', locale)} aria-label={t('home.label')}>
-      <Image src={logo} alt="" width={32} height={32} densities={[1, 2]} loading="eager" />
-      <span>{site.product.name}</span>
+      <span class="logo" aria-hidden="true" set:html={lockup} />
     </a>
     <nav aria-label={t('nav.label')} class="nav">
       <ul>
@@ -44,8 +44,11 @@ const isCurrent = (href: string) => current === href || current.startsWith(href 
 <style>
   .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
-  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; margin-right: auto; }
-  .brand img { width: 32px; height: 32px; border-radius: 7px; }
+  .brand { display: inline-flex; align-items: center; color: var(--fg); text-decoration: none; margin-right: auto; border-radius: var(--radius); }
+  .logo { display: block; line-height: 0; }
+  .logo :global(svg) { display: block; height: 32px; width: auto; }
+  .logo :global(.wm) { fill: #0143c5; }
+  @media (prefers-color-scheme: dark) { .logo :global(.wm) { fill: #ffffff; } }
   .nav ul, .menu ul { list-style: none; margin: 0; padding: 0; }
   .nav ul { display: flex; gap: 0.25rem; }
   .nav a, .menu a { display: block; padding: 0.5rem 0.75rem; border-radius: var(--radius); color: var(--fg); text-decoration: none; font-size: 1rem; }
