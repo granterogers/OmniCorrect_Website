@@ -15,7 +15,7 @@
     "qa:links": "node scripts/qa/links.cjs",
     "qa:lighthouse": "bash scripts/qa/lighthouse.sh",
     "qa:todos": "node scripts/qa/todos.cjs",
-    "brand": "node brand/build.mjs"
+    "brand": "python3 brand/build.py --install"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.9",
@@ -29,6 +29,7 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.0",
     "@fontsource/atkinson-hyperlegible-next": "5.3.0",
+    "@fontsource/inter": "5.3.2",
     "@resvg/resvg-js": "2.6.2",
     "lighthouse": "13.6.0",
     "linkinator": "8.1.0",

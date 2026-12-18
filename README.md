@@ -40,11 +40,14 @@ Words never mention the name or a price directly. They use tokens such as `{prod
 
 ## Logo
 
-The logo is drawn by hand as SVG in `brand/mark.svg`, with a simpler version for small sizes in
-`brand/mark-small.svg` (no sparkle, bolder nib; used up to 32 px). `npm run brand` builds everything else from them:
-the favicon, `src/assets/logo.png` (header, icons, social images), and the press-kit files in `public/press/`
-(SVG and PNG marks, the logo with the name for light and dark backgrounds, and a Windows `app.ico`).
-**Run `npm run brand` after renaming**, so the name in the logo files matches.
+The logo (TRACKER W2, chosen 17 Dec 2026) is a white C with a pen nib on a blue rounded square, brand blue `#0143C5`.
+The master is `brand/omnicorrect-symbol.svg`, a copy of `research/brand/source/omnicorrect-symbol.svg` in the
+commercialisation repo (read its `research/brand/README.md`). `brand/small.py` draws the simplified version used up to
+32 px (the C and a solid nib, no hole or slit). The name is set in Inter SemiBold (SIL Open Font License) and converted
+to outlines, so no font is needed. `npm run brand` (Python with `pip install fonttools uharfbuzz pillow`) builds
+everything else: the favicon (SVG, 32 px PNG and `favicon.ico`), the touch icon, `src/assets/brand/` (the header logo
+and the social images' logo) and the press-kit files in `public/press/`. It also writes the files for the social
+accounts (400 × 400 avatar, LinkedIn banner) to `brand/out/brand/`, which are kept in the commercialisation repo.
 
 ## Change the words
 
